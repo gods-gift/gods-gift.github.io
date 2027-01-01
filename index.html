@@ -136,6 +136,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 2.5rem;displa
 .p-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
 .tag{font-size:.63rem;font-family:'JetBrains Mono',monospace;padding:.2rem .55rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text3)}
 
+.p-link{font-size:.75rem;font-weight:500;color:#8FA0FF;text-decoration:none;align-self:flex-start}
+.p-link:hover{text-decoration:underline}
+
 /* ── SKILLS ── */
 .skills-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
 .sk-group{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem}
@@ -144,7 +147,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 2.5rem;displa
 .sk{font-size:.78rem;padding:.32rem .72rem;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);transition:all var(--t);cursor:default}
 .sk:hover{background:var(--indigo-dim);border-color:rgba(91,112,255,.3);color:var(--text)}
 .sk.hl{background:var(--indigo-dim);border-color:rgba(91,112,255,.22);color:#A0ADFF}
-.courses-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-top:2rem}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:2rem}
 .c-item{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem;font-size:.82rem;color:var(--text2);display:flex;gap:.75rem;align-items:center;transition:all var(--t)}
 .c-item:hover{border-color:var(--border2);color:var(--text)}
 .c-code{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--indigo);white-space:nowrap;flex-shrink:0}
@@ -234,8 +237,8 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
     <h1 class="hero-name">Veenu Chhabra</h1>
     <p class="hero-subtitle" id="hero-subtitle">
       <strong>ML Researcher &amp; Systems Engineer.</strong> I study how graph topology limits
-      information flow in neural networks, collaborate with Dolby on VLM pipelines,
-      and build things like container runtimes and distributed databases from scratch.
+      information flow in neural networks, build and measure end-to-end ML systems from LLM
+      inference to fraud detection, and write container runtimes and key-value stores from scratch.
     </p>
     <div class="hero-stats">
       <div class="hero-stat">
@@ -247,7 +250,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
         <span class="hero-stat-label">B.Tech Rank</span>
       </div>
       <div class="hero-stat">
-        <span class="hero-stat-num">10+</span>
+        <span class="hero-stat-num">20+</span>
         <span class="hero-stat-label">Projects</span>
       </div>
       <div class="hero-stat">
@@ -285,10 +288,15 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <p>
         My work spans <strong>theoretical ML</strong> (graph curvature, spectral methods, effective
         resistance) and <strong>hardcore systems engineering</strong>: I've built distributed key-value
-        stores, Unix shells, and a Docker-like container runtime from the ground up — all in C/C++.
+        stores, Unix shells, and a Docker-like container runtime from the ground up.
       </p>
       <p>
-        I also work with <strong>Dolby Laboratories</strong> on an automated pipeline that turns raw video
+        Most recently I built <strong>11 end-to-end ML projects</strong>, covering LLM serving, RAG, fine-tuning,
+        recommenders, fraud detection, forecasting and experimentation. Each one is tested against a strong
+        baseline, and the results that went against the popular choice are reported too.
+      </p>
+      <p>
+        I also worked with <strong>Dolby Laboratories</strong> on an automated pipeline that turns raw video
         into graph-structured datasets using Vision-Language Models. Previously, I graduated as
         <strong>Department Rank 1</strong> in B.Tech IT and ranked Top 10 in IIT Bombay's ML Kaggle competition.
       </p>
@@ -377,7 +385,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
         <ul class="r-bullets">
           <li>Built an automated pipeline for generating graph-structured video datasets using VLMs — extracting entities, relationships, temporal events, and hierarchical scene info from raw video sequences.</li>
           <li>Designed a multi-stage framework incorporating prompt decomposition, response aggregation, conflict resolution, and object grounding to convert VLM outputs into structured graph representations.</li>
-          <li>Evaluated Qwen-VL, DeepSeek-VL2, GroundingDINO, and YOLO to improve semantic extraction quality while significantly reducing reliance on manual annotation.</li>
+          <li>Compared VLMs and detectors: Qwen3-VL-30B-A3B worked best for extraction, and GroundingDINO detected a wider range of objects than YOLO at comparable quality.</li>
         </ul>
       </div>
     </div>
@@ -408,14 +416,172 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
   <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.75rem;flex-wrap:wrap;gap:1rem">
     <h2 class="section-title fi fi-d1" style="margin-bottom:0">Engineering &amp; Course Work</h2>
     <div class="proj-tabs fi fi-d2">
-      <button class="tab-btn active" onclick="switchTab('self',this)">Self Projects</button>
-      <button class="tab-btn" onclick="switchTab('course',this)">Course Projects</button>
+      <button class="tab-btn active" data-tab="ml" onclick="switchTab('ml')">ML &amp; AI</button>
+      <button class="tab-btn" data-tab="systems" onclick="switchTab('systems')">Systems</button>
+      <button class="tab-btn" data-tab="course" onclick="switchTab('course')">Course Projects</button>
     </div>
   </div>
 
-  <!-- SELF PROJECTS -->
-  <div class="proj-grid active" id="self-projects">
-    <div class="p-card fi" data-type="systems">
+  <!-- ML & AI PROJECTS -->
+  <div class="proj-grid active" id="ml-projects">
+    <div class="p-card fi">
+      <div class="p-card-top">
+        <span class="p-icon">⚡</span>
+        <div class="p-meta">
+          <div class="p-title">LLM Inference Server from Scratch</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Inference engine with its own Qwen2.5 model, KV cache, prefix cache and continuous batching on a 4 GB GPU. Reaches <strong style="color:var(--text)">172 tokens/s</strong>: 11.3× one-at-a-time Hugging Face generation and 1.8× static batching, with p95 time to first token of 0.53 s at 1.2 requests/s.</div>
+      <div class="p-tags">
+        <span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">FastAPI</span><span class="tag">KV Cache</span><span class="tag">Quantization</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d1">
+      <div class="p-card-top">
+        <span class="p-icon">📑</span>
+        <div class="p-meta">
+          <div class="p-title">RAG over SEC Filings</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Question answering with page-level citations over 84 filings (~12,000 pages). Best retriever puts the right filing in its top 5 for <strong style="color:var(--text)">97% of 150 FinanceBench questions</strong>. Ablations with bootstrap intervals showed dense search beating BM25 3.4× on Recall@5, and hybrid search making it worse.</div>
+      <div class="p-tags">
+        <span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Reranking</span><span class="tag">LLM Evaluation</span><span class="tag">Ollama</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d2">
+      <div class="p-card-top">
+        <span class="p-icon">🧩</span>
+        <div class="p-meta">
+          <div class="p-title">LoRA / QLoRA Fine-Tuning vs RAG</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Compared prompting, RAG, LoRA and QLoRA on 500 expert-labeled PubMedQA questions. QLoRA with RAG reached <strong style="color:var(--text)">67.2% accuracy</strong>, 11.6 points above a tuned RAG baseline (p &lt; 0.0001), training within 1.33 GB of GPU memory.</div>
+      <div class="p-tags">
+        <span class="tag">PEFT</span><span class="tag">QLoRA</span><span class="tag">Transformers</span><span class="tag">bitsandbytes</span><span class="tag">NLP</span>
+      </div>
+    </div>
+
+    <div class="p-card fi">
+      <div class="p-card-top">
+        <span class="p-icon">🗃️</span>
+        <div class="p-meta">
+          <div class="p-title">Text-to-SQL Agent Benchmark</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Tool-calling agent and a 120-task benchmark across three local models. The self-correcting agent spent <strong style="color:var(--text)">4–8× the tokens for no significant accuracy gain</strong>; moving from a 1.5B to a 7B model raised one-shot accuracy from 55% to 73%.</div>
+      <div class="p-tags">
+        <span class="tag">LLM Agents</span><span class="tag">Tool Calling</span><span class="tag">SQL</span><span class="tag">Qwen2.5-Coder</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d1">
+      <div class="p-card-top">
+        <span class="p-icon">🎞️</span>
+        <div class="p-meta">
+          <div class="p-title">Two-Stage Movie Recommender</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">PyTorch two-tower retrieval with FAISS, then a LightGBM ranker, on 1M ratings. <strong style="color:var(--text)">Recall@10 of 0.278</strong>: 6.4× a popularity baseline and 19% above retrieval alone. Served at 2.6 ms p95 on one worker and ~1,400 requests/s on four.</div>
+      <div class="p-tags">
+        <span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d2">
+      <div class="p-card-top">
+        <span class="p-icon">🚨</span>
+        <div class="p-meta">
+          <div class="p-title">Real-Time Fraud Detection</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Streaming pipeline over a simulated 455K-transaction stream with an online feature store, drift monitoring and automatic retraining. Caught an injected fraud shift in 27 hours and <strong style="color:var(--text)">raised PR-AUC from 0.74 to 0.96</strong> against a static model.</div>
+      <div class="p-tags">
+        <span class="tag">MLOps</span><span class="tag">Streaming</span><span class="tag">LightGBM</span><span class="tag">Drift Detection</span><span class="tag">SHAP</span>
+      </div>
+    </div>
+
+    <div class="p-card fi">
+      <div class="p-card-top">
+        <span class="p-icon">🕸️</span>
+        <div class="p-meta">
+          <div class="p-title">GNNs for Illicit Bitcoin Transactions</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Benchmarked GCN, GraphSAGE and GAT against tree models on a 204K-node graph over 56 runs. XGBoost with 1- and 2-hop neighbor features reached <strong style="color:var(--text)">F1 of 0.784</strong>, beating every end-to-end GNN by at least 0.15.</div>
+      <div class="p-tags">
+        <span class="tag">GNN</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">Fraud Detection</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d1">
+      <div class="p-card-top">
+        <span class="p-icon">💳</span>
+        <div class="p-meta">
+          <div class="p-title">Credit Risk Scoring</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Loan-default model over 307,511 applications and 172 engineered features, with <strong style="color:var(--text)">ROC-AUC of 0.789</strong>. Platt calibration cut calibration error from 0.278 to 0.003, and a cost-based approval rule added 6.9% simulated profit over approving everyone.</div>
+      <div class="p-tags">
+        <span class="tag">LightGBM</span><span class="tag">Calibration</span><span class="tag">SHAP</span><span class="tag">scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d2">
+      <div class="p-card-top">
+        <span class="p-icon">📦</span>
+        <div class="p-meta">
+          <div class="p-title">Retail Demand Forecasting</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Daily forecasts for 8,230 Walmart item-store series with a leak-tested rolling backtest. LightGBM cut error (WRMSSE) 22% against seasonal naive and, in simulation, hit a 95% fill rate with <strong style="color:var(--text)">25% less inventory</strong>.</div>
+      <div class="p-tags">
+        <span class="tag">Time Series</span><span class="tag">LightGBM</span><span class="tag">PyTorch</span><span class="tag">Backtesting</span>
+      </div>
+    </div>
+
+    <div class="p-card fi">
+      <div class="p-card-top">
+        <span class="p-icon">🎯</span>
+        <div class="p-meta">
+          <div class="p-title">Uplift Modeling for Marketing</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Compared 7 causal uplift methods on a 64,000-customer e-mail experiment, including a tree and forest written from scratch. The best <strong style="color:var(--text)">doubled the response model’s Qini score</strong> (0.061 vs 0.031) on the women’s e-mail. Extended to 1M Criteo ad records.</div>
+      <div class="p-tags">
+        <span class="tag">Causal Inference</span><span class="tag">LightGBM</span><span class="tag">Uplift</span><span class="tag">NumPy</span>
+      </div>
+    </div>
+
+    <div class="p-card fi fi-d1">
+      <div class="p-card-top">
+        <span class="p-icon">🧪</span>
+        <div class="p-meta">
+          <div class="p-title">A/B Testing Toolkit</div>
+          <div class="p-period">DEC'26</div>
+        </div>
+      </div>
+      <div class="p-desc">Experimentation toolkit with group-sequential tests, CUPED and the delta method. Holds <strong style="color:var(--text)">false positives at 4.9–5.1%</strong> where ten unadjusted looks at a 5% test gave 19.7%. Checked against published boundary tables to 3 decimals.</div>
+      <div class="p-tags">
+        <span class="tag">SciPy</span><span class="tag">Hypothesis Testing</span><span class="tag">CUPED</span><span class="tag">Power Analysis</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYSTEMS PROJECTS -->
+  <div class="proj-grid" id="systems-projects">
+    <div class="p-card fi">
       <div class="p-card-top">
         <span class="p-icon">🌐</span>
         <div class="p-meta">
@@ -427,9 +593,10 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">C++</span><span class="tag">Sockets</span><span class="tag">Multi-threading</span><span class="tag">SHA-1</span><span class="tag">P2P</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/Mini-Torrent" target="_blank" rel="noopener" aria-label="Mini-Torrent code on GitHub">View code →</a>
     </div>
 
-    <div class="p-card fi fi-d1" data-type="systems">
+    <div class="p-card fi fi-d1">
       <div class="p-card-top">
         <span class="p-icon">📁</span>
         <div class="p-meta">
@@ -441,9 +608,10 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">C++</span><span class="tag">OpenSSL</span><span class="tag">zlib</span><span class="tag">LCS</span><span class="tag">VCS</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/Git-Lite" target="_blank" rel="noopener" aria-label="GitLite code on GitHub">View code →</a>
     </div>
 
-    <div class="p-card fi fi-d2" data-type="systems">
+    <div class="p-card fi fi-d2">
       <div class="p-card-top">
         <span class="p-icon">🐳</span>
         <div class="p-meta">
@@ -455,6 +623,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">Linux</span><span class="tag">Namespaces</span><span class="tag">OverlayFS</span><span class="tag">iptables</span><span class="tag">C</span><span class="tag">Bash</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/Docker" target="_blank" rel="noopener" aria-label="Docker-like Container Runtime code on GitHub">View code →</a>
     </div>
   </div>
 
@@ -472,6 +641,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">C++</span><span class="tag">Consistent Hashing</span><span class="tag">PostgreSQL</span><span class="tag">CS744</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/DECS" target="_blank" rel="noopener" aria-label="Distributed KV Server code on GitHub">View code →</a>
     </div>
 
     <div class="p-card fi fi-d1" data-type="systems">
@@ -486,6 +656,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">C++</span><span class="tag">POSIX</span><span class="tag">Signals</span><span class="tag">Process Groups</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/UNIX-SHELL" target="_blank" rel="noopener" aria-label="Unix Shell Interpreter code on GitHub">View code →</a>
     </div>
 
     <div class="p-card fi fi-d2" data-type="systems">
@@ -514,6 +685,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">Qwen2.5-VL</span><span class="tag">CoT Prompting</span><span class="tag">VLM</span><span class="tag">GNR638</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/GNR-PROJECT" target="_blank" rel="noopener" aria-label="VLM-based MCQ Solver code on GitHub">View code →</a>
     </div>
 
     <div class="p-card fi fi-d1" data-type="ml">
@@ -524,10 +696,11 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
           <div class="p-period">MAR'26 – APR'26</div>
         </div>
       </div>
-      <div class="p-desc">Benchmarked BM25 and embedding models (msmarco-MiniLM, UAE-LargeV1) for semantic tool selection on 5,000 queries. Attention-driven retrieval on Llama-3.2-1B with head pruning — achieving <strong style="color:var(--text)">2.9× Recall@1 improvement</strong>. CS728.</div>
+      <div class="p-desc">Benchmarked BM25 and embedding models (msmarco-MiniLM, UAE-LargeV1) for semantic tool selection on 5,000 queries. UAE-Large was the strongest at 61% Recall@1. Selecting the 10 best attention heads in Llama-3.2-1B gave <strong style="color:var(--text)">2.9× the Recall@1</strong> of averaging all heads. CS728.</div>
       <div class="p-tags">
         <span class="tag">BM25</span><span class="tag">Llama-3.2</span><span class="tag">Attention Analysis</span><span class="tag">CS728</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/cs728-assignment3" target="_blank" rel="noopener" aria-label="LLM Tool Retrieval code on GitHub">View code →</a>
     </div>
 
     <div class="p-card fi fi-d2" data-type="ml">
@@ -542,9 +715,25 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="p-tags">
         <span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Time Series</span><span class="tag">CS725</span>
       </div>
+      <a class="p-link" href="https://github.com/gods-gift/CS-725_Project_Algorithmic_Trading" target="_blank" rel="noopener" aria-label="Algorithmic Trading code on GitHub">View code →</a>
     </div>
 
     <div class="p-card fi" data-type="ml">
+      <div class="p-card-top">
+        <span class="p-icon">🛰️</span>
+        <div class="p-meta">
+          <div class="p-title">CNN Transfer Learning &amp; Robustness</div>
+          <div class="p-period">2026</div>
+        </div>
+      </div>
+      <div class="p-desc">Team study of ResNet-50, DenseNet-121 and EfficientNet-B0 under five fine-tuning strategies, plus few-shot and corruption tests. Unfreezing only the deepest ~20% of parameters <strong style="color:var(--text)">beat full fine-tuning on all three models</strong> (ResNet-50: 94.9% vs 92.1%). GNR638.</div>
+      <div class="p-tags">
+        <span class="tag">PyTorch</span><span class="tag">timm</span><span class="tag">Transfer Learning</span><span class="tag">GNR638</span>
+      </div>
+      <a class="p-link" href="https://github.com/gods-gift/Assignment-2-GNR638" target="_blank" rel="noopener" aria-label="CNN Transfer Learning &amp; Robustness code on GitHub">View code →</a>
+    </div>
+
+    <div class="p-card fi fi-d1" data-type="ml">
       <div class="p-card-top">
         <span class="p-icon">🌾</span>
         <div class="p-meta">
@@ -591,6 +780,14 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
         <span class="sk" data-skill="ml">YOLO</span>
         <span class="sk" data-skill="ml">Pandas</span>
         <span class="sk" data-skill="ml">NumPy</span>
+        <span class="sk" data-skill="ml">LightGBM</span>
+        <span class="sk" data-skill="ml">XGBoost</span>
+        <span class="sk" data-skill="ml">FAISS</span>
+        <span class="sk" data-skill="ml">FastAPI</span>
+        <span class="sk" data-skill="ml">PEFT</span>
+        <span class="sk" data-skill="ml">SHAP</span>
+        <span class="sk" data-skill="ml">SciPy</span>
+        <span class="sk" data-skill="ml">Ollama</span>
         <span class="sk" data-skill="systems">Linux</span>
         <span class="sk">Git</span>
       </div>
@@ -600,6 +797,15 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       <div class="sk-pills">
         <span class="sk" data-skill="ml">Graph Neural Nets</span>
         <span class="sk" data-skill="ml">Machine Learning</span>
+        <span class="sk" data-skill="ml">RAG</span>
+        <span class="sk" data-skill="ml">LLM Fine-Tuning</span>
+        <span class="sk" data-skill="ml">LLM Inference</span>
+        <span class="sk" data-skill="ml">LLM Evaluation</span>
+        <span class="sk" data-skill="ml">Recommender Systems</span>
+        <span class="sk" data-skill="ml">MLOps</span>
+        <span class="sk" data-skill="ml">A/B Testing</span>
+        <span class="sk" data-skill="ml">Causal Inference</span>
+        <span class="sk" data-skill="ml">Time Series</span>
         <span class="sk" data-skill="systems">System Design</span>
         <span class="sk">DSA</span>
         <span class="sk" data-skill="systems">OS Internals</span>
@@ -611,7 +817,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
   </div>
 
   <div class="section-eyebrow fi" style="margin-top:3rem">// coursework</div>
-  <div class="courses-grid fi fi-d1" style="grid-template-columns:repeat(3,1fr)">
+  <div class="courses-grid fi fi-d1">
     <div class="c-item"><span class="c-code">CS601</span>Algorithms and Complexity</div>
     <div class="c-item"><span class="c-code">CS699</span>Software Lab</div>
     <div class="c-item"><span class="c-code">CS694</span>Seminar</div>
@@ -622,6 +828,8 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
     <div class="c-item"><span class="c-code">CS752</span>System Dynamics: Modeling &amp; Simulation</div>
     <div class="c-item"><span class="c-code">CS757</span>Design &amp; Re-engineering of OOP</div>
     <div class="c-item"><span class="c-code">CS770</span>Process Engineering</div>
+    <div class="c-item"><span class="c-code">CS6007</span>Multi-Agent Machine Learning</div>
+    <div class="c-item"><span class="c-code">GNR638</span>Machine Learning for Remote Sensing II</div>
     <div class="c-item"><span class="c-code">CS777</span>M.S. R&amp;D 1</div>
     <div class="c-item"><span class="c-code">CS778</span>M.S. R&amp;D 2</div>
   </div>
@@ -727,7 +935,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
     <a href="https://github.com/gods-gift" class="flink" target="_blank" rel="noopener">⌨ github.com/gods-gift</a>
     <a href="#" class="flink">📄 Resume</a>
   </div>
-  <div class="footer-copy">Veenu Chhabra · 24M2135 · IIT Bombay · 2026</div>
+  <div class="footer-copy">Veenu Chhabra · 24M2135 · IIT Bombay · 2027</div>
 </footer>
 
 <!-- ═══════════════ RESUME MODE SWITCHER ═══════════════ -->
@@ -817,16 +1025,15 @@ const io=new IntersectionObserver(entries=>{
 document.querySelectorAll('.fi').forEach(el=>io.observe(el));
 
 /* ═══════ PROJECT TABS ═══════ */
-function switchTab(group,btn){
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
+function switchTab(group){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===group));
   document.querySelectorAll('.proj-grid').forEach(g=>g.classList.remove('active'));
   document.getElementById(group+'-projects').classList.add('active');
 }
 
 /* ═══════ RESUME MODE SWITCHER ═══════ */
 const SUBTITLES = {
-  ml: '<strong>ML Researcher.</strong> I study how graph topology limits information flow in GNNs, build VLM pipelines for Dolby, and apply ML to everything from multimodal MCQ solving to algorithmic trading and adversarial robustness.',
+  ml: '<strong>ML Researcher.</strong> I study how graph topology limits information flow in GNNs, and build end-to-end ML systems: an LLM inference server, RAG and fine-tuning studies, recommenders, and real-time fraud detection.',
   systems: '<strong>Systems Engineer.</strong> I build from scratch in C/C++ — distributed key-value stores with consistent hashing, Docker-like container runtimes using Linux namespaces, Unix shells, and P2P file-sharing systems. Strong foundation in OS, networks, and distributed systems.'
 };
 
@@ -859,13 +1066,7 @@ function setResumeMode(mode, btn) {
   cta.textContent = CTA[mode].text;
 
   /* project tabs */
-  const selfTab  = document.querySelectorAll('.tab-btn')[0];
-  const courseTab = document.querySelectorAll('.tab-btn')[1];
-  if (mode === 'systems') {
-    switchTab('self', selfTab);
-  } else {
-    switchTab('course', courseTab);
-  }
+  switchTab(mode);
 
   /* dim/show cards by data-type */
   document.querySelectorAll('[data-type]').forEach(card => {
@@ -892,9 +1093,6 @@ function setResumeMode(mode, btn) {
 (function initMode() {
   document.querySelectorAll('[data-skill="ml"]').forEach(sk => sk.classList.add('hl'));
   document.querySelectorAll('[data-type="systems"]').forEach(c => c.classList.add('dimmed'));
-  /* default tab is course projects for ml mode */
-  const courseTab = document.querySelectorAll('.tab-btn')[1];
-  if (courseTab) switchTab('course', courseTab);
 })();
 
 /* ═══════ NAV SCROLL EFFECT ═══════ */
