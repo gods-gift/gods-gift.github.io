@@ -230,6 +230,8 @@ h1,h2,h3,.nav-logo,.hero-stat-num,.edu-num,.p-fig b,.ach-fig,.footer-name,.story
 .stop-end p{font-size:2rem}
 /* things do not fade in, they land */
 html,body{overflow-x:clip}
+.nav-cta,#motion{white-space:nowrap}
+@media(max-width:800px){.nav-links{display:none}}
 .js .fi{transform:scale(1.18) rotate(-4deg);transition:opacity .18s,transform .55s cubic-bezier(.2,1.9,.4,1)}
 @keyframes rise{0%{opacity:0;transform:translateY(-60px) rotate(-7deg) scale(1.15)}60%{opacity:1;transform:translateY(8px) rotate(2deg) scale(.98)}100%{transform:none}}
 #motion{min-width:7.5rem;font-weight:700}
@@ -1085,7 +1087,7 @@ html,body{overflow-x:clip}
     <a href="mailto:veenuchhabra2@gmail.com" class="flink">veenuchhabra2@gmail.com</a>
     <a href="https://www.linkedin.com/in/veenu-chhabra/" class="flink" target="_blank" rel="noopener">LinkedIn</a>
     <a href="https://github.com/gods-gift" class="flink" target="_blank" rel="noopener">github.com/gods-gift</a>
-    <a href="#" class="flink">Resume</a>
+    <a href="resume/Veenu_Chhabra_CV_ML.pdf" id="resume-link" class="flink" target="_blank" rel="noopener">ML Engineer resume (PDF)</a>
   </div>
   <div class="footer-copy">Veenu Chhabra · 24M2135 · IIT Bombay · 2027</div>
   </div>
@@ -1760,7 +1762,12 @@ const STORIES = {
   }
 };
 
+/* the resume button opens the CV written for the selected profile */
+const RESUMES = { swe: ['Software', 'Software Engineer'], ai: ['AI', 'AI Engineer'], ml: ['ML', 'ML Engineer'], ds: ['Data_Scientist', 'Data Scientist'] };
+
 function applyRole(role) {
+  const cv = document.getElementById('resume-link');
+  cv.href = 'resume/Veenu_Chhabra_CV_' + RESUMES[role][0] + '.pdf'; cv.textContent = RESUMES[role][1] + ' resume (PDF)';
   document.documentElement.dataset.role = role;
   document.querySelectorAll('.tab-btn,.rm-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.role === role);
