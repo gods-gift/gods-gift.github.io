@@ -2337,7 +2337,7 @@ document.querySelector('canvas[data-scene=landing]').addEventListener('click', (
   const show = () => { btn.classList.toggle('off', !level); btn.classList.toggle('live', !!(level && tune && !tune.paused)); bar.value = level; bar.style.setProperty('--at', level + '%'); num.textContent = level + '%'; mute.textContent = level ? 'Mute' : 'Unmute'; btn.setAttribute('aria-label', 'Music volume, ' + (level ? level + '%' : 'muted')); };
   const fade = (v, s) => { const t = ax.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(v, t + s); };
   const start = async s => {
-    if (!ax) { ax = new Ax(); tune = new Audio('audio/freedom-groove.m4a'); tune.loop = true; gain = ax.createGain(); gain.gain.value = 0; ax.createMediaElementSource(tune).connect(gain); gain.connect(ax.destination); for (const e of ['play', 'pause']) tune.addEventListener(e, show); }
+    if (!ax) { ax = new Ax(); tune = new Audio('audio/freedom-groove.m4a?v=2'); tune.loop = true; gain = ax.createGain(); gain.gain.value = 0; ax.createMediaElementSource(tune).connect(gain); gain.connect(ax.destination); for (const e of ['play', 'pause']) tune.addEventListener(e, show); }
     clearTimeout(rest); try { ax.resume(); await tune.play(); } catch (e) { return show(); }
     if (level && !document.hidden) fade(level / 100, s); else stop(.1);
   };
@@ -2349,6 +2349,13 @@ document.querySelector('canvas[data-scene=landing]').addEventListener('click', (
   addEventListener('click', first); addEventListener('keydown', first);
   btn.addEventListener('click', () => { open(pop.hidden); if (!pop.hidden) bar.focus({ preventScroll: true }); });
   bar.addEventListener('input', () => set(+bar.value)); mute.addEventListener('click', () => set(level ? 0 : back));
+  /* with a mouse, the box closes shortly after the pointer leaves it and the button, but never in the middle of a drag */
+  const wrap = btn.parentElement; let inside = false, dragging = false, bye = 0;
+  const leave = () => { clearTimeout(bye); if (!inside && !dragging) bye = setTimeout(() => open(false), 350); };
+  wrap.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { inside = true; clearTimeout(bye); } });
+  wrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { inside = false; leave(); } });
+  bar.addEventListener('pointerdown', e => { dragging = e.pointerType === 'mouse'; });
+  addEventListener('pointerup', () => { if (dragging) { dragging = false; leave(); } }); addEventListener('pointercancel', () => { dragging = false; });
   addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('.sound')) open(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
   document.addEventListener('visibilitychange', () => { if (ax && level) document.hidden ? stop(.2) : start(1); }); show();
