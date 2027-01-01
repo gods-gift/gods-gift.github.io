@@ -28,7 +28,16 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 /* ── NAV ── */
 nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
-#walker{position:absolute;left:0;bottom:-9px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 36% 42%,var(--on-accent) 13%,transparent 15%),radial-gradient(circle at 68% 42%,var(--on-accent) 13%,transparent 15%),var(--accent)}
+#walker{position:absolute;left:0;bottom:-14px;width:28px;height:28px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:50%}
+#walker::after{content:'';position:absolute;inset:-4px -10px -14px}
+#walker i{display:block;width:100%;height:100%;border-radius:50%;border:2px solid var(--on-accent);background:radial-gradient(circle at 34% 42%,var(--on-accent) 14%,transparent 16%),radial-gradient(circle at 68% 42%,var(--on-accent) 14%,transparent 16%),var(--accent)}
+#walker.drag{cursor:grabbing}
+#walker.drag i{scale:1.35 1.15}
+#walker:hover i{scale:1.2}
+#walker:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#walker b{position:absolute;left:34px;top:9px;white-space:nowrap;font-size:.8rem;line-height:1;padding:.4rem .6rem;background:var(--bg);color:var(--text);border:2px solid var(--accent);border-radius:10px;pointer-events:none;transition:opacity .25s;animation:nudge 1s ease-in-out infinite alternate}
+#walker.met b{opacity:0;visibility:hidden}
+@keyframes nudge{to{transform:translateX(7px)}}
 .nav-logo{font-family:var(--display);font-weight:700;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
 .nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:2rem;list-style:none}
@@ -282,7 +291,7 @@ html,body{overflow-x:clip}
   </ul>
   <a href="https://www.linkedin.com/in/veenu-chhabra/" class="nav-cta" target="_blank" rel="noopener">Get in touch</a>
   <button id="motion" type="button">Pause motion</button>
-  <div id="progress"></div><i id="walker" aria-hidden="true"></i>
+  <div id="progress"></div><div id="walker" role="slider" tabindex="0" aria-label="Scroll the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b aria-hidden="true">Drag me!</b></div>
 </nav>
 
 <!-- ═══════════════ HERO ═══════════════ -->
@@ -1814,10 +1823,37 @@ motion.addEventListener('click', () => {
 const walker = document.getElementById('walker'), bar = document.getElementById('progress'), switcher = document.getElementById('resume-switcher');
 const track = document.querySelector('.track'), fill = document.getElementById('track-fill'), msg = document.getElementById('track-msg');
 const links = [...document.querySelectorAll('.nav-links a')], tabs = document.querySelector('.proj-tabs');
+const reach = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+const lane = () => walker.parentElement.clientWidth - walker.offsetWidth;
+
+/* Dot is a scroll handle: drag it along the bar, or pull it down the page. The first few pixels decide which */
+let grab = null;
+const goTo = k => scrollTo({ top: Math.max(0, Math.min(1, k)) * reach(), behavior: 'instant' });
+walker.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  e.preventDefault(); walker.focus({ preventScroll: true }); walker.setPointerCapture(e.pointerId);
+  grab = { x: e.clientX, y: e.clientY, from: scrollY / reach(), axis: '' }; walker.classList.add('drag', 'met');
+});
+walker.addEventListener('pointermove', e => {
+  if (!grab) return;
+  const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+  if (!grab.axis && Math.hypot(dx, dy) > 5) grab.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+  if (grab.axis) goTo(grab.from + (grab.axis === 'x' ? dx / lane() : dy / (innerHeight - 90)));
+});
+for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) walker.addEventListener(end, () => { grab = null; walker.classList.remove('drag'); });
+walker.addEventListener('keydown', e => {
+  const at = scrollY / reach(), to = { ArrowRight: at + .04, ArrowDown: at + .04, ArrowLeft: at - .04, ArrowUp: at - .04, PageDown: at + .15, PageUp: at - .15, Home: 0, End: 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); goTo(to); }
+});
+
 function onScroll() {
   const root = document.documentElement;
   bar.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)) + ')';
-  walker.style.transform = 'translateX(' + scrollY / Math.max(1, root.scrollHeight - innerHeight) * (innerWidth - 36) + 'px) rotate(' + scrollY / 6 % 360 + 'deg)';
+  const along = Math.max(0, Math.min(1, scrollY / reach()));
+  walker.style.transform = 'translateX(' + along * lane() + 'px)';
+  walker.firstElementChild.style.transform = 'rotate(' + scrollY / 6 % 360 + 'deg)';
+  walker.setAttribute('aria-valuenow', Math.round(along * 100));
+  if (scrollY > 40) walker.classList.add('met');
   let current = null;
   for (const a of links) if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) current = a;
   if (innerHeight + scrollY >= root.scrollHeight - 4) current = links[links.length - 1];
