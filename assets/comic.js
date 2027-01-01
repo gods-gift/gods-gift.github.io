@@ -186,7 +186,6 @@ function hero(x, y, s, o = {}) {
   for (const e of [-1, 1]) { shape(() => c.ellipse(e * 18.6, -1, 3.7, 5.6, e * .15, 0, TAU), SKIN, 1.7); stroke([e * 19.5, -3, e * 17.6, -1, e * 19, 1.5], 1); }
   const face = () => { c.moveTo(-18, -8); c.bezierCurveTo(-19, 6, -14, 18, 0, 20); c.bezierCurveTo(14, 18, 19, 6, 18, -8); c.bezierCurveTo(17, -26, -17, -26, -18, -8); };
   shape(face, SKIN, 2);
-  c.save(); c.beginPath(); face(); c.clip(); c.fillStyle = tone('#5A5A5A', 3.1); c.beginPath(); c.moveTo(13, -22); c.quadraticCurveTo(8, -2, 11, 12); c.lineTo(22, 12); c.lineTo(22, -22); c.fill(); c.restore();
   const b = sin(T * 7) * .8, jaw = mood === 'yell' || mood === 'wow' ? 2.5 : 0;
   const edge = () => { c.moveTo(-18.8, -5); c.bezierCurveTo(-22, 6, -21, 17, -15, 23 + b); c.lineTo(-13.5, 21.5); c.lineTo(-10, 28.5 + b + jaw); c.lineTo(-7.5, 26); c.lineTo(-3.5, 31 + b + jaw); c.lineTo(0, 28.5 + jaw); c.lineTo(4, 31.5 - b + jaw); c.lineTo(7.5, 26); c.lineTo(10.5, 28.5 - b + jaw); c.lineTo(13.5, 21.5); c.lineTo(15, 23 - b); c.bezierCurveTo(21, 17, 22, 6, 18.8, -5); };
   shape(() => { edge(); c.lineTo(16, -3.5); c.bezierCurveTo(15.6, 4, 13, 9.5, 7.5, 9); c.quadraticCurveTo(3, 5.2, 0, 7); c.quadraticCurveTo(-3, 5.2, -7.5, 9); c.bezierCurveTo(-13, 9.5, -15.6, 4, -16, -3.5); }, K, 1);

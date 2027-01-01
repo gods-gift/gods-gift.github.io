@@ -297,6 +297,9 @@ canvas[data-scene=landing]{cursor:pointer}
 #sound:focus-visible,#vol:focus-visible,#mute:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
 @media(max-width:640px){.sound{margin-right:.7rem}#motion{min-width:0!important;margin-right:.7rem!important}}
 @media(max-width:350px){nav{padding:0 .7rem!important}#motion{font-size:.8rem!important}.nav-cta{padding:.5rem .7rem!important}}
+.armory{display:flex;flex-direction:column;align-items:flex-start;gap:1.6rem}
+.armory canvas{max-width:36rem;border:4px solid var(--ink);border-radius:3px;background:#fff;box-shadow:8px 8px 0 var(--ink);transform:rotate(-.5deg)}
+@media(max-width:940px){.armory .section-title{order:-1}.armory canvas{max-width:30rem}}
 /* ── 30-SECOND VIEW ── */
 .p-links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}.more{margin-top:1.1rem}
 #quick[hidden]{display:none}
@@ -1011,7 +1014,7 @@ html.quick body{background:#fff}html.quick body>:not(#quick){display:none!import
 
 <!-- ═══════════════ SKILLS ═══════════════ -->
 <section class="section-wrap grey" id="skills">
-  <div class="head-scene fi"><h2 class="section-title">Technical Arsenal</h2><div><canvas data-scene="moves"></canvas><div id="moves" role="group" aria-label="Pick a superhero move"></div><p class="more"><a class="btn btn-primary" href="game.html">Play the game: Bug fight</a></p></div></div>
+  <div class="head-scene fi"><div class="armory"><canvas data-scene="arsenal"></canvas><h2 class="section-title">Technical Arsenal</h2></div><div><canvas data-scene="moves"></canvas><div id="moves" role="group" aria-label="Pick a superhero move"></div><p class="more"><a class="btn btn-primary" href="game.html">Play the game: Bug fight</a></p></div></div>
   <div class="skills-wrap">
     <div class="sk-group fi">
       <h3 class="sk-title">Languages</h3>
@@ -1306,7 +1309,7 @@ function rays(x, y, k) {
 /* when each scene goes off: loop length, then [moment 0..1, word, x, y] */
 const BOOM = {
   gcetts: [8, [.27, 'TA-DA!', 262, 50], [.6, 'RANK 1!', 262, 60]], iitb: [9, [.3, 'TAP TAP!', 62, 108], [.75, 'EUREKA!', 262, 92]], suitup: [8, [.22, 'WHIRR!', 250, 60], [.43, 'KAPOW!', 250, 50], [.62, 'WHOOSH!', 255, 130]],
-  coder: [7, [.3, 'TAP!', 34, 44], [.6, 'BAM!', 36, 44]], moves: [50.4], landing: [9, [.1, 'THOOM!', 240, 120]],
+  arsenal: [8, [.54, 'SNATCH!', 62, 60]], coder: [7, [.3, 'TAP!', 34, 44], [.6, 'BAM!', 36, 44]], moves: [50.4], landing: [9, [.1, 'THOOM!', 240, 120]],
   shell: [7, [.45, 'SWOOSH!', 250, 60], [.84, 'POOF!', 255, 140]], docker: [7, [.16, 'THUD!', 62, 75], [.29, 'THUD!', 160, 75], [.42, 'THUD!', 258, 75]],
   gitlite: [8, [.5, 'CRASH!', 262, 105], [.7, 'YOINK!', 262, 160]], torrent: [8, [.22, 'ZIP!', 160, 40], [.5, 'ZAP!', 160, 150], [.8, 'TA-DA!', 160, 150]],
   kv: [7, [.5, 'KABOOM!', 232, 138]], exam: [7, [.3, 'TICK!', 270, 130], [.62, 'TOCK!', 270, 130], [.86, 'BRRING!', 262, 130]],
@@ -1406,7 +1409,6 @@ function hero(x, y, s, o = {}) {
   for (const e of [-1, 1]) { shape(() => c.ellipse(e * 18.6, -1, 3.7, 5.6, e * .15, 0, TAU), SKIN, 1.7); stroke([e * 19.5, -3, e * 17.6, -1, e * 19, 1.5], 1); }
   const face = () => { c.moveTo(-18, -8); c.bezierCurveTo(-19, 6, -14, 18, 0, 20); c.bezierCurveTo(14, 18, 19, 6, 18, -8); c.bezierCurveTo(17, -26, -17, -26, -18, -8); };
   shape(face, SKIN, 2);
-  c.save(); c.beginPath(); face(); c.clip(); c.fillStyle = tone('#5A5A5A', 3.1); c.beginPath(); c.moveTo(13, -22); c.quadraticCurveTo(8, -2, 11, 12); c.lineTo(22, 12); c.lineTo(22, -22); c.fill(); c.restore();
   const b = sin(T * 7) * .8, jaw = mood === 'yell' || mood === 'wow' ? 2.5 : 0;
   const edge = () => { c.moveTo(-18.8, -5); c.bezierCurveTo(-22, 6, -21, 17, -15, 23 + b); c.lineTo(-13.5, 21.5); c.lineTo(-10, 28.5 + b + jaw); c.lineTo(-7.5, 26); c.lineTo(-3.5, 31 + b + jaw); c.lineTo(0, 28.5 + jaw); c.lineTo(4, 31.5 - b + jaw); c.lineTo(7.5, 26); c.lineTo(10.5, 28.5 - b + jaw); c.lineTo(13.5, 21.5); c.lineTo(15, 23 - b); c.bezierCurveTo(21, 17, 22, 6, 18.8, -5); };
   shape(() => { edge(); c.lineTo(16, -3.5); c.bezierCurveTo(15.6, 4, 13, 9.5, 7.5, 9); c.quadraticCurveTo(3, 5.2, 0, 7); c.quadraticCurveTo(-3, 5.2, -7.5, 9); c.bezierCurveTo(-13, 9.5, -15.6, 4, -16, -3.5); }, K, 1);
@@ -1628,6 +1630,16 @@ const MOVES = [
 const MOVE_TIME = 4.2; let moveShift = 0, moveSeen = -1, moveClock = 0;
 
 const SCENES = {
+arsenal: ['Comic Veenu stands with arms crossed while the skills for the chosen job profile circle like weapons', t => {
+  const r = roleNow(), all = ROLES[r].skills, L = 8, u = loop(t, L), set = Math.floor(t / L), n = 7, grab = seg(u, .5, .56) * (1 - seg(u, .84, .9)), pick = all[(set * n + 2) % all.length];
+  for (let i = 0; i < 24; i++) { const a = i / 24 * TAU + t * .1; c.globalAlpha = .1; path([[160 + cos(a) * 46, 104 + sin(a) * 46], [160 + cos(a - .06) * 300, 104 + sin(a - .06) * 300], [160 + cos(a + .06) * 300, 104 + sin(a + .06) * 300]], 0, INK, INK); } c.globalAlpha = 1;
+  ground(184);
+  const tag = (s, x, y, z, a, dark) => { c.save(); c.translate(x, y); c.rotate(a); c.scale(z, z); c.font = "700 12px 'Comic Neue','Comic Sans MS',sans-serif"; const w = c.measureText(s).width + 16; box(-w / 2, -11, w, 22, dark ? INK : '#fff', 4, 1.8); c.fillStyle = dark ? PAPER : INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, 0, 1); c.restore(); };
+  const spin = t * .75, tags = []; for (let i = 0; i < n; i++) { const a = spin + i / n * TAU, d = sin(a); tags.push([all[(set * n + i) % all.length], 160 + cos(a) * 112, 96 + d * 44 + cos(a * 2 + t) * 5, .82 + d * .24, sin(t * 3 + i) * .07, i % 2, d, i]); }
+  const pop = Math.min(1, seg(u, 0, .05), 1 - seg(u, .95, 1)), ring = front => tags.filter(k => (k[6] > 0) === front).sort((a, b) => a[6] - b[6]).forEach(k => { if (k[7] === 2 && grab > .05) return; tag(k[0], k[1], k[2], k[3] * pop, k[4], k[5]); });
+  ring(false); hero(160, 138, .98, grab > .5 ? { hood: r, cape: [-42 + sin(t * 3) * 8, 26], legs: 'wide', mood: 'yell', L: [-27, -6, -15, 7], R: [31, -38, 27, -70] } : { hood: r, cape: sway(), cross: 1, legs: 'wide', mood: 'smirk', head: sin(t * 2) * .04, look: [cos(spin) * 1.6, 0] }); ring(true);
+  if (grab > .05) tag(pick, 188, 44, 1.5 * grab, sin(t * 16) * .05, 1);
+}],
 gcetts: ['Comic Veenu, in a GCETTS hoodie, heaves up the Department Rank 1 trophy while a crowd of dots cheers', t => {
   const u = loop(t, 8), k = seg(u, .14, .27), shake = u < .14 ? sin(t * 40) * 2 : 0, bob = k * Math.abs(sin(t * 7)) * 5;
   for (let i = 0; i < 13; i++) { const a = -Math.PI * (i + .5) / 13 + sin(t) * .05; c.globalAlpha = .16 * k; path([[160, 60], [160 + cos(a - .07) * 320, 60 + sin(a - .07) * 320], [160 + cos(a + .07) * 320, 60 + sin(a + .07) * 320]], 0, INK, INK); } c.globalAlpha = 1;
