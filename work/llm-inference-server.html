@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One small GPU, many people waiting · Veenu Chhabra</title>
+<meta name="description" content="Case study: an LLM inference server written from scratch, with continuous batching, that reaches 11.3 times the throughput of one-at-a-time generation on a 4 GB GPU.">
+<link rel="canonical" href="https://gods-gift.github.io/work/llm-inference-server.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One small GPU, many people waiting · Veenu Chhabra">
+<meta property="og:description" content="Case study: an LLM inference server written from scratch, with continuous batching, that reaches 11.3 times the throughput of one-at-a-time generation on a 4 GB GPU.">
+<meta property="og:url" content="https://gods-gift.github.io/work/llm-inference-server.html">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="../">Veenu Chhabra</a><a href="../#projects">All projects</a><a class="hide" href="../#contact">Contact</a><button id="motion" type="button">Pause motion</button></header>
+<main>
+<div class="top"><div><span class="kick">LLM Inference Server from Scratch</span><h1>One small GPU, many people waiting</h1><p class="lede">A language model server written from scratch in PyTorch, built to answer many people at once on a 4 GB laptop GPU.</p>
+<div class="acts"><a class="btn solid" href="https://github.com/gods-gift/llm-inference-server" target="_blank" rel="noopener">View the code</a></div></div>
+<canvas class="panel" data-move="2" data-hood="ai" role="img" aria-label="Comic Veenu performing a hero move"></canvas></div>
+<div class="facts"><div><b>11.3×</b><span>the throughput of answering one request at a time</span></div><div><b>0.53 s</b><span>to the first word for 95% of requests, at 1.2 requests a second</span></div><div><b>7.6×</b><span>faster first word when prompts share a long opening</span></div></div>
+<section><h2>The problem</h2><p>If a GPU answers one person at a time, everyone else waits. Grouping requests helps, but a simple group is only as fast as its longest answer: in my tests, on average just 6.4 of 16 places were doing useful work.</p><p>I built the engine myself to find out which ideas pay off on small hardware, and by how much.</p></section>
+<section><h2>How it works</h2><ol class="steps"><li><strong>My own Qwen2.5 model</strong>Written in PyTorch, with tests that check its output against Hugging Face.</li><li><strong>Continuous batching</strong>After every word, finished answers leave and waiting requests take their place, so the GPU stays full.</li><li><strong>A prefix cache</strong>Prompts that begin the same way reuse work already done.</li><li><strong>Smaller weights</strong>int8 and int4 versions I wrote, compared with the bitsandbytes library.</li><li><strong>An OpenAI-compatible server</strong>Streaming, a limited queue, cancelling when someone disconnects, and live metrics.</li></ol></section>
+<section><h2>Choices that mattered</h2><div class="two"><div><h3>Measuring from when a request should arrive</h3><p>The load test counts waiting time from the scheduled arrival, so a slow server cannot hide its queue.</p></div><div><h3>Checking the “obvious” setting</h3><p>Half precision is the usual default, but this GPU reads prompts 3.5× faster in full precision. The server now times both and picks the faster.</p></div><div><h3>Keeping the working batch packed</h3><p>When a request finishes, the last one moves into its place, so no time is spent on empty rows.</p></div><div><h3>Being fair to the baseline</h3><p>Hugging Face quietly applied a repetition penalty from the model’s settings. I switched it off so both sides did the same work.</p></div></div></section>
+<section><h2>What happened</h2><figure class="chart"><figcaption>Words produced per second, in tokens<span>Qwen2.5-0.5B on a GTX 1650, median of 3 runs. Higher is better.</span></figcaption><div class="hb"><span>One at a time (Hugging Face)</span><div class="" data-tip="One at a time (Hugging Face): 15"><i style="width:5.9%"></i><b>15</b></div><span>This engine, one at a time</span><div class="" data-tip="This engine, one at a time: 21"><i style="width:8.3%"></i><b>21</b></div><span>Simple batches of 16</span><div class="" data-tip="Simple batches of 16: 94"><i style="width:37.0%"></i><b>94</b></div><span>Continuous batching, 16</span><div class="me" data-tip="Continuous batching, 16: 172"><i style="width:67.8%"></i><b>172</b></div><span>Continuous batching, 32</span><div class="me" data-tip="Continuous batching, 32: 198"><i style="width:78.0%"></i><b>198</b></div></div><details><summary>See the numbers</summary><div class="scroll"><table><tr><th>Requests a second</th><th>Simple batches: first word (95%)</th><th>Continuous: first word (95%)</th></tr><tr><td>0.22</td><td>9.5 s</td><td>0.43 s</td></tr><tr><td>0.83</td><td>12.2 s</td><td>0.41 s</td></tr><tr><td>1.2</td><td>21.6 s</td><td>0.53 s</td></tr><tr><td>1.7</td><td>63.2 s</td><td>1.5 s</td></tr><tr><td>2.0</td><td>92.7 s</td><td>3.1 s</td></tr><tr><td>2.3</td><td>130.5 s</td><td>10.6 s</td></tr></table></div></details></figure><p>The bigger win is waiting time. At 1.2 requests a second, continuous batching met the speed target for every request; simple batching managed 5%. It stops keeping up at about 2 requests a second, its measured limit.</p></section>
+<section><h2>The honest part</h2><p>Two things did not work out. Splitting long prompts into chunks smoothed out pauses but doubled the wait for short chats, so requests on target fell from 99% to 83%. And for a single offline request, my engine is no faster than Hugging Face: the gain comes from scheduling.</p></section>
+<section class="black"><h2>What I’d do differently</h2><ul><li>Compare against vLLM and TGI, the tools teams use in production. I only compared with one-at-a-time generation.</li><li>Store the cache in pages instead of reserving a fixed block per request, to fit more people in the same memory.</li><li>Repeat each waiting-time test with several random seeds. Each point is one run today.</li></ul></section>
+<section><h2>Ask me about</h2><ul style="padding-left:1.2rem"><li>Why does continuous batching beat simple batching at the same batch size?</li><li>What would change on a server GPU?</li><li>When is a prefix cache worth the memory?</li></ul></section>
+<nav class="next" aria-label="More"><a class="btn solid" href="rag-over-sec-filings.html">Next: RAG over SEC Filings</a><a class="btn" href="../#projects">All projects</a></nav>
+</main>
+<script src="../assets/comic.js"></script>
+</body>
+</html>

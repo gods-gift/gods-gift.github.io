@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veenu Chhabra · M.S. by Research CSE @ IIT Bombay</title>
+<meta name="description" content="I build and measure machine learning systems, from LLM inference to fraud detection, and research graph neural networks at IIT Bombay. See projects, live demos and my resume.">
+<link rel="canonical" href="https://gods-gift.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veenu Chhabra">
+<meta property="og:title" content="Veenu Chhabra · ML Researcher &amp; Systems Engineer">
+<meta property="og:description" content="I build and measure machine learning systems, from LLM inference to fraud detection, and research graph neural networks at IIT Bombay. See projects, live demos and my resume.">
+<meta property="og:url" content="https://gods-gift.github.io/">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero, ML Researcher and Systems Engineer at IIT Bombay">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
@@ -284,6 +297,21 @@ canvas[data-scene=landing]{cursor:pointer}
 #sound:focus-visible,#vol:focus-visible,#mute:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
 @media(max-width:640px){.sound{margin-right:.7rem}#motion{min-width:0!important;margin-right:.7rem!important}}
 @media(max-width:350px){nav{padding:0 .7rem!important}#motion{font-size:.8rem!important}.nav-cta{padding:.5rem .7rem!important}}
+/* ── 30-SECOND VIEW ── */
+.p-links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}.more{margin-top:1.1rem}
+#quick[hidden]{display:none}
+html.quick body{background:#fff}html.quick body>:not(#quick){display:none!important}
+#quick{max-width:920px;margin:0 auto;padding:2rem 1.5rem 3rem;line-height:1.5}
+.q-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.q-roles{display:flex;flex-wrap:wrap;border:3px solid var(--ink);border-radius:8px;padding:.2rem}
+.q-roles button{font:700 .95rem var(--body);padding:.4rem .8rem;border:0;border-radius:4px;background:none;color:var(--ink);cursor:pointer}.q-roles button[aria-pressed=true]{background:var(--ink);color:#fff}
+#quick h1{font-size:clamp(2.6rem,7vw,3.8rem);line-height:1}#quick h2{font-size:1.6rem;margin:2rem 0 .7rem;border-bottom:3px solid var(--ink)}
+.q-intro{font-size:1.15rem;max-width:44rem;margin:.6rem 0 1.1rem}.q-acts{display:flex;flex-wrap:wrap;gap:.7rem}.q-acts .btn{padding:.5rem 1.1rem}
+.q-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.8rem}.q-facts b{display:block;font:400 2rem/1.1 var(--display)}.q-facts span{display:block;line-height:1.3}
+.q-proj{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem 1.4rem;padding:.9rem 0;border-bottom:1.5px solid var(--line)}.q-proj>b{font:400 2rem/1.1 var(--display)}.q-proj>b span{display:block;font:400 .92rem/1.3 var(--body);color:var(--text3)}.q-proj h3{font-size:1.3rem}
+#quick ul{list-style:none;display:grid;gap:.35rem}.q-skills{line-height:1.7}
+@media(max-width:640px){.q-facts{grid-template-columns:1fr 1fr}.q-proj{grid-template-columns:1fr}.q-proj>b span{display:inline;margin-left:.5rem}}
+@media print{html.quick .q-bar,html.quick .q-acts button{display:none}html.quick #quick{padding:0;font-size:11pt}html.quick .btn{box-shadow:none}}
 /* ── RESPONSIVE ── */
 @media(max-width:940px){
   #hero{grid-template-columns:1fr;min-height:0;gap:2.5rem}
@@ -335,6 +363,9 @@ canvas[data-scene=landing]{cursor:pointer}
   <div id="progress"></div><div id="walker" role="slider" tabindex="0" aria-label="Scroll the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b aria-hidden="true">Drag me!</b></div>
 </nav>
 
+<!-- ═══════════════ 30-SECOND VIEW (filled in by script from the cards below) ═══════════════ -->
+<section id="quick" aria-label="30-second view" hidden></section>
+
 <!-- ═══════════════ HERO ═══════════════ -->
 <section id="hero">
   <div class="hero-content">
@@ -350,6 +381,7 @@ canvas[data-scene=landing]{cursor:pointer}
     <div class="hero-cta">
       <a href="#research" class="btn btn-primary" id="hero-cta-primary">View Research ↓</a>
       <a href="#contact" class="btn btn-outline">Resume &amp; Contact</a>
+      <button class="btn btn-outline" id="quick-open" type="button">30-second view</button>
     </div>
     <div class="hero-stats">
       <div class="hero-stat">
@@ -373,7 +405,7 @@ canvas[data-scene=landing]{cursor:pointer}
   <figure class="hero-graph">
     <canvas id="hero-canvas" role="img" aria-label="Animated graph of two clusters joined by a single edge. Messages between the clusters queue up at that edge."></canvas>
     <figcaption>
-      <div><strong>My thesis, simplified.</strong> Every message between the two clusters has to squeeze through one edge, so they pile up. Add edges and they flow. My projects work the same way.</div>
+      <div><strong>My thesis, simplified.</strong> Every message between the two clusters has to squeeze through one edge, so they pile up. Add edges and they flow. My projects work the same way. <a href="thesis.html">Play the full story</a></div>
       <button class="btn btn-outline" id="rewire" type="button" aria-pressed="false">Rewire the graph</button>
       <div id="queue-read"></div>
     </figcaption>
@@ -480,6 +512,7 @@ canvas[data-scene=landing]{cursor:pointer}
           <li>Analyzing bottlenecks through effective resistance, graph curvature, spectral graph theory, and Jacobian sensitivity metrics to characterize structural failure modes.</li>
           <li>Exploring task-aware diagnostics, graph rewiring strategies, and topology-aware architectures to improve information propagation on diverse graph learning benchmarks.</li>
         </ul>
+        <p class="more"><a class="p-link" href="thesis.html">Play the interactive story →</a></p>
       </div>
     </div>
 
@@ -669,7 +702,7 @@ canvas[data-scene=landing]{cursor:pointer}
           <div><dt>What changed</dt><dd>It caught an injected shift in 27 hours and raised PR-AUC from 0.74 to 0.96 against a model left alone.</dd></div>
         </dl>
           <div class="p-tags"><span class="tag">MLOps</span><span class="tag">Streaming</span><span class="tag">LightGBM</span><span class="tag">Drift Detection</span><span class="tag">SHAP</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/realtime-fraud-detection" target="_blank" rel="noopener" aria-label="Real-Time Fraud Detection code on GitHub">View code →</a>
+          <div class="p-links"><a class="p-link" href="demo.html" aria-label="Try the live demo: Real-Time Fraud Detection">Try the live demo →</a><a class="p-link" href="work/fraud-detection.html" aria-label="Read the case study: Real-Time Fraud Detection">Read the case study →</a><a class="p-link" href="https://github.com/gods-gift/realtime-fraud-detection" target="_blank" rel="noopener" aria-label="Real-Time Fraud Detection code on GitHub">View code →</a></div>
         </div>
       </div>
     </article>
@@ -689,7 +722,7 @@ canvas[data-scene=landing]{cursor:pointer}
           <div><dt>What changed</dt><dd>172 tokens/s on a 4 GB GPU: 11.3× one-at-a-time Hugging Face generation, with p95 time to first token of 0.53 s at 1.2 requests/s.</dd></div>
         </dl>
           <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">FastAPI</span><span class="tag">KV Cache</span><span class="tag">Quantization</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/llm-inference-server" target="_blank" rel="noopener" aria-label="LLM Inference Server from Scratch code on GitHub">View code →</a>
+          <div class="p-links"><a class="p-link" href="work/llm-inference-server.html" aria-label="Read the case study: LLM Inference Server from Scratch">Read the case study →</a><a class="p-link" href="https://github.com/gods-gift/llm-inference-server" target="_blank" rel="noopener" aria-label="LLM Inference Server from Scratch code on GitHub">View code →</a></div>
         </div>
       </div>
     </article>
@@ -709,7 +742,7 @@ canvas[data-scene=landing]{cursor:pointer}
           <div><dt>What changed</dt><dd>The right filing lands in the top 5 for 97% of 150 FinanceBench questions. Dense search beat BM25 3.4× on Recall@5, and the popular hybrid default made results worse.</dd></div>
         </dl>
           <div class="p-tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Reranking</span><span class="tag">LLM Evaluation</span><span class="tag">Ollama</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/rag-evaluation" target="_blank" rel="noopener" aria-label="RAG over SEC Filings code on GitHub">View code →</a>
+          <div class="p-links"><a class="p-link" href="work/rag-over-sec-filings.html" aria-label="Read the case study: RAG over SEC Filings">Read the case study →</a><a class="p-link" href="https://github.com/gods-gift/rag-evaluation" target="_blank" rel="noopener" aria-label="RAG over SEC Filings code on GitHub">View code →</a></div>
         </div>
       </div>
     </article>
@@ -809,7 +842,7 @@ canvas[data-scene=landing]{cursor:pointer}
           <div><dt>What changed</dt><dd>Recall@10 of 0.278, 6.4× a popularity baseline, served at 2.6 ms p95 on one worker and ~1,400 requests/s on four.</dd></div>
         </dl>
           <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/two-stage-recommender" target="_blank" rel="noopener" aria-label="Two-Stage Movie Recommender code on GitHub">View code →</a>
+          <div class="p-links"><a class="p-link" href="work/movie-recommender.html" aria-label="Read the case study: Two-Stage Movie Recommender">Read the case study →</a><a class="p-link" href="https://github.com/gods-gift/two-stage-recommender" target="_blank" rel="noopener" aria-label="Two-Stage Movie Recommender code on GitHub">View code →</a></div>
         </div>
       </div>
     </article>
@@ -978,7 +1011,7 @@ canvas[data-scene=landing]{cursor:pointer}
 
 <!-- ═══════════════ SKILLS ═══════════════ -->
 <section class="section-wrap grey" id="skills">
-  <div class="head-scene fi"><h2 class="section-title">Technical Arsenal</h2><div><canvas data-scene="moves"></canvas><div id="moves" role="group" aria-label="Pick a superhero move"></div></div></div>
+  <div class="head-scene fi"><h2 class="section-title">Technical Arsenal</h2><div><canvas data-scene="moves"></canvas><div id="moves" role="group" aria-label="Pick a superhero move"></div><p class="more"><a class="btn btn-primary" href="game.html">Play the game: Bug fight</a></p></div></div>
   <div class="skills-wrap">
     <div class="sk-group fi">
       <h3 class="sk-title">Languages</h3>
@@ -2332,20 +2365,25 @@ document.querySelector('canvas[data-scene=landing]').addEventListener('click', (
 (function(){
   const btn = document.getElementById('sound'), pop = document.getElementById('volume'), bar = document.getElementById('vol'), num = document.getElementById('vol-num'), mute = document.getElementById('mute');
   const Ax = window.AudioContext || window.webkitAudioContext; if (!Ax) { btn.hidden = true; return; }
-  let level = 30, back = 30, ax, tune, gain, rest = 0;              // level is a percentage; back is where unmuting returns to
+  let level = 30, back = 30, ax, gain, src, load, on = false, rest = 0, hush = false, was = false; const LOOP = 140.487805;              // level is a percentage; back is where unmuting returns to
   try { const v = localStorage.getItem('volume'); if (v !== null && v >= 0 && v <= 100) level = +v; } catch (e) {} if (level) back = level;
-  const show = () => { btn.classList.toggle('off', !level); btn.classList.toggle('live', !!(level && tune && !tune.paused)); bar.value = level; bar.style.setProperty('--at', level + '%'); num.textContent = level + '%'; mute.textContent = level ? 'Mute' : 'Unmute'; btn.setAttribute('aria-label', 'Music volume, ' + (level ? level + '%' : 'muted')); };
+  const show = () => { btn.classList.toggle('off', !level); btn.classList.toggle('live', !!(level && on)); bar.value = level; bar.style.setProperty('--at', level + '%'); num.textContent = level + '%'; mute.textContent = level ? 'Mute' : 'Unmute'; btn.setAttribute('aria-label', 'Music volume, ' + (level ? level + '%' : 'muted')); };
   const fade = (v, s) => { const t = ax.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(v, t + s); };
   const start = async s => {
-    if (!ax) { ax = new Ax(); tune = new Audio('audio/freedom-groove.m4a?v=2'); tune.loop = true; gain = ax.createGain(); gain.gain.value = 0; ax.createMediaElementSource(tune).connect(gain); gain.connect(ax.destination); for (const e of ['play', 'pause']) tune.addEventListener(e, show); }
-    clearTimeout(rest); try { ax.resume(); await tune.play(); } catch (e) { return show(); }
-    if (level && !document.hidden) fade(level / 100, s); else stop(.1);
+    if (hush) return; on = true; show(); clearTimeout(rest);
+    if (!ax) { ax = new Ax(); gain = ax.createGain(); gain.gain.value = 0; gain.connect(ax.destination); }
+    try {
+      ax.resume(); load = load || fetch('audio/freedom-groove.m4a?v=3').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => ax.decodeAudioData(b)); const tune = await load;
+      if (!src) { src = ax.createBufferSource(); src.buffer = tune; src.loop = true; src.loopStart = .25; src.loopEnd = .25 + LOOP; src.connect(gain); src.start(0, .5); }   // the file holds a little extra at both ends, so the join is exact
+    } catch (e) { load = null; on = false; return show(); }
+    if (on && level && !document.hidden) fade(level / 100, s); else stop(.1);
   };
-  const stop = s => { if (!ax) return; fade(0, s); clearTimeout(rest); rest = setTimeout(() => { tune.pause(); ax.suspend(); }, s * 1000 + 60); };
-  const set = v => { level = Math.round(v); if (level) back = level; try { localStorage.setItem('volume', level); } catch (e) {} if (!level) stop(.2); else if (tune && !tune.paused) { clearTimeout(rest); fade(level / 100, .12); } else start(.4); show(); };
+  const stop = s => { on = false; show(); if (!ax) return; fade(0, s); clearTimeout(rest); rest = setTimeout(() => ax.suspend(), s * 1000 + 60); };
+  const set = v => { level = Math.round(v); if (level) back = level; try { localStorage.setItem('volume', level); } catch (e) {} if (!level) stop(.2); else if (on) { if (src) fade(level / 100, .12); } else start(.4); show(); };
+  window.quietMusic = yes => { if (yes) { was = on; hush = true; stop(.2); } else { hush = false; if (was && level) start(1); } };   // the 30-second view is silent
   const open = yes => { pop.hidden = !yes; btn.setAttribute('aria-expanded', yes); };
   /* browsers only allow sound after a click, tap or key press, so the first one starts it */
-  const first = e => { if (pop.contains(e.target)) return; removeEventListener('click', first); removeEventListener('keydown', first); if (level && !(tune && !tune.paused)) start(2.5); };
+  const first = e => { if (hush || pop.contains(e.target)) return; removeEventListener('click', first); removeEventListener('keydown', first); if (level && !on) start(2.5); };
   addEventListener('click', first); addEventListener('keydown', first);
   btn.addEventListener('click', () => { open(pop.hidden); if (!pop.hidden) bar.focus({ preventScroll: true }); });
   bar.addEventListener('input', () => set(+bar.value)); mute.addEventListener('click', () => set(level ? 0 : back));
@@ -2359,6 +2397,39 @@ document.querySelector('canvas[data-scene=landing]').addEventListener('click', (
   addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('.sound')) open(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
   document.addEventListener('visibilitychange', () => { if (ax && level) document.hidden ? stop(.2) : start(1); }); show();
+})();
+
+/* ═══════ LINKS FOR EACH JOB PROFILE (?role=swe, ai, ml or ds) AND THE 30-SECOND VIEW (?view=quick) ═══════ */
+(function(){
+  const box = document.getElementById('quick'), openBtn = document.getElementById('quick-open'), root = document.documentElement, asked = new URLSearchParams(location.search);
+  const TOP = { swe: ['kv', 'docker', 'llm'], ai: ['llm', 'rag', 'lora'], ml: ['llm', 'fraud', 'rec'], ds: ['credit', 'ab', 'uplift'] };
+  let chosen = ROLES[asked.get('role')] ? asked.get('role') : '', paused_here = false;
+  const add = (p, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; p.append(e); return e; };
+  const link = (p, text, href, cls) => { const a = add(p, 'a', text, cls); a.href = href; if (/^http|\.pdf$/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
+  const note = () => { const q = new URLSearchParams(location.search); chosen ? q.set('role', chosen) : q.delete('role'); root.classList.contains('quick') ? q.set('view', 'quick') : q.delete('view'); const t = q.toString(); history.replaceState(null, '', location.pathname + (t ? '?' + t : '') + location.hash); document.title = 'Veenu Chhabra · ' + (chosen ? ROLES[chosen].label : 'M.S. by Research CSE @ IIT Bombay'); };
+  function fill() {
+    const role = root.dataset.role, hold = box.contains(document.activeElement) && document.activeElement.dataset.q; box.textContent = '';
+    const bar = add(box, 'div', '', 'q-bar'), tabs = add(bar, 'div', '', 'q-roles'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Job profile');
+    for (const r in ROLES) { const b = add(tabs, 'button', ROLES[r].label); b.type = 'button'; b.dataset.q = r; b.setAttribute('aria-pressed', r === role); b.addEventListener('click', () => setRole(r)); }
+    const back = add(bar, 'button', 'Back to the comic', 'btn btn-outline'); back.type = 'button'; back.id = 'quick-close'; back.addEventListener('click', () => quick(false));
+    add(box, 'h1', 'Veenu Chhabra'); add(box, 'p', '', 'q-intro').innerHTML = ROLES[role].intro;
+    const acts = add(box, 'div', '', 'q-acts'), cv = document.getElementById('resume-link'), mail = document.querySelector('#contact a[href^="mailto:"]');
+    link(acts, cv.textContent, cv.getAttribute('href'), 'btn btn-primary'); link(acts, 'Email', mail.getAttribute('href'), 'btn btn-outline'); link(acts, 'LinkedIn', 'https://www.linkedin.com/in/veenu-chhabra/', 'btn btn-outline'); link(acts, 'GitHub', 'https://github.com/gods-gift', 'btn btn-outline');
+    const facts = add(box, 'div', '', 'q-facts'); for (const [a, b] of [['9.34', 'CPI, M.S. by Research CSE, IIT Bombay'], ['#1', 'Department rank, B.Tech IT, GCETTS'], ['282', 'GATE DA rank, 2024'], ['20+', 'projects, most with public code']]) { const d = add(facts, 'div'); add(d, 'b', a); add(d, 'span', b); }
+    add(box, 'h2', 'Top projects');
+    for (const id of TOP[role]) { const card = document.querySelector('.stop[data-id="' + id + '"]'), row = add(box, 'div', '', 'q-proj'), f = add(row, 'b', card.querySelector('.p-fig b').textContent), d = add(row, 'div'); add(f, 'span', card.querySelector('.p-fig span').textContent); add(d, 'h3', card.querySelector('.p-title').textContent); add(d, 'p', card.querySelector('.p-story div:last-child dd').textContent); const l = add(d, 'div', '', 'p-links'); card.querySelectorAll('.p-link').forEach(a => l.append(a.cloneNode(true))); }
+    add(box, 'h2', 'Research'); const ul = add(box, 'ul'); add(ul, 'li', 'M.S. thesis: over-squashing in Graph Neural Networks, with Prof. Abir De, IIT Bombay.'); add(ul, 'li', 'Dolby Laboratories collaboration: turning raw video into graph datasets with vision-language models.'); add(ul, 'li', 'Adversarial attacks and defences for deep learning models and GNNs.');
+    add(box, 'h2', 'Skills'); add(box, 'p', ROLES[role].skills.join(', '), 'q-skills');
+    if (hold) { const b = box.querySelector('[data-q="' + root.dataset.role + '"]'); if (b) b.focus(); }
+  }
+  function quick(on) {
+    if (on === root.classList.contains('quick')) return; if (on && moving()) { paused_here = true; motion.click(); }
+    root.classList.toggle('quick', on); box.hidden = !on; if (window.quietMusic) quietMusic(on); if (on) fill(); note(); scrollTo({ top: 0, behavior: 'instant' });
+    if (on) document.getElementById('quick-close').focus({ preventScroll: true }); else { if (paused_here && paused) motion.click(); paused_here = false; onScroll(); openBtn.focus({ preventScroll: true }); }
+  }
+  const base = setRole; window.setRole = role => { base(role); chosen = role; note(); if (root.classList.contains('quick')) fill(); };
+  openBtn.addEventListener('click', () => quick(true)); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('quick')) quick(false); });
+  if (chosen) window.setRole(chosen); if (asked.get('view') === 'quick') quick(true);
 })();
 </script>
 </body>

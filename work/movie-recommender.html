@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ten good movies in three milliseconds · Veenu Chhabra</title>
+<meta name="description" content="Case study: a two-stage movie recommender with two-tower retrieval and a LightGBM ranker, 6.4 times the popularity baseline at 2.6 ms p95.">
+<link rel="canonical" href="https://gods-gift.github.io/work/movie-recommender.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ten good movies in three milliseconds · Veenu Chhabra">
+<meta property="og:description" content="Case study: a two-stage movie recommender with two-tower retrieval and a LightGBM ranker, 6.4 times the popularity baseline at 2.6 ms p95.">
+<meta property="og:url" content="https://gods-gift.github.io/work/movie-recommender.html">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="../">Veenu Chhabra</a><a href="../#projects">All projects</a><a class="hide" href="../#contact">Contact</a><button id="motion" type="button">Pause motion</button></header>
+<main>
+<div class="top"><div><span class="kick">Two-Stage Movie Recommender</span><h1>Ten good movies in three milliseconds</h1><p class="lede">A fast first pass picks 100 candidates from 3,706 movies, and a careful second pass puts them in order.</p>
+<div class="acts"><a class="btn solid" href="https://github.com/gods-gift/two-stage-recommender" target="_blank" rel="noopener">View the code</a></div></div>
+<canvas class="panel" data-move="4" data-hood="ml" role="img" aria-label="Comic Veenu performing a hero move"></canvas></div>
+<div class="facts"><div><b>6.4×</b><span>the Recall@10 of recommending popular movies</span></div><div><b>2.6 ms</b><span>for 95% of requests, on one worker</span></div><div><b>1,401</b><span>requests a second on four workers</span></div></div>
+<section><h2>The problem</h2><p>The most accurate model is too slow to run on every movie for every visitor. The fastest one is not good enough to choose the final ten.</p><p>So large recommenders work in two stages. I built both, then measured which part earns its place.</p></section>
+<section><h2>How it works</h2><ol class="steps"><li><strong>Two towers</strong>One PyTorch network describes the viewer, another describes each movie. Good matches land close together.</li><li><strong>FAISS shortlists 100</strong>It finds the nearest movies and skips the ones already watched.</li><li><strong>LightGBM puts them in order</strong>21 features, including how often one movie follows another across all viewers.</li><li><strong>FastAPI serves it</strong>Both stages run on every request and report how long each took.</li></ol></section>
+<section><h2>Choices that mattered</h2><div class="two"><div><h3>Ranking the whole catalogue</h3><p>Every model is scored against all 3,706 movies. Testing against a few random ones is easier and makes results look better than they are.</p></div><div><h3>Removing features to see what matters</h3><p>Without the “what follows what” features, the ranker only matched the first stage. They provide almost all of its gain.</p></div><div><h3>One code path for features</h3><p>Training and serving build features with the same class, using only what happened before the prediction.</p></div><div><h3>Fixing the waiting, not the model</h3><p>Each request is about 1 ms of work, so threads fighting over Python’s lock had pushed the 95% time to about 900 ms with 16 users. Running requests inline fixed it.</p></div></div></section>
+<section><h2>What happened</h2><figure class="chart"><figcaption>Viewers whose next movie was in the top 10<span>6,040 viewers, full catalogue, Recall@10. Higher is better.</span></figcaption><div class="hb"><span>Most popular movies</span><div class="" data-tip="Most popular movies: 3.6%"><i style="width:10.2%"></i><b>3.6%</b></div><span>First stage only</span><div class="" data-tip="First stage only: 23.4%"><i style="width:65.5%"></i><b>23.4%</b></div><span>Both stages, no “what follows what”</span><div class="" data-tip="Both stages, no “what follows what”: 23.4%"><i style="width:65.7%"></i><b>23.4%</b></div><span>Both stages</span><div class="me" data-tip="Both stages: 27.8%"><i style="width:78.0%"></i><b>27.8%</b></div></div><details><summary>See the numbers</summary><div class="scroll"><table><tr><th>Method</th><th>Recall@10</th><th>NDCG@10</th><th>Recall@100</th><th>MRR</th></tr><tr><td>Most popular</td><td>0.0363</td><td>0.0178</td><td>0.2260</td><td>0.0180</td></tr><tr><td>First stage only</td><td>0.2336</td><td>0.1315</td><td>0.6028</td><td>0.1138</td></tr><tr><td>Both stages</td><td>0.2780</td><td>0.1617</td><td>0.6028</td><td>0.1387</td></tr></table></div></details></figure><p>The second stage added 19% to Recall@10. My first ranker was slightly worse than having none at all, which is what led me to the “what follows what” features.</p></section>
+<section><h2>The honest part</h2><p>In 40% of cases the right movie never reaches the second stage, so better ranking alone cannot fix those. Speeds were measured with the tester on the same quiet laptop, so they leave out network time.</p></section>
+<section class="black"><h2>What I’d do differently</h2><ul><li>Use a sequence model for the viewer. Averaging the last 50 movies blurs what they just watched, and the first stage is the ceiling.</li><li>Split the data by calendar date, as a live system would see it. The usual split holds out each viewer’s last movie.</li><li>Give the ranker more examples. It trained on one per viewer.</li></ul></section>
+<section><h2>Ask me about</h2><ul style="padding-left:1.2rem"><li>Why not use the ranker on every movie?</li><li>How did you avoid leaking the future into features?</li><li>What would change with ten million movies?</li></ul></section>
+<nav class="next" aria-label="More"><a class="btn solid" href="fraud-detection.html">Next: Real-Time Fraud Detection</a><a class="btn" href="../#projects">All projects</a></nav>
+</main>
+<script src="../assets/comic.js"></script>
+</body>
+</html>

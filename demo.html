@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can you fool the fraud model? · Veenu Chhabra</title>
+<meta name="description" content="Live demo: make a card payment and watch two real fraud-detection models judge it in your browser.">
+<link rel="canonical" href="https://gods-gift.github.io/demo.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can you fool the fraud model? · Veenu Chhabra">
+<meta property="og:description" content="Live demo: make a card payment and watch two real fraud-detection models judge it in your browser.">
+<meta property="og:url" content="https://gods-gift.github.io/demo.html">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+.tricks{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1rem}
+.tricks button{justify-content:flex-start;text-align:left;box-shadow:none}
+.tricks button[aria-pressed=true]{background:var(--ink);color:#fff}
+#note{min-height:3.4em;margin-bottom:.6rem}
+.lab{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:start}
+#pay{background:#fff;border:4px solid var(--ink);padding:1.4rem;display:grid;gap:1rem}
+#pay label{font-weight:700;display:block}#pay .row{display:flex;justify-content:space-between;font-weight:700}
+#pay input[type=range]{width:100%;height:2rem;accent-color:#0B0B0B;cursor:pointer}
+#pay select{width:100%;font:700 1rem var(--body);padding:.55rem;border:3px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);margin-top:.25rem}
+#pay select:disabled{opacity:.45}
+#pay .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#pay .tick{display:flex;gap:.6rem;align-items:center;min-height:2rem;cursor:pointer}#pay .tick input{width:1.3rem;height:1.3rem;accent-color:#0B0B0B;flex:none}
+#results{display:grid;gap:1.2rem;position:sticky;top:5rem}
+.model{background:#fff;border:4px solid var(--ink);padding:1.2rem 1.4rem}
+.model header{display:flex;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:.9rem}.model header p{line-height:1.3;color:var(--text3)}
+.stamp{font:400 1.45rem/1 var(--display);letter-spacing:.03em;border:3px solid var(--ink);padding:.4rem .7rem .3rem;white-space:nowrap}
+.flag .stamp{background:var(--ink);color:#fff;transform:rotate(-3deg)}
+.meter{position:relative;height:1.1rem;border:2px solid var(--ink);background:linear-gradient(90deg,#fff 40%,#C9C9C9 40%)}
+.meter::after{content:'';position:absolute;left:40%;top:-7px;bottom:-7px;border-left:3px dashed var(--ink)}
+.needle{position:absolute;top:50%;width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem;border-radius:50%;background:var(--ink);border:3px solid #fff;outline:2px solid var(--ink);transition:left .35s cubic-bezier(.2,1.5,.4,1);z-index:1}
+.score{display:block;font-weight:700;margin-top:.7rem}.why{line-height:1.4}
+#verdict{font:400 1.6rem/1.15 var(--display);letter-spacing:.02em;min-height:1.2em}
+@media(max-width:800px){.tricks{grid-template-columns:1fr 1fr}.lab{grid-template-columns:1fr}#results{position:static}.model header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="logo" href="./">Veenu Chhabra</a><a href="./#projects">All projects</a><a class="hide" href="./#contact">Contact</a><button id="motion" type="button">Pause motion</button></header>
+<main>
+<div class="top"><div><span class="kick">Live demo</span><h1>Can you fool the fraud model?</h1><p class="lede">Make a card payment and watch two of my real models judge it. One was trained once and left alone. The other noticed fraud had changed and retrained.</p></div>
+<canvas class="panel" data-move="1" data-hood="ml" role="img" aria-label="Comic Veenu defeats a giant bug with one punch"></canvas></div>
+<section aria-label="Try a payment"><div class="tricks" role="group" aria-label="Ready-made payments"><button class="btn" type="button" data-story="ring">New gift-card scam</button><button class="btn" type="button" data-story="takeover">Stolen password, 2 am</button><button class="btn" type="button" data-story="cloned">Cloned card</button><button class="btn" type="button" data-story="groceries">Weekly groceries</button></div>
+<p id="note" aria-live="polite"></p>
+<div class="lab"><form id="pay">
+<div><div class="row"><label for="amount">Amount</label><output id="amount-out" for="amount"></output></div><input type="range" id="amount" name="amount" min="1" max="600" value="110"><small>This cardholder usually spends about $45.</small></div>
+<div><div class="row"><label for="hour">Time</label><output id="hour-out" for="hour"></output></div><input type="range" id="hour" name="hour" min="0" max="23" value="13"></div>
+<div class="pair"><div><label for="channel">Paid</label><select id="channel" name="channel"><option value="online">Online</option><option value="pos">In a shop</option><option value="atm">At a cash machine</option></select></div><div><label for="category">For</label><select id="category" name="category"><option value="grocery">Groceries</option><option value="restaurant">Restaurant</option><option value="gas">Fuel</option><option value="retail">Clothes and retail</option><option value="electronics">Electronics</option><option value="travel">Travel</option><option value="jewelry">Jewellery</option><option value="pharmacy">Pharmacy</option><option value="entertainment">Entertainment</option><option value="digital_goods">Gift cards and digital goods</option></select></div></div>
+<div><div class="row"><label for="burst">Other payments in the last hour</label><output id="burst-out" for="burst"></output></div><input type="range" id="burst" name="burst" min="0" max="8" value="0"><input type="hidden" name="each" value="60"></div>
+<div><label class="tick"><input type="checkbox" name="far">In another city, 980 km from home</label><label class="tick"><input type="checkbox" name="device">From a device never seen before</label><label class="tick"><input type="checkbox" name="shop">At a shop never used before</label></div>
+</form>
+<div id="results" aria-busy="true"><p id="verdict" aria-live="polite">Loading the models…</p><article class="model" id="old"><header><div><h3>Left alone</h3><p>Trained once, never updated</p></div><span class="stamp">…</span></header><div class="meter" aria-hidden="true"><i class="needle"></i></div><span class="score"></span><p class="why"></p></article><article class="model" id="new"><header><div><h3>Retrained</h3><p>Learned from the newest fraud</p></div><span class="stamp">…</span></header><div class="meter" aria-hidden="true"><i class="needle"></i></div><span class="score"></span><p class="why"></p></article><small>The dashed line is where each model starts sending payments to a person. It sits at a low score because the riskiest 2% are always checked.</small></div></div></section>
+<section><h2>What is real here</h2><p>Both are the LightGBM models from my fraud project, running inside your browser. Nothing you enter leaves this page. The cardholder is made up, and the models learned from simulated payments, so a score here says nothing about a real card.</p><p>The reasons come from following each decision tree and adding up how far every signal moved the score. The project’s own scoring service uses SHAP values for this.</p></section>
+<nav class="next" aria-label="More"><a class="btn solid" href="work/fraud-detection.html">How I built it</a><a class="btn" href="https://github.com/gods-gift/realtime-fraud-detection" target="_blank" rel="noopener">View the code</a></nav>
+</main>
+<script src="assets/comic.js"></script>
+<script>
+/* ═══════ The two LightGBM models, run tree by tree in the browser ═══════ */
+let BOOK = null;
+function walk(tree, x) {                                   // returns the leaf value, and how much each feature moved the score on the way down
+  let n = 0, was = tree.i.length ? tree.i[0] : tree.v[0]; const moves = [];
+  if (!tree.f.length) return [tree.v[0], moves];
+  for (;;) {
+    const f = tree.f[n], d = tree.d[n]; let v = x[f], left;
+    if (d & 1) {                                           // categories are stored as bit sets
+      const k = tree.t[n], q = v === null ? -1 : Math.trunc(v), a = tree.cb[k], b = tree.cb[k + 1], w = q >> 5;
+      left = q >= 0 && w < b - a && ((tree.ct[a + w] >>> (q & 31)) & 1) === 1;
+    } else {
+      const miss = d >> 2 & 3; if (v === null && miss !== 2) v = 0;
+      left = miss === 2 && v === null || miss === 1 && Math.abs(v) <= 1e-35 ? (d & 2) > 0 : v <= tree.t[n];
+    }
+    const next = left ? tree.l[n] : tree.r[n], now = next < 0 ? tree.v[~next] : tree.i[next];
+    moves.push([f, now - was]); was = now; if (next < 0) return [now, moves]; n = next;
+  }
+}
+function predict(model, x) {
+  let s = 0; const why = new Array(20).fill(0);
+  for (const t of model.trees) { const [v, m] = walk(t, x); s += v; for (const [f, d] of m) why[f] += d; }
+  return { p: 1 / (1 + Math.exp(-s)), why };
+}
+
+/* ═══════ One made-up cardholder, and the features your payment would have ═══════ */
+const CARD = { mean: 45, sd: 32, sinceH: 7, day: 3, spent: 138, shops: 3 };
+const CAT = ['grocery', 'restaurant', 'gas', 'retail', 'electronics', 'travel', 'jewelry', 'pharmacy', 'entertainment', 'digital_goods', 'cash'], USUAL = ['grocery', 'restaurant', 'gas', 'retail', 'pharmacy', 'entertainment', 'digital_goods'];
+const form = document.getElementById('pay'), get = n => form.elements[n];
+function features() {
+  const amt = +get('amount').value, hour = +get('hour').value + .5, n1 = +get('burst').value, far = get('far').checked, away = far ? 980 : 4;
+  const ch = { pos: 0, online: 1, atm: 2 }[get('channel').value], cat = CAT.indexOf(ch === 2 ? 'cash' : get('category').value), gap = n1 ? 240 : CARD.sinceH * 3600, last = far && n1 ? 3 : far ? 980 : 5;
+  const each = n1 ? +get('each').value : 0;
+  return [amt, Math.log1p(amt), hour, +(hour < 6), ch, cat, n1, CARD.day + n1, n1 * each, CARD.spent + n1 * each, gap, (amt - CARD.mean) / CARD.sd, amt / CARD.mean, away, last, Math.min(last / Math.max(gap / 3600, 1 / 60), 5000), +get('shop').checked, +(ch === 1 && get('device').checked), +!USUAL.includes(CAT[cat]), CARD.shops + Math.min(n1, 3)].map(Math.fround);
+}
+const SAY = { amount: 'the amount', log_amount: 'the amount', hour: 'the time of day', is_night: 'the time of day', channel: 'how it was paid', category: 'what was bought', card_txn_1h: 'payments in the last hour', card_txn_24h: 'payments today', card_amt_1h: 'money spent this hour', card_amt_24h: 'money spent today', secs_since_last: 'time since the last payment', amt_zscore: 'amount against this card’s usual', amt_ratio_mean: 'amount against this card’s usual', dist_home_km: 'distance from home', dist_last_km: 'distance from the last payment', speed_kmh: 'impossible travel speed', new_merchant: 'a shop never used before', new_device: 'a device never seen before', new_category: 'a new kind of purchase', card_distinct_merch_24h: 'number of shops today' };
+const STORY = {
+  groceries: { amount: 38, hour: 18, category: 'grocery', channel: 'pos', burst: 0, each: 2, far: 0, device: 0, shop: 0, note: 'An ordinary evening shop. Both models should wave it through.' },
+  takeover: { amount: 320, hour: 2, category: 'electronics', channel: 'online', burst: 2, each: 300, far: 1, device: 1, shop: 1, note: 'Someone has the password and is buying electronics at 2 in the morning. Both models learned this trick.' },
+  cloned: { amount: 190, hour: 15, category: 'jewelry', channel: 'pos', burst: 1, each: 160, far: 1, device: 0, shop: 1, note: 'A copied card, used in a shop 980 km from home.' },
+  ring: { amount: 110, hour: 13, category: 'digital_goods', channel: 'online', burst: 0, each: 60, far: 0, device: 0, shop: 1, note: 'The new scam: gift cards bought in daytime, from the victim’s own city and device. Nothing looks odd, which is the trick.' }
+};
+const pct = p => p >= .9995 ? '>99.9%' : p < .001 ? '<0.1%' : (p * 100).toFixed(1) + '%';
+function show(name, m, x) {
+  const box = document.getElementById(name), r = predict(m, x), flag = r.p >= m.threshold, lg = v => Math.log10(Math.max(v, 1e-6) / Math.max(1e-9, 1 - v)), at = Math.max(2, Math.min(98, 40 + (lg(r.p) - lg(m.threshold)) * 11));
+  box.classList.toggle('flag', flag); box.querySelector('.stamp').textContent = flag ? 'Sent to review' : 'Waved through'; box.querySelector('.needle').style.left = at + '%'; box.querySelector('.score').textContent = 'Fraud score ' + pct(r.p);
+  const sum = {}; r.why.forEach((v, i) => { const k = SAY[BOOK.features[i]]; sum[k] = (sum[k] || 0) + v; });
+  const top = Object.entries(sum).filter(e => flag ? e[1] > .15 : e[1] < -.05).sort((a, b) => flag ? b[1] - a[1] : a[1] - b[1]).slice(0, 3).map(e => e[0]);
+  box.querySelector('.why').textContent = top.length ? (flag ? 'Pushed up by: ' : 'Calmed by: ') + top.join(', ') + '.' : 'Nothing stood out.'; return flag;
+}
+function update() {
+  const atm = get('channel').value === 'atm', online = get('channel').value === 'online'; get('category').disabled = atm; get('device').disabled = !online;
+  document.getElementById('amount-out').textContent = '$' + get('amount').value; document.getElementById('hour-out').textContent = String(get('hour').value).padStart(2, '0') + ':30'; document.getElementById('burst-out').textContent = get('burst').value;
+  get('amount').setAttribute('aria-valuetext', '$' + get('amount').value); get('hour').setAttribute('aria-valuetext', get('hour').value + ':30');
+  if (!BOOK) return; const x = features(), a = show('old', BOOK.models.old, x), b = show('new', BOOK.models.new, x);
+  document.getElementById('verdict').textContent = a === b ? (a ? 'Both models send this to review.' : 'Both models let this through.') : b ? 'Only the retrained model catches this one.' : 'Only the old model stops this one.';
+}
+function pick(k) { const s = STORY[k]; for (const n in s) { const e = get(n); if (e) e.type === 'checkbox' ? e.checked = !!s[n] : e.value = s[n]; } document.getElementById('note').textContent = s.note; mark(k); update(); }
+const mark = k => document.querySelectorAll('[data-story]').forEach(b => b.setAttribute('aria-pressed', b.dataset.story === k));
+document.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => pick(b.dataset.story)));
+form.addEventListener('input', () => { mark(''); document.getElementById('note').textContent = 'Your own payment. Can you get one past the retrained model?'; update(); }); form.addEventListener('submit', e => e.preventDefault());
+fetch('assets/fraud-model.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(b => { BOOK = b; document.getElementById('results').removeAttribute('aria-busy'); pick('ring'); }).catch(() => { document.getElementById('verdict').textContent = 'The models did not load. Check your connection and reload the page.'; });
+pick('ring');
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The message that never arrived · Veenu Chhabra</title>
+<meta name="description" content="An interactive story about over-squashing in Graph Neural Networks: pass notes, find the bottleneck, and rewire the graph yourself.">
+<link rel="canonical" href="https://gods-gift.github.io/thesis.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The message that never arrived · Veenu Chhabra">
+<meta property="og:description" content="An interactive story about over-squashing in Graph Neural Networks: pass notes, find the bottleneck, and rewire the graph yourself.">
+<meta property="og:url" content="https://gods-gift.github.io/thesis.html">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+.ch{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem;align-items:center;border-top:4px solid var(--ink);padding-top:2.5rem}
+.ch p+p{margin-top:.8rem}
+.play{background:#fff;padding:1rem 1.1rem 1.2rem}
+.play svg{display:block;width:100%;height:auto;font-family:var(--body);touch-action:manipulation}
+.hot{cursor:pointer}.hot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+g.hot:hover circle:first-child{fill-opacity:.75;stroke-width:6}line.hot:hover{stroke:rgba(0,0,0,.16)}
+.say{font-weight:700;min-height:3.4em;line-height:1.45;border-top:3px solid var(--ink);padding-top:.7rem;margin-top:.6rem;max-width:none}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;font-weight:700;margin-top:.5rem}.ctl input{width:100%;height:2rem;accent-color:#0B0B0B;cursor:pointer}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.5rem}.read div{border:3px solid var(--ink);padding:.7rem .9rem;line-height:1.3}.read b{display:block;font:400 2.2rem/1.1 var(--display)}.read span{display:block}.read small{color:var(--text3)}
+.play .acts{margin-top:1rem}
+@media(max-width:800px){.ch{grid-template-columns:1fr;gap:1.4rem}.play{padding:.6rem .6rem 1rem}.read{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="logo" href="./">Veenu Chhabra</a><a href="./#projects">All projects</a><a class="hide" href="./#contact">Contact</a><button id="motion" type="button">Pause motion</button></header>
+<main>
+<div class="top"><div><span class="kick">My thesis, as a story</span><h1>The message that never arrived</h1><p class="lede">Graph Neural Networks learn by passing notes between neighbours. Sometimes the notes get crushed on the way. Play with a small graph and see why, and what can be done.</p></div>
+<canvas class="panel" data-move="6" data-hood="IITB" role="img" aria-label="Comic Veenu, in an IIT Bombay hoodie, raises an army of shadows"></canvas></div>
+<section class="ch"><div><h2>1. Everyone passes notes</h2><p>In a Graph Neural Network, every node writes a short note to its neighbours. Then it reads what it received, blends it with its own, and writes again.</p><p>Each round carries news one step further. Pick a node to start from, then move the slider.</p></div>
+<div class="play panel"><svg id="g1" viewBox="0 0 640 290" role="group" aria-label="Graph of twelve nodes in two groups joined by one path. Pick a node to send from"></svg><div class="ctl"><label for="rounds">Rounds</label><input type="range" id="rounds" min="0" max="5" value="1"><output id="rounds-out" for="rounds">1</output></div><p class="say" id="s1" aria-live="polite"></p></div></section>
+<section class="ch"><div><h2>2. But the envelope never grows</h2><p>With every round, a node hears from more of the graph. In a tree like this one, the crowd doubles each time.</p><p>Its note stays the same size. All of that news must be squashed into a fixed list of numbers. Researchers call this <strong>over-squashing</strong>.</p></div>
+<div class="play panel"><svg id="g2" viewBox="0 0 640 275" role="img" aria-label="A tree of nodes narrowing into one note of eight numbers"></svg><div class="ctl"><label for="depth">Rounds</label><input type="range" id="depth" min="1" max="6" value="2"><output id="depth-out" for="depth">2</output></div><p class="say" id="s2" aria-live="polite"></p></div></section>
+<section class="ch"><div><h2>3. Find the bottleneck</h2><p>The damage is worst where many routes squeeze through few paths. Which path in this graph is the problem? Make your guess.</p><p>The numbers that appear are each path’s <strong>curvature</strong>. Well-connected neighbourhoods score higher. A strongly negative number marks a bridge that much of the graph depends on.</p></div>
+<div class="play panel"><svg id="g3" viewBox="0 0 640 290" role="group" aria-label="The same graph. Pick the path that causes the bottleneck"></svg><p class="say" id="s3" aria-live="polite"></p></div></section>
+<section class="ch"><div><h2>4. Now fix it</h2><p>A is trying to reach J. Add up to three new paths and watch two measures.</p><p><strong>Effective resistance</strong> treats every path as a wire: lower means more ways through. <strong>Share of the message</strong> is how much of J’s view, after five rounds of plain averaging, came from A.</p><p>Can you beat the maths?</p></div>
+<div class="play panel"><svg id="g4" viewBox="0 0 640 290" role="group" aria-label="The same graph. Pick two nodes to connect them"></svg><div class="read"><div><span>Resistance, A to J</span><b id="r-now"></b><small id="r-was"></small></div><div><span>Share of J’s view from A</span><b id="i-now"></b><small id="i-was"></small></div></div><div class="acts"><button class="btn" type="button" id="best">Let the maths choose</button><button class="btn" type="button" id="undo">Undo</button></div><p class="say" id="s4" aria-live="polite"></p></div></section>
+<section class="black"><h2>So why not connect everything?</h2><p>Because the graph means something. In a molecule, a path is a chemical bond. Add too many and the structure you wanted to learn from is gone, and nodes that should differ start to look alike.</p><p style="margin-top:.8rem">The hard question is which paths to add, how many, and for which task.</p></section>
+<section><h2>Where my research comes in</h2><p>That question is my M.S. thesis at IIT Bombay, guided by Prof. Abir De: <strong>Understanding and Mitigating Over-Squashing in Graph Neural Networks</strong>.</p><p>I study bottlenecks through effective resistance, curvature, spectral graph theory and Jacobian sensitivity. I am exploring diagnostics that take the task into account, rewiring strategies, and architectures that know about the graph’s shape.</p>
+<p>This page explains the idea using published work. It does not show results from the thesis, which is still in progress.</p></section>
+<section><h2>Read more</h2><ul style="padding-left:1.2rem"><li>Alon and Yahav, <a href="https://arxiv.org/abs/2006.05205" target="_blank" rel="noopener">On the Bottleneck of Graph Neural Networks and its Practical Implications</a> (2021), which named the problem.</li><li>Topping and others, <a href="https://arxiv.org/abs/2111.14522" target="_blank" rel="noopener">Understanding over-squashing and bottlenecks on graphs via curvature</a> (2022), the source of the curvature used above.</li><li>Black and others, <a href="https://arxiv.org/abs/2302.06835" target="_blank" rel="noopener">Understanding Oversquashing in GNNs through the Lens of Effective Resistance</a> (2023).</li></ul></section>
+<nav class="next" aria-label="More"><a class="btn solid" href="./#research">My research</a><a class="btn" href="./#contact">Talk to me about it</a></nav>
+</main>
+<script src="assets/comic.js"></script>
+<script>
+/* ═══════ A small graph and the real measures used to study it ═══════ */
+const NODES = [[70, 90], [165, 45], [60, 195], [165, 250], [245, 105], [255, 195], [395, 105], [385, 195], [475, 45], [580, 90], [475, 250], [585, 200]];
+const EDGES = [[0, 1], [0, 2], [0, 4], [1, 4], [1, 2], [2, 3], [3, 5], [2, 5], [4, 5], [3, 4], [6, 7], [6, 8], [8, 9], [6, 9], [7, 10], [10, 11], [9, 11], [7, 11], [6, 10], [8, 11], [5, 7]];
+const N = NODES.length, BRIDGE = 20, key = (a, b) => a < b ? a + '-' + b : b + '-' + a;
+const adj = es => { const A = NODES.map(() => new Array(N).fill(0)); for (const [a, b] of es) A[a][b] = A[b][a] = 1; return A; };
+const mul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, v, k) => s + v * B[k][j], 0)));
+function inverse(M) {                                      // Gauss–Jordan
+  const n = M.length, A = M.map((r, i) => [...r, ...r.map((_, j) => +(i === j))]);
+  for (let i = 0; i < n; i++) { let p = i; for (let r = i; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]]; const d = A[i][i]; A[i] = A[i].map(v => v / d); for (let r = 0; r < n; r++) if (r !== i) { const f = A[r][i]; if (f) A[r] = A[r].map((v, k) => v - f * A[i][k]); } }
+  return A.map(r => r.slice(n));
+}
+/* effective resistance: treat every edge as a 1 ohm wire */
+function resistance(es) { const A = adj(es), L = A.map((r, i) => r.map((v, j) => (i === j ? r.reduce((s, x) => s + x, 0) : -v) + 1 / N)), P = inverse(L); return (u, v) => P[u][u] + P[v][v] - 2 * P[u][v]; }
+/* how much of v's view after k rounds of averaging came from u */
+function influence(es, k) { const A = adj(es), W = A.map((r, i) => { const d = r.reduce((s, x) => s + x, 1); return r.map((v, j) => (v + +(i === j)) / d); }); let P = W; for (let i = 1; i < k; i++) P = mul(P, W); return (u, v) => P[v][u]; }
+/* balanced Forman curvature, as defined by Topping et al. (2022) */
+function curvature(es, i, j) {
+  const A = adj(es), deg = v => A[v].reduce((s, x) => s + x, 0), di = deg(i), dj = deg(j); if (Math.min(di, dj) === 1) return 0;
+  const near = v => A[v].flatMap((x, k) => x ? [k] : []), tri = near(i).filter(k => A[k][j]).length;
+  const sq = (a, b) => near(a).filter(k => k !== b && !A[k][b]).map(k => near(k).filter(w => w !== a && A[w][b] && !A[w][a]).length).filter(n => n > 0);
+  const s1 = sq(i, j), s2 = sq(j, i), g = Math.max(0, ...s1, ...s2);
+  return 2 / di + 2 / dj - 2 + 2 * tri / Math.max(di, dj) + tri / Math.min(di, dj) + (g ? (s1.length + s2.length) / (g * Math.max(di, dj)) : 0);
+}
+const hopsFrom = (es, s) => { const A = adj(es), d = new Array(N).fill(99); d[s] = 0; const q = [s]; while (q.length) { const v = q.shift(); A[v].forEach((x, k) => { if (x && d[k] === 99) { d[k] = d[v] + 1; q.push(k); } }); } return d; };
+
+/* ═══════ Drawing: one SVG per chapter, with real buttons for nodes and edges ═══════ */
+const NS = 'http://www.w3.org/2000/svg', make = (p, tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text !== undefined) e.textContent = text; p.append(e); return e; };
+function press(e, label, fn) { e.setAttribute('role', 'button'); e.setAttribute('tabindex', 0); e.setAttribute('aria-label', label); e.classList.add('hot'); e.addEventListener('click', fn); e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); fn(); } }); }
+function draw(svg, es, o = {}) {
+  const focus = svg.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : ''; svg.textContent = '';
+  es.forEach(([a, b], i) => {
+    const [x1, y1] = NODES[a], [x2, y2] = NODES[b], st = o.edge ? o.edge(i, a, b) : {}, L = { x1, y1, x2, y2 };
+    make(svg, 'line', { ...L, stroke: '#0B0B0B', 'stroke-width': st.w || 3, 'stroke-dasharray': st.dash || 'none', 'stroke-linecap': 'round' });
+    if (o.onEdge) press(make(svg, 'line', { ...L, stroke: 'transparent', 'stroke-width': 26 }), 'Path between ' + LET[a] + ' and ' + LET[b], () => o.onEdge(i));
+    if (st.tag) { const x = (x1 + x2) / 2, y = (y1 + y2) / 2; make(svg, 'rect', { x: x - 24, y: y - 13, width: 48, height: 25, rx: 4, fill: st.hot ? '#0B0B0B' : '#fff', stroke: '#0B0B0B', 'stroke-width': 2 }); make(svg, 'text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: st.hot ? '#fff' : '#0B0B0B' }, st.tag); }
+  });
+  NODES.forEach(([x, y], i) => {
+    const st = o.node ? o.node(i) : {}, g = make(svg, 'g', {}); make(g, 'circle', { cx: x, cy: y, r: st.r || 19, fill: st.fill || '#fff', stroke: '#0B0B0B', 'stroke-width': 3.5 }); if (st.ring) make(g, 'circle', { cx: x, cy: y, r: 27, fill: 'none', stroke: '#0B0B0B', 'stroke-width': 3 });
+    make(g, 'text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: st.ink || '#0B0B0B' }, st.label || LET[i]); if (o.onNode) { make(g, 'circle', { cx: x, cy: y, r: 30, fill: 'transparent' }); press(g, 'Node ' + LET[i] + (st.say ? ', ' + st.say : ''), () => o.onNode(i)); }
+  });
+  if (focus) { const e = [...svg.querySelectorAll('.hot')].find(q => q.getAttribute('aria-label').slice(0, 7) === focus.slice(0, 7)); if (e) e.focus(); }
+}
+const LET = [...'ABCDEFGHIJKL'], $ = id => document.getElementById(id), pc = v => v === 0 ? '0%' : v < .0005 ? 'under 0.1%' : (v * 100).toFixed(v < .0995 ? 1 : 0) + '%';
+
+/* 1. passing notes */
+let from = 0; function notes() {
+  const r = +$('rounds').value, d = hopsFrom(EDGES, from), got = d.filter(v => v <= r).length; $('rounds-out').textContent = r;
+  draw($('g1'), EDGES, { onNode: i => { from = i; notes(); }, node: i => d[i] === 0 ? { fill: '#0B0B0B', ink: '#fff', say: 'the sender' } : d[i] <= r ? { fill: '#BDBDBD', say: 'has heard' } : { say: 'has not heard' }, edge: (i, a, b) => ({ w: Math.max(d[a], d[b]) <= r ? 6 : 2.5 }) });
+  $('s1').textContent = got === N ? 'After ' + r + ' rounds, everyone has heard something from ' + LET[from] + '. How much is another question.' : 'After ' + r + (r === 1 ? ' round, ' : ' rounds, ') + got + ' of 12 nodes have heard from ' + LET[from] + (r ? '' : ', just itself') + '.';
+}
+$('rounds').addEventListener('input', notes);
+
+/* 2. the envelope */
+function envelope() {
+  const k = +$('depth').value, n = 2 ** (k + 1) - 2, svg = $('g2'); svg.textContent = ''; $('depth-out').textContent = k;
+  for (let d = k; d >= 1; d--) { const m = 2 ** d; for (let i = 0; i < m; i++) { const x = (i + .5) / m * 640, y = 205 - d * 30, X = (Math.floor(i / 2) + .5) / (m / 2) * 640, Y = 205 - (d - 1) * 30; make(svg, 'line', { x1: x, y1: y, x2: X, y2: Y, stroke: '#0B0B0B', 'stroke-width': Math.max(.6, 3 - d * .4) }); make(svg, 'circle', { cx: x, cy: y, r: Math.max(2.2, 9 - d * 1.2), fill: d % 2 ? '#0B0B0B' : '#8A8A8A' }); } }
+  for (let i = 0; i < 8; i++) make(svg, 'rect', { x: 240 + i * 20, y: 200, width: 20, height: 42, fill: '#fff', stroke: '#0B0B0B', 'stroke-width': 3 }); make(svg, 'text', { x: 320, y: 264, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, 'one note, always 8 numbers');
+  $('s2').textContent = n + ' nodes now share 8 numbers' + (n > 8 ? '. That is ' + (n / 8).toFixed(n < 80 ? 1 : 0) + ' nodes for each number.' : '. Plenty of room.');
+}
+$('depth').addEventListener('input', envelope);
+
+/* 3. find the bottleneck */
+let guess = -1; function hunt() {
+  const K = EDGES.map(([a, b]) => curvature(EDGES, a, b)), low = K.indexOf(Math.min(...K)), done = guess >= 0;
+  draw($('g3'), EDGES, { onEdge: i => { guess = i; hunt(); }, edge: i => done ? { w: i === guess ? 7 : 3, tag: (K[i] > 0 ? '+' : '') + K[i].toFixed(1).replace('-', '−'), hot: i === low } : {} });
+  $('s3').textContent = !done ? 'Pick the path you think causes the trouble.' : guess === low ? 'Correct. The bridge between F and H is the most negative, at ' + K[low].toFixed(1).replace('-', '−') + '. Everything crossing sides depends on it.' : 'Not that one. It has ways around it. The bridge between F and H is the most negative, at ' + K[low].toFixed(1).replace('-', '−') + '.';
+}
+/* 4. rewire it */
+let added = [], first = -1; const BUDGET = 3, U = 0, V = 9;
+function rewire() {
+  const es = [...EDGES, ...added], R0 = resistance(EDGES)(U, V), R = resistance(es)(U, V), I0 = influence(EDGES, 5)(U, V), I = influence(es, 5)(U, V), left = BUDGET - added.length;
+  draw($('g4'), es, { edge: i => i >= EDGES.length ? { w: 7, dash: '3 11' } : {}, node: i => i === U || i === V ? { fill: '#0B0B0B', ink: '#fff', ring: i === first, say: i === U ? 'the sender' : 'the receiver' } : { ring: i === first }, onNode: left ? i => { if (first < 0) first = i; else if (first === i) first = -1; else if (es.some(([a, b]) => key(a, b) === key(first, i))) { first = -1; rewire(); $('s4').textContent = 'Those two are already connected. Pick another pair.'; return; } else { added.push([first, i]); first = -1; } rewire(); } : null });
+  $('r-now').textContent = R.toFixed(2); $('r-was').textContent = 'was ' + R0.toFixed(2) + (R0 - R > .005 ? ', down ' + Math.round((1 - R / R0) * 100) + '%' : ''); $('i-now').textContent = pc(I); $('i-was').textContent = 'was ' + pc(I0) + (I / I0 > 1.05 ? ', ' + (I / I0).toFixed(1) + '× more' : I / I0 < .95 ? ', less than before' : '');
+  $('undo').disabled = !added.length; $('best').disabled = !left;
+  $('s4').textContent = first >= 0 ? 'Now pick the node to connect ' + LET[first] + ' to.' : left ? 'Pick two nodes to connect them. ' + left + (left === 1 ? ' new path' : ' new paths') + ' left.' : 'No paths left. Undo one to try something else.';
+}
+$('undo').addEventListener('click', () => { added.pop(); first = -1; rewire(); });
+$('best').addEventListener('click', () => {                // try every missing pair and keep the one that lowers total resistance most
+  const es = [...EDGES, ...added], have = new Set(es.map(e => key(...e))); let best = null, low = Infinity;
+  for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (!have.has(key(a, b))) { const R = resistance([...es, [a, b]]); let t = 0; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) t += R(i, j); if (t < low - 1e-9) { low = t; best = [a, b]; } }
+  added.push(best); first = -1; rewire(); $('s4').textContent = 'The maths chose ' + LET[best[0]] + ' to ' + LET[best[1]] + ': of every possible path, it lowers the whole graph’s resistance most.';
+});
+notes(); envelope(); hunt(); rewire();
+</script>
+</body>
+</html>

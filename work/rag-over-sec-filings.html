@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing every part of a RAG system · Veenu Chhabra</title>
+<meta name="description" content="Case study: retrieval-augmented question answering over 84 SEC filings, with an ablation showing that the popular hybrid-search default made results worse.">
+<link rel="canonical" href="https://gods-gift.github.io/work/rag-over-sec-filings.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing every part of a RAG system · Veenu Chhabra">
+<meta property="og:description" content="Case study: retrieval-augmented question answering over 84 SEC filings, with an ablation showing that the popular hybrid-search default made results worse.">
+<meta property="og:url" content="https://gods-gift.github.io/work/rag-over-sec-filings.html">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+<header class="bar"><a class="logo" href="../">Veenu Chhabra</a><a href="../#projects">All projects</a><a class="hide" href="../#contact">Contact</a><button id="motion" type="button">Pause motion</button></header>
+<main>
+<div class="top"><div><span class="kick">RAG over SEC Filings</span><h1>Testing every part of a RAG system</h1><p class="lede">Question answering over 84 company filings with page-level citations, and a test of what each popular component is really worth.</p>
+<div class="acts"><a class="btn solid" href="https://github.com/gods-gift/rag-evaluation" target="_blank" rel="noopener">View the code</a></div></div>
+<canvas class="panel" data-move="3" data-hood="ai" role="img" aria-label="Comic Veenu performing a hero move"></canvas></div>
+<div class="facts"><div><b>97%</b><span>of questions find the right filing in the top 5</span></div><div><b>3.4×</b><span>the Recall@5 of keyword search, using dense search instead</span></div><div><b>0% → 25%</b><span>numeric answers correct, with the same small language model</span></div></div>
+<section><h2>The problem</h2><p>An analyst’s answer sits on one page out of about 12,000, and 3M’s cash-flow statement looks a lot like Boeing’s. Most guides say to add keyword search, then reranking, then more.</p><p>I wanted evidence for each step, so I measured them one at a time on 150 real analyst questions from FinanceBench.</p></section>
+<section><h2>How it works</h2><ol class="steps"><li><strong>Cut filings into page-sized pieces</strong>37,592 chunks that never cross a page, so every citation points to exactly one.</li><li><strong>Search two ways</strong>BM25 matches words; a dense model matches meaning. They can also be combined.</li><li><strong>Rerank the best 50</strong>A slower model rereads the question with each candidate.</li><li><strong>Route by company</strong>The question usually names the company, so search only its filings.</li><li><strong>Answer with citations</strong>A small local model writes the answer and marks its sources.</li></ol></section>
+<section><h2>Choices that mattered</h2><div class="two"><div><h3>Add one part, then remove one part</h3><p>I tested components both ways. Something can look useful when added and turn out to be replaceable when removed.</p></div><div><h3>Confidence intervals on every change</h3><p>With 150 questions, differences under about 0.05 are noise. I call those “no measurable effect”, not small wins.</p></div><div><h3>One shared index</h3><p>All 84 filings sit together, so the search has to find the right company and year as well as the right page.</p></div><div><h3>Separating search from writing</h3><p>I also gave the model the correct pages. It scored no better on numbers, so the small model had become the limit.</p></div></div></section>
+<section><h2>What happened</h2><figure class="chart"><figcaption>Questions with the right page in the top 5<span>150 questions, page-level Recall@5. Most rows add one part. The last one removes keyword search.</span></figcaption><div class="hb"><span>Keyword search (BM25)</span><div class="" data-tip="Keyword search (BM25): 10.7%"><i style="width:19.9%"></i><b>10.7%</b></div><span>Dense search</span><div class="" data-tip="Dense search: 36.0%"><i style="width:66.9%"></i><b>36.0%</b></div><span>Both combined (hybrid)</span><div class="" data-tip="Both combined (hybrid): 29.3%"><i style="width:54.4%"></i><b>29.3%</b></div><span>+ headers</span><div class="" data-tip="+ headers: 28.7%"><i style="width:53.3%"></i><b>28.7%</b></div><span>+ MiniLM reranker</span><div class="" data-tip="+ MiniLM reranker: 37.3%"><i style="width:69.3%"></i><b>37.3%</b></div><span>Swap in BGE reranker</span><div class="" data-tip="Swap in BGE reranker: 38.7%"><i style="width:71.9%"></i><b>38.7%</b></div><span>+ company routing</span><div class="" data-tip="+ company routing: 40.0%"><i style="width:74.3%"></i><b>40.0%</b></div><span>Same, without BM25</span><div class="me" data-tip="Same, without BM25: 42.0%"><i style="width:78.0%"></i><b>42.0%</b></div></div></figure><p>Hybrid search is the default in many RAG stacks. Here it lowered Recall@5 by 0.067, and the confidence interval excludes zero. The best setup dropped keyword search completely.</p></section>
+<section><h2>The honest part</h2><p>Citations are the weak spot: with the best search, the 3B model cites a source in only a third of its answers. And the best setup’s lead over plain dense search on Recall@5 is not statistically clear; its gain on finding the right filing is.</p></section>
+<section class="black"><h2>What I’d do differently</h2><ul><li>Keep a separate set of questions for choosing the best setup. I picked and scored it on the same 150, so its score is slightly optimistic.</li><li>Read tables as tables. Pulling text out of a PDF loses their layout, which likely hurts number questions most.</li><li>Try a stronger answer model, now that search is no longer the limit on numbers.</li></ul></section>
+<section><h2>Ask me about</h2><ul style="padding-left:1.2rem"><li>Why did hybrid search make things worse?</li><li>How do you know a difference is real with 150 questions?</li><li>Which reranker would you ship, and why?</li></ul></section>
+<nav class="next" aria-label="More"><a class="btn solid" href="movie-recommender.html">Next: Two-Stage Movie Recommender</a><a class="btn" href="../#projects">All projects</a></nav>
+</main>
+<script src="../assets/comic.js"></script>
+</body>
+</html>

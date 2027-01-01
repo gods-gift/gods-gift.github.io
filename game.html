@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bug fight · Veenu Chhabra</title>
+<meta name="description" content="A mini game: play as comic Veenu, fight six giant bugs with twelve hero moves, and unlock a real project with each win.">
+<link rel="canonical" href="https://gods-gift.github.io/game.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bug fight · Veenu Chhabra">
+<meta property="og:description" content="A mini game: play as comic Veenu, fight six giant bugs with twelve hero moves, and unlock a real project with each win.">
+<meta property="og:url" content="https://gods-gift.github.io/game.html">
+<meta property="og:image" content="https://gods-gift.github.io/assets/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Comic cover: Veenu Chhabra as a caped superhero">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Comic+Neue:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+main{padding-top:1.6rem}
+.say-top{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;align-items:baseline;margin-bottom:1rem}.say-top h1{font-size:clamp(2rem,4.5vw,3rem)}
+.arena{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.6rem;align-items:start}
+.hud{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;align-items:center;background:var(--ink);color:#fff;padding:.5rem .9rem;font-weight:700}
+#lives{letter-spacing:.1em;font-size:1.25rem;line-height:1}#left{margin-left:auto}
+#pause{font:700 .95rem var(--body);background:#fff;color:var(--ink);border:0;border-radius:5px;padding:.25rem .7rem;cursor:pointer}.hud :focus-visible{outline-color:#fff}
+.ring{position:relative;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#fff}
+#game{display:block;width:100%;aspect-ratio:320/200;touch-action:manipulation}#game:focus-visible{outline-offset:-3px}
+#cover{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:.7rem;place-content:center;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.93);padding:1rem;overflow:auto}#cover[hidden]{display:none}
+#cover p,#cover h2{flex:0 0 100%;max-width:none;margin:0;line-height:1.35}#cover h2{font-size:clamp(1.8rem,5vw,3rem)}
+.fuel{height:1rem;border-top:4px solid var(--ink);background:#fff}.fuel i{display:block;height:100%;width:0;background:repeating-linear-gradient(-55deg,#0B0B0B 0 9px,#4d4d4d 9px 15px);transition:width .2s}
+#picks{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.7rem}#picks .btn{font-size:.9rem;padding:.5rem;box-shadow:none;line-height:1.2}#picks .used{border-style:dashed}
+#pad{display:none;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem;touch-action:none;user-select:none;-webkit-user-select:none}#pad .btn{min-height:3.6rem;padding:.3rem;box-shadow:none;touch-action:none}
+.side{background:#fff;border:4px solid var(--ink);padding:1.1rem 1.2rem}.side ol{padding-left:1.3rem;display:grid;gap:.35rem;margin-top:.5rem}.side li{line-height:1.35}.side li a{font-weight:700}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;margin:.5rem 0 1.3rem;line-height:1.35}.keys dt{font-weight:700}
+.note{margin-top:1rem;font-weight:700}
+@media(max-width:940px){.arena{grid-template-columns:1fr}}
+@media(max-width:800px),(pointer:coarse){#pad{display:grid}}
+@media(max-width:640px){#picks{grid-template-columns:repeat(3,1fr)}#picks .btn{font-size:.82rem}#cover{gap:.45rem;padding:.5rem}#cover p{font-size:.92rem;line-height:1.25}#cover .btn{padding:.35rem .8rem;font-size:.95rem}#left{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="logo" href="./">Veenu Chhabra</a><a href="./#projects">All projects</a><a class="hide" href="./#contact">Contact</a><button id="motion" type="button">Pause motion</button></header>
+<main>
+<div class="say-top"><h1>Bug fight</h1><p>Six bugs stand between you and my projects. Beat one to unlock what it was hiding.</p></div>
+<div class="arena"><div><div class="ring"><div class="hud"><span id="round">Round 1 of 6</span><span id="lives" role="img" aria-label="5 of 5 lives left">♥♥♥♥♥</span><span id="left"></span><button id="pause" type="button" aria-pressed="false">Pause</button></div>
+<canvas id="game" tabindex="0" role="application" aria-label="Bug fight game. Arrow keys move, space jumps, X punches, C uses a special move, P pauses"></canvas><div class="fuel" aria-hidden="true"><i id="power"></i></div>
+<div id="cover"><h2>Ready to debug?</h2><p>Move, jump and punch. Fill your power to unleash any of the 12 moves.</p><button class="btn solid" id="start" type="button">Start</button></div></div>
+<div id="pad" aria-label="Touch controls" role="group"><button class="btn" type="button" data-k="left" aria-label="Move left">◀</button><button class="btn" type="button" data-k="right" aria-label="Move right">▶</button><button class="btn" type="button" data-k="jump">Jump</button><button class="btn solid" type="button" data-k="punch">Punch</button></div>
+<p class="note" id="pick-note" aria-live="polite"></p><div id="picks" role="group" aria-label="Special moves"></div></div>
+<aside class="side"><h3>Controls</h3><dl class="keys"><dt>← →</dt><dd>Move</dd><dt>Space</dt><dd>Jump</dd><dt>X</dt><dd>Punch</dd><dt>C</dt><dd>Surprise move, when power is full</dd><dt>P</dt><dd>Pause</dd></dl><h3>Unlocked</h3><ol id="won"><li>???</li><li>???</li><li>???</li><li>???</li><li>???</li><li>???</li></ol><p style="margin-top:1.1rem;line-height:1.4">Not in the mood to fight? <a href="./#projects">See every project</a>.</p></aside></div>
+</main>
+<script src="assets/comic.js"></script>
+<script>
+/* ═══════ BUG FIGHT — six bosses, each one a bottleneck from a real project. World is 320 × 200, the same as the comic panels ═══════ */
+const ROUNDS = [
+  { boss: 'The Endless Queue', hood: 'ai', small: 5, hp: 9, pace: 22, won: 'LLM Inference Server', fact: '172 tokens a second on a 4 GB GPU, 11.3× one request at a time.', link: 'work/llm-inference-server.html' },
+  { boss: 'The Stale Model', hood: 'ml', small: 6, hp: 11, pace: 25, won: 'Real-Time Fraud Detection', fact: 'Spotted a new fraud pattern in 27 hours, then retrained itself.', link: 'work/fraud-detection.html' },
+  { boss: 'The Wrong Page', hood: 'ai', small: 7, hp: 12, pace: 27, won: 'RAG over SEC Filings', fact: 'Finds the right filing in the top 5 for 97% of questions.', link: 'work/rag-over-sec-filings.html' },
+  { boss: 'Everyone’s Favourite', hood: 'ml', small: 8, hp: 13, pace: 29, won: 'Two-Stage Movie Recommender', fact: '6.4× the Recall@10 of just recommending popular movies.', link: 'work/movie-recommender.html' },
+  { boss: 'The False Win', hood: 'ds', small: 9, hp: 14, pace: 31, won: 'A/B Testing Toolkit', fact: 'Keeps false wins at about 5%, where careless peeking gives 19.7%.', link: 'https://github.com/gods-gift/ab-testing-toolkit' },
+  { boss: 'The Crushed Message', hood: 'IITB', small: 10, hp: 16, pace: 33, won: 'My M.S. thesis', fact: 'Why messages get crushed in graph networks, and how to let them through.', link: 'thesis.html' }
+];
+const FLOOR = 172, el = document.getElementById('game'), $ = id => document.getElementById(id), cover = $('cover'), calm = still.matches;
+const g = window.game = { mode: 'cover', round: 0, used: new Set(), t: 0 }, keys = {};
+function begin(n) { Object.assign(g, { mode: 'play', round: n, x: 60, y: 0, vx: 0, vy: 0, face: 1, punch: 0, cool: 0, safe: 1, lives: 5, power: 0, foes: [], sent: 0, next: .6, boss: null, pops: [], jolt: 0, move: null, t: 0 }); for (const k in keys) keys[k] = false; cover.hidden = true; moves(); hud(); el.focus({ preventScroll: true }); run(); }
+function hud() { const r = ROUNDS[g.round]; $('round').textContent = 'Round ' + (g.round + 1) + ' of 6'; $('lives').textContent = '♥'.repeat(Math.max(0, g.lives)) + '♡'.repeat(5 - Math.max(0, g.lives)); $('lives').setAttribute('aria-label', Math.max(0, g.lives) + ' of 5 lives left'); $('power').style.width = g.power + '%'; $('left').textContent = g.boss ? r.boss : (r.small - g.sent + g.foes.length) + ' bugs to go'; }
+function moves() { const ready = g.mode === 'play' && g.power >= 100; document.querySelectorAll('#picks button').forEach((b, i) => { b.disabled = !ready; b.classList.toggle('used', g.used.has(i)); }); $('pick-note').textContent = ready ? 'Power is full. Pick a move, or press C for a surprise!' : 'Punch bugs to fill your power, then pick a move. ' + g.used.size + ' of 12 used.'; }
+const pop = (w, x, y) => { g.pops.push({ w, x, y, t: 0 }); g.jolt = calm ? 0 : 1; };
+function hurtFoe(f, d) { f.hp -= d; f.hit = .18; if (!f.big) f.x += g.face * 10; if (f.hp <= 0) { f.dead = true; pop(f.big ? 'SQUASHED!' : ['POW!', 'BAM!', 'ZAP!', 'BONK!'][Math.floor(Math.random() * 4)], f.x, f.y - 10); } if (g.power < 100) { g.power = Math.min(100, g.power + (f.big ? 7 : 20)); if (g.power === 100) pop('POWER!', g.x, 70); moves(); } hud(); }
+function special(i) { if (g.mode !== 'play' || g.power < 100) return; g.move = { i, u: 0 }; g.mode = 'move'; g.power = 0; g.used.add(i); moves(); hud(); el.focus({ preventScroll: true }); }
+function punch() { if (g.mode !== 'play' || g.cool > 0) return; g.punch = .2; g.cool = .28; g.struck = new Set(); }
+function jump() { if (g.mode === 'play' && g.y === 0) g.vy = 235; }
+function spawn(big) {
+  const r = ROUNDS[g.round]; if (big) { g.boss = { big, x: 350, y: 138, r: 27, hp: r.hp, max: r.hp, hit: 0, plan: 'walk', clock: 2.2, dir: -1 }; g.foes.push(g.boss); pop('BOSS!', 250, 50); }
+  else { const fly = g.sent % 3 === 2, left = g.round > 0 && g.sent % 4 === 3; g.foes.push({ x: left ? -14 : 334, y: fly ? 118 : 161, fly, r: fly ? 8 : 10, hp: 1, hit: 0, pace: r.pace * (.85 + Math.random() * .4), id: g.sent }); g.sent++; } hud();
+}
+function step(dt) {
+  const r = ROUNDS[g.round]; g.t += dt; g.cool -= dt; g.punch = Math.max(0, g.punch - dt); g.safe = Math.max(0, g.safe - dt); g.jolt = Math.max(0, g.jolt - dt * 3); g.pops.forEach(p => { p.t += dt * 1.5; }); g.pops = g.pops.filter(p => p.t < 1);
+  if (g.mode === 'move') { g.move.u += dt / 2.7; if (g.move.u >= 1) { g.mode = 'play'; g.safe = 1.2; g.foes.forEach(f => hurtFoe(f, f.big ? 6 : 9)); g.power = 0; clear(); moves(); hud(); } return; }
+  if (g.mode !== 'play') return;
+  const go = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); if (go) g.face = go; g.vx += (go * 112 - g.vx) * Math.min(1, dt * 14); g.x = Math.max(16, Math.min(304, g.x + g.vx * dt)); g.vy -= 620 * dt; g.y = Math.max(0, g.y + g.vy * dt); if (g.y === 0 && g.vy < 0) g.vy = 0;
+  if (g.sent < r.small) { g.next -= dt; if (g.next <= 0) { spawn(); g.next = Math.max(.7, 1.7 - g.round * .13); } } else if (!g.boss && !g.foes.length) spawn(true);
+  const hy = FLOOR - 24 - g.y;
+  for (const f of g.foes) {
+    f.hit = Math.max(0, f.hit - dt);
+    if (f.big) {
+      f.clock -= dt; const side = Math.sign(g.x - f.x) || -1;                 // walks, crouches as a warning, then charges
+      if (f.plan === 'walk') { f.x += side * r.pace * .7 * dt; if (f.clock <= 0) { f.plan = 'warn'; f.clock = .75; } } else if (f.plan === 'warn') { if (f.clock <= 0) { f.plan = 'dash'; f.dir = side; f.clock = 1; } } else { f.x += f.dir * (150 + g.round * 8) * dt; if (f.clock <= 0 || f.x < 24 && f.dir < 0 || f.x > 296 && f.dir > 0) { f.plan = 'walk'; f.clock = Math.max(1.3, 2.3 - g.round * .12); } }
+      f.x = Math.max(20, Math.min(360, f.x));
+    } else { f.x += Math.sign(g.x - f.x) * f.pace * dt; if (f.fly) f.y = 124 + sin(g.t * 3 + f.id) * 16; }
+    if (g.punch > 0 && !g.struck.has(f)) { const d = (f.x - g.x) * g.face; if (d > -8 && d < 34 + f.r && Math.abs(f.y - hy) < 26 + f.r) { g.struck.add(f); hurtFoe(f, 1); } }
+    if (!f.dead && !g.safe && Math.abs(f.x - g.x) < f.r * .8 + 8 && Math.abs(f.y - hy) < f.r * .8 + 20) { g.lives--; g.safe = 1.3; g.vx = Math.sign(g.x - f.x || 1) * 190; pop('OUCH!', g.x, 90); hud(); if (g.lives <= 0) return end(false); }
+  }
+  clear();
+}
+function clear() { g.foes = g.foes.filter(f => !f.dead); if (g.boss && g.boss.dead && g.mode === 'play') end(true); }
+function end(won) {
+  g.mode = won ? 'won' : 'lost'; const r = ROUNDS[g.round], last = g.round === 5; moves(); hud(); cover.textContent = ''; const add = (t, x, k) => { const e = document.createElement(t); e.textContent = x; if (k) e.className = k; cover.append(e); return e; };
+  const btn = (x, fn, k = 'btn') => { const b = add('button', x, k); b.type = 'button'; b.addEventListener('click', fn); return b; }; let main;
+  if (won) { add('p', 'You beat ' + r.boss.replace('The ', 'the ').replace('Everyone', 'everyone') + '. Project unlocked:'); add('h2', r.won); add('p', r.fact); main = last ? btn('Play again', () => begin(0), 'btn solid') : btn('Next round', () => begin(g.round + 1), 'btn solid'); const a = add('a', 'See the project', 'btn'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; if (last) add('p', 'All six bugs squashed, with ' + g.used.size + ' of 12 moves. Thanks for playing!'); unlock(g.round); }
+  else { add('h2', 'The bugs win this one'); add('p', 'Jump over the boss when it crouches, then punch it as it turns.'); main = btn('Try again', () => begin(g.round), 'btn solid'); }
+  setTimeout(() => { if (g.mode === 'won' || g.mode === 'lost') { cover.hidden = false; main.focus({ preventScroll: true }); } }, calm ? 0 : 700);
+}
+function unlock(i) { const li = document.querySelectorAll('#won li')[i]; if (li.dataset.open) return; li.dataset.open = 1; li.textContent = ''; const a = document.createElement('a'); a.href = ROUNDS[i].link; a.textContent = ROUNDS[i].won; if (/^http/.test(a.href) && !a.href.startsWith(location.origin)) { a.target = '_blank'; a.rel = 'noopener'; } li.append(a); }
+
+/* ═══════ Drawing ═══════ */
+function paintGame() {
+  if (!useCanvas(el)) return; T = g.t; const r = ROUNDS[g.round], hood = r.hood;
+  if (g.mode === 'move') { playMove(g.move.i, g.move.u, 160, 130, 1, hood, 150); return; }
+  if (g.mode === 'cover') { playMove(0, .3, 160, 130, 1, 'ml', 150); return; }
+  c.save(); if (g.jolt) c.translate(sin(g.t * 70) * 3 * g.jolt, cos(g.t * 60) * 2 * g.jolt);
+  for (let i = 0; i < 9; i++) { const x = ((i * 47 - g.x * .25) % 420 + 420) % 420 - 50, h = 40 + hash(i + g.round * 9) * 62; c.globalAlpha = .3; box(x, FLOOR - h, 36, h, SOFT, 0, 0); c.globalAlpha = 1; for (let j = 0; j < 3; j++) { c.globalAlpha = .18; box(x + 7, FLOOR - h + 9 + j * 13, 6, 7, INK, 0, 0); box(x + 22, FLOOR - h + 9 + j * 13, 6, 7, INK, 0, 0); c.globalAlpha = 1; } }
+  ground(FLOOR); for (let i = 0; i < 8; i++) { const x = ((i * 46 - g.x) % 368 + 368) % 368 - 24; line(x, FLOOR + 10, x + 14, FLOOR + 10, 1.6); }
+  for (const f of g.foes) {
+    const warn = f.big && f.plan === 'warn', q = warn ? sin(g.t * 50) * 2 : 0; c.save(); c.translate(f.x + q, f.y); if (f.hit) c.scale(1.18, .84); if (warn) { c.translate(0, 7); c.scale(1.12, .8); }
+    if (f.fly) for (const e of [-1, 1]) { c.save(); c.rotate(e * (.6 + sin(g.t * 40) * .4)); c.beginPath(); c.ellipse(e * 9, -7, 10, 5, 0, 0, TAU); c.fillStyle = PAPER; c.fill(); c.lineWidth = 1.5; c.strokeStyle = INK; c.stroke(); c.restore(); }
+    bug(0, 0, f.r); c.restore(); if (warn) say('!', f.x, f.y - 62, 34);
+    if (f.big) { const w = 64, x = Math.max(4, Math.min(252, f.x - 32)); box(x, f.y - 42, w, 7, PAPER, 2, 1.4); box(x, f.y - 42, w * Math.max(0, f.hp / f.max), 7, INK, 2, 0); }
+  }
+  const run = Math.abs(g.vx) > 20 && g.y === 0, k = sin(g.t * 17) * 11, air = g.y > 0, hit = g.punch > 0, d = g.face, arm = [d * 28, -13, d * 46, -12], rest = s => [s * 27, -6 + (run ? s * k * .5 : 0), s * 15, 8 + (run ? s * k * .5 : 0)];
+  if (!(g.safe && g.mode === 'play' && Math.floor(g.t * 14) % 2)) hero(g.x, FLOOR - 24 - g.y, .55, { hood, cape: [-d * (14 + Math.abs(g.vx) * .25), 30 - (air ? g.vy * .12 : 0) - Math.abs(g.vx) * .12], mood: g.mode === 'lost' ? 'wow' : hit ? 'yell' : 'focus', look: [d * 1.6, 0], tilt: g.vx * .0012, legs: air ? 'fly' : run ? [[-6, 10, -8 + k * .5, 24, -9 + k, 38 - Math.max(0, k) * .5], [6, 10, 8 - k * .5, 24, 9 - k, 38 + Math.min(0, k) * .5]] : 'stand', L: hit && d < 0 ? arm : rest(-1), R: hit && d > 0 ? arm : rest(1) });
+  if (hit) spikes(g.x + d * 32, FLOOR - 31 - g.y, 7, 15, 9);
+  c.restore(); g.pops.forEach(p => burst(p.w, p.x, p.y, p.t, 20));
+}
+let raf = 0, last = 0; function frame(now) { raf = 0; const dt = Math.min(.04, (now - last) / 1000); last = now; step(dt); paintGame(); if (g.mode === 'play' || g.mode === 'move' || g.pops.length) run(now); }
+function run(now = performance.now()) { if (raf || $('pause').getAttribute('aria-pressed') === 'true') return; last = now; raf = requestAnimationFrame(frame); }
+function hold(yes) { if (yes && g.mode !== 'play' && g.mode !== 'move') return; $('pause').setAttribute('aria-pressed', yes); $('pause').textContent = yes ? 'Carry on' : 'Pause'; for (const k in keys) keys[k] = false; if (yes) { cancelAnimationFrame(raf); raf = 0; } else { el.focus({ preventScroll: true }); run(); } }
+
+/* ═══════ Controls ═══════ */
+const MAP = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' }, JUMP = [' ', 'ArrowUp', 'w', 'W'], HIT = ['x', 'X', 'j', 'J', 'Enter'];
+addEventListener('keydown', e => { if (document.activeElement !== el || e.ctrlKey || e.metaKey || e.altKey) return; if (MAP[e.key]) keys[MAP[e.key]] = true; else if (JUMP.includes(e.key)) { if (!e.repeat) jump(); } else if (HIT.includes(e.key)) { if (!e.repeat) punch(); } else if (e.key === 'c' || e.key === 'C') { const fresh = MOVES.map((_, i) => i).filter(i => !g.used.has(i)); special(fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : Math.floor(Math.random() * 12)); } else if (e.key === 'p' || e.key === 'P') hold($('pause').getAttribute('aria-pressed') !== 'true'); else return; e.preventDefault(); });
+addEventListener('keyup', e => { if (MAP[e.key]) keys[MAP[e.key]] = false; });
+document.querySelectorAll('#pad button').forEach(b => { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); k === 'jump' ? jump() : k === 'punch' ? punch() : (b.setPointerCapture(e.pointerId), keys[k] = true); }); for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, () => { if (k in keys) keys[k] = false; }); b.addEventListener('contextmenu', e => e.preventDefault()); b.addEventListener('click', e => { if (e.detail === 0) k === 'jump' ? jump() : k === 'punch' && punch(); }); });
+MOVES.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = m[0]; b.addEventListener('click', () => special(i)); $('picks').append(b); });
+$('start').addEventListener('click', () => begin(0)); $('pause').addEventListener('click', () => hold($('pause').getAttribute('aria-pressed') !== 'true'));
+el.addEventListener('pointerdown', () => el.focus({ preventScroll: true })); addEventListener('blur', () => hold(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) hold(true); }); addEventListener('resize', () => { if (!raf) paintGame(); });
+$('motion').hidden = true; moves(); paintGame(); if (document.fonts) document.fonts.ready.then(paintGame);
+</script>
+</body>
+</html>
