@@ -1,212 +1,215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-role="ml">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Veenu Chhabra · M.S. by Research CSE @ IIT Bombay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@property --accent{syntax:'<color>';inherits:true;initial-value:#93A5FF}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --bg:#04070E;
-  --bg1:#090F1D;
-  --bg2:#0E1728;
-  --indigo:#5B70FF;
-  --indigo-dim:rgba(91,112,255,0.12);
-  --cyan:#00C4DC;
-  --cyan-dim:rgba(0,196,220,0.12);
-  --violet:#9B6FFF;
-  --violet-dim:rgba(155,111,255,0.12);
-  --gold:#FFB347;
-  --text:#E4ECFF;
-  --text2:#7A8FAD;
-  --text3:#3E506A;
-  --border:rgba(255,255,255,0.06);
-  --border2:rgba(255,255,255,0.13);
-  --r:12px;
-  --t:.25s ease;
+  --bg:#111A2E;--surface:#19243D;--surface2:#202D4A;
+  --text:#F0F4FC;--text2:#B4C0D8;--text3:#8E9CBA;
+  --line:rgba(180,192,216,.16);--line2:rgba(180,192,216,.34);
+  --accent:#93A5FF;--on-accent:#111A2E;
+  --display:'Bricolage Grotesque','Segoe UI',sans-serif;
+  --body:'Instrument Sans','Segoe UI',sans-serif;
+  --r:14px;
 }
-
-html{scroll-behavior:smooth;font-size:16px}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.7;overflow-x:hidden}
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--indigo);border-radius:2px}
+/* one accent per job profile */
+html[data-role="swe"]{--accent:#56D3C2}
+html[data-role="ai"]{--accent:#FF9676}
+html[data-role="ml"]{--accent:#93A5FF}
+html[data-role="ds"]{--accent:#F2C250}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;transition:--accent .6s ease}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:1rem;line-height:1.65;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:var(--on-accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance}
 
 /* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(4,7,14,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:var(--t)}
-.nav-logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none;letter-spacing:-.02em}
-.nav-logo span{color:var(--indigo)}
+nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.nav-logo{font-family:var(--display);font-weight:700;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
+.nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.02em;transition:color var(--t)}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{background:var(--indigo);color:#fff;padding:.45rem 1.1rem;border-radius:7px;font-size:.8rem;font-weight:600;text-decoration:none;transition:background var(--t)}
-.nav-cta:hover{background:#4A5FEF}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.95rem;font-weight:500;padding:.35rem 0;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s ease,color .2s}
+.nav-links a:hover,.nav-links a.on{color:var(--text);background-size:100% 2px}
+.nav-cta{background:var(--accent);color:var(--on-accent);padding:.5rem 1.1rem;border-radius:99px;font-size:.9rem;font-weight:600;text-decoration:none;transition:filter .2s}
+.nav-cta:hover{filter:brightness(1.1)}
 
 /* ── HERO ── */
-#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:2rem}
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero-content{position:relative;z-index:2;max-width:820px}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(91,112,255,.1);border:1px solid rgba(91,112,255,.25);color:var(--indigo);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em;padding:.4rem 1.1rem;border-radius:100px;margin-bottom:2rem}
-.hero-eyebrow-dot{width:6px;height:6px;background:var(--indigo);border-radius:50%;animation:pdot 2.2s ease infinite}
-@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
-.hero-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.8rem,7vw,6rem);font-weight:700;letter-spacing:-.045em;line-height:.95;margin-bottom:1.6rem;background:linear-gradient(140deg,#E4ECFF 0%,#A0B4F0 45%,#5B70FF 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-subtitle{font-size:1.05rem;color:var(--text2);margin-bottom:2.5rem;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.7}
-.hero-subtitle strong{color:var(--text);font-weight:500}
-.hero-stats{display:flex;gap:0;justify-content:center;margin-bottom:2.75rem;background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.hero-stat{padding:1.1rem 2.2rem;text-align:center;border-right:1px solid var(--border)}
-.hero-stat:last-child{border-right:none}
-.hero-stat-num{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--text);display:block;line-height:1}
-.hero-stat-label{font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.09em;margin-top:.35rem;display:block}
-.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.8rem;border-radius:8px;font-size:.875rem;font-weight:500;text-decoration:none;transition:all var(--t);cursor:pointer;border:none;font-family:'Inter',sans-serif}
-.btn-primary{background:var(--indigo);color:#fff}
-.btn-primary:hover{background:#4A5FEF;transform:translateY(-1px)}
-.btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border2)}
-.btn-outline:hover{color:var(--text);border-color:var(--text2);transform:translateY(-1px)}
-.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--text3);font-size:.7rem;letter-spacing:.07em;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:flt 2.5s ease infinite}
-@keyframes flt{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
+#hero{max-width:1240px;margin:0 auto;min-height:min(100vh,900px);padding:6.5rem 2rem 3rem;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3rem;align-items:center}
+.hero-eyebrow{color:var(--text2);font-weight:500;margin-bottom:1rem}
+.hero-name{font-size:clamp(3rem,7vw,5.6rem);font-weight:700;letter-spacing:-.035em;line-height:.95;margin-bottom:1.5rem}
+.hero-subtitle{font-size:1.15rem;color:var(--text2);max-width:34rem;min-height:7.6em;line-height:1.6}
+.hero-subtitle strong{color:var(--accent);font-weight:600}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.25rem 0 2.5rem}
+.btn{display:inline-flex;align-items:center;padding:.75rem 1.5rem;border-radius:99px;font:600 1rem var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,border-color .2s,filter .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn-outline:hover{border-color:var(--accent)}
+.hero-stats{display:flex;gap:2.25rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.4rem}
+.hero-stat-num{font-family:var(--display);font-size:1.9rem;font-weight:700;display:block;line-height:1.1}
+.hero-stat-label{font-size:.9rem;color:var(--text3)}
+.hero-graph canvas{display:block;width:100%;height:clamp(300px,52vh,480px);touch-action:pan-y}
+.hero-graph figcaption{display:grid;grid-template-columns:1fr auto;gap:.5rem 1.5rem;align-items:center;border-top:1px solid var(--line);padding-top:1rem;font-size:.95rem;color:var(--text2)}
+.hero-graph figcaption strong{color:var(--text)}
+.hero-graph .btn{padding:.55rem 1.1rem;font-size:.92rem;min-width:11.5rem;justify-content:center}
+#queue-read{grid-column:1/-1;color:var(--text3);font-variant-numeric:tabular-nums}
+#queue-read b{color:var(--accent);font-weight:600}
 
 /* ── LAYOUT ── */
-.section-wrap{padding:5.5rem 2rem;max-width:1080px;margin:0 auto}
-.divider{height:1px;background:var(--border);max-width:1080px;margin:0 auto}
-.section-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--indigo);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem}
-.section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.75rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;color:var(--text);margin-bottom:2.75rem}
+.section-wrap{padding:6rem 2rem;max-width:1160px;margin:0 auto}
+.divider{height:1px;background:var(--line);max-width:1096px;margin:0 auto}
+.section-title{font-size:clamp(2.1rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:2.75rem}
+.sub-title{font-size:1.35rem;font-weight:600;margin:3rem 0 1.25rem}
 
 /* ── ABOUT ── */
-.about-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:start}
-.about-text p{color:var(--text2);margin-bottom:1.25rem;font-size:.975rem;line-height:1.82}
-.about-text p strong{color:var(--text);font-weight:500}
-.edu-stack{display:flex;flex-direction:column;gap:2px}
-.edu-row{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;transition:background var(--t),border-color var(--t)}
-.edu-row:hover{background:var(--bg2);border-color:var(--border2)}
-.edu-degree{font-size:.875rem;font-weight:500;color:var(--text);margin-bottom:.22rem}
-.edu-inst{font-size:.72rem;color:var(--text2)}
+.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:4.5rem;align-items:start}
+.about-text p{color:var(--text2);margin-bottom:1.2rem;font-size:1.05rem;line-height:1.7;max-width:62ch}
+.about-text p strong{color:var(--text);font-weight:600}
+.edu-row{display:grid;grid-template-columns:1fr auto;gap:1.25rem;align-items:center;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.edu-row:first-child{padding-top:0}
+.edu-degree{font-weight:600;line-height:1.4}
+.edu-inst,.edu-year{font-size:.92rem;color:var(--text3)}
 .edu-score{text-align:right}
-.edu-num{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:500;color:var(--indigo);display:block}
-.edu-year{font-size:.65rem;color:var(--text3)}
+.edu-num{font-family:var(--display);font-size:1.6rem;font-weight:700;display:block;line-height:1.15}
+.edu-row:first-child .edu-num{color:var(--accent);font-size:2.4rem}
 
-/* ── RESEARCH CARDS ── */
-.research-list{display:flex;flex-direction:column;gap:1.4rem}
-.r-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:1.8rem;display:grid;grid-template-columns:48px 1fr;gap:1.5rem;transition:all var(--t);position:relative;overflow:hidden}
-.r-card::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity var(--t)}
-.r-card:hover{border-color:var(--border2);transform:translateY(-2px)}
-.r-card.c-indigo{border-left:3px solid var(--indigo)}
-.r-card.c-indigo::after{background:radial-gradient(ellipse at 0% 50%,rgba(91,112,255,.05) 0%,transparent 60%)}
-.r-card.c-indigo:hover::after{opacity:1}
-.r-card.c-cyan{border-left:3px solid var(--cyan)}
-.r-card.c-cyan::after{background:radial-gradient(ellipse at 0% 50%,rgba(0,196,220,.05) 0%,transparent 60%)}
-.r-card.c-cyan:hover::after{opacity:1}
-.r-card.c-violet{border-left:3px solid var(--violet)}
-.r-card.c-violet::after{background:radial-gradient(ellipse at 0% 50%,rgba(155,111,255,.05) 0%,transparent 60%)}
-.r-card.c-violet:hover::after{opacity:1}
-.r-icon{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex-shrink:0}
-.r-icon.i{background:var(--indigo-dim)}
-.r-icon.c{background:var(--cyan-dim)}
-.r-icon.v{background:var(--violet-dim)}
-.r-meta{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--text3);letter-spacing:.06em;margin-bottom:.45rem}
-.r-title{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;color:var(--text);line-height:1.3;margin-bottom:.4rem}
-.r-guide{font-size:.775rem;color:var(--text2);margin-bottom:.85rem}
-.r-badge{display:inline-block;font-size:.62rem;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;padding:.25rem .65rem;border-radius:5px;margin-right:.4rem;margin-bottom:.85rem}
-.rb-t{background:rgba(91,112,255,.14);color:#8FA0FF}
-.rb-c{background:rgba(0,196,220,.14);color:#00D4F0}
-.rb-r{background:rgba(155,111,255,.14);color:#BE9FFF}
-.rb-k{background:rgba(255,179,71,.12);color:var(--gold)}
-.r-bullets{list-style:none;display:flex;flex-direction:column;gap:.42rem}
-.r-bullets li{font-size:.815rem;color:var(--text2);padding-left:1.1rem;position:relative;line-height:1.55}
-.r-bullets li::before{content:'›';position:absolute;left:0;color:var(--text3);font-size:.95rem}
+/* ── RESEARCH ── */
+.r-card{display:grid;grid-template-columns:13rem 1fr;gap:2.5rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+.r-side{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}
+.r-badge{font-weight:600;color:var(--text)}
+.r-badge+.r-badge{color:var(--text2);font-weight:500}
+.r-meta{font-size:.92rem;color:var(--text3);text-transform:capitalize}
+.r-title{font-size:1.45rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-bottom:.35rem}
+.r-card:first-child .r-title{font-size:2rem;letter-spacing:-.02em}
+.r-guide{font-size:.95rem;color:var(--text3);margin-bottom:1rem}
+.r-bullets,.resp-buls{list-style:none;display:grid;gap:.55rem}
+.r-bullets li,.resp-buls li{color:var(--text2);padding-left:1.2rem;position:relative;line-height:1.6;max-width:72ch}
+.r-bullets li::before,.resp-buls li::before{content:'';position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 /* ── PROJECTS ── */
-.proj-tabs{display:flex;gap:.4rem;background:var(--bg1);padding:.3rem;border-radius:9px;border:1px solid var(--border)}
-.tab-btn{padding:.4rem 1.1rem;border-radius:7px;font-size:.8rem;font-weight:500;cursor:pointer;transition:all var(--t);border:none;background:transparent;color:var(--text2);font-family:'Inter',sans-serif}
-.tab-btn.active{background:var(--bg2);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.2rem}
-.p-card[hidden]{display:none}
-.p-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all var(--t);display:flex;flex-direction:column;gap:.8rem}
-.p-card:hover{border-color:var(--border2);transform:translateY(-2px);background:var(--bg2)}
-.p-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
-.p-icon{font-size:1.55rem;line-height:1}
-.p-meta{text-align:right}
-.p-title{font-family:'Space Grotesk',sans-serif;font-size:.96rem;font-weight:600;color:var(--text);line-height:1.3}
-.p-desc{font-size:.81rem;color:var(--text2);line-height:1.65}
-.p-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto}
-.tag{font-size:.63rem;font-family:'JetBrains Mono',monospace;padding:.2rem .55rem;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text3)}
-
-.p-link{font-size:.75rem;font-weight:500;color:#8FA0FF;text-decoration:none;align-self:flex-start}
-.p-link:hover{text-decoration:underline}
+.proj-tabs{position:sticky;top:4.75rem;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;background:var(--surface);padding:.35rem;border-radius:99px;margin-bottom:2rem;box-shadow:0 8px 24px rgba(5,10,24,.35)}
+.tab-btn,.rm-btn{border:0;background:transparent;color:var(--text2);font:600 1rem var(--body);padding:.7rem 1rem;border-radius:99px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.tab-btn:hover,.rm-btn:hover{color:var(--text);background:var(--surface2)}
+.tab-btn.active,.rm-btn.active{background:var(--accent);color:var(--on-accent)}
+.story-open{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:600;line-height:1.3;letter-spacing:-.015em;max-width:26em;margin:3rem 0 3.25rem;text-wrap:balance}
+.story{position:relative;padding-left:4rem}
+/* the edge a message travels down as you scroll */
+.track{position:absolute;left:1rem;top:.8rem;bottom:1.6rem;width:2px;background:var(--line2)}
+.track i{position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:50% 0}
+.track b{position:absolute;left:-6px;top:0;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent);z-index:2}
+.stop{position:relative;padding-bottom:3rem}
+.stop[hidden]{display:none}
+.stop::before,.stop-end::before{content:'';position:absolute;left:-3.56rem;top:.35rem;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--text3);transition:background .35s,border-color .35s}
+.stop.lit::before,.stop-end.lit::before{background:var(--accent);border-color:var(--accent)}
+.stop-lead{font-size:1.15rem;font-weight:500;color:var(--text2);margin-bottom:1rem;transition:color .4s}
+.stop.lit .stop-lead{color:var(--text)}
+.stop-end{position:relative;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.stop-end p{font-family:var(--display);font-size:1.45rem;font-weight:600;line-height:1.3}
+.p-card{position:relative;isolation:isolate;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.9rem;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:2.5rem;transition:border-color .25s,transform .25s}
+.p-head{display:flex;flex-direction:column;gap:.8rem}
+/* light follows the pointer */
+.p-card::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%)}
+.p-card:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-3px)}
+.p-card:hover::before{opacity:1}
+.p-fig{line-height:1.25}
+.p-fig b{display:block;line-height:1;margin-bottom:.35rem;font-family:var(--display);font-size:3.4rem;font-weight:700;letter-spacing:-.03em;color:var(--accent)}
+.p-fig span{font-size:.92rem;color:var(--text2)}
+.p-title{font-size:1.25rem;font-weight:600;line-height:1.25}
+.p-story{display:grid;gap:1.05rem;align-content:start}
+.p-story dt{font-size:.92rem;color:var(--text3);margin-bottom:.1rem}
+.p-story dd{color:var(--text2);line-height:1.55;max-width:60ch}
+.p-story div:first-child dd{font-size:1.15rem;color:var(--text);font-weight:500;line-height:1.45}
+.p-story div:last-child dt{color:var(--accent)}
+.p-story div:last-child dd{color:var(--text)}
+.p-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.3rem}
+.tag{font-size:.82rem;padding:.15rem .6rem;border-radius:99px;border:1px solid var(--line);color:var(--text2)}
+.p-link{font-size:.95rem;font-weight:600;color:var(--accent);text-decoration:none;align-self:flex-start}
+.p-link:hover{text-decoration:underline;text-underline-offset:4px}
+.story.swap .stop{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
 
 /* ── SKILLS ── */
-.skills-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
-.sk-group{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem}
-.sk-title{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
-.sk-pills{display:flex;flex-wrap:wrap;gap:.45rem}
-.sk{font-size:.78rem;padding:.32rem .72rem;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text2);transition:all var(--t);cursor:default}
-.sk:hover{background:var(--indigo-dim);border-color:rgba(91,112,255,.3);color:var(--text)}
-.sk.hl{background:var(--indigo-dim);border-color:rgba(91,112,255,.22);color:#A0ADFF}
-.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:2rem}
-.c-item{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:.7rem 1rem;font-size:.82rem;color:var(--text2);display:flex;gap:.75rem;align-items:center;transition:all var(--t)}
-.c-item:hover{border-color:var(--border2);color:var(--text)}
-.c-code{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--indigo);white-space:nowrap;flex-shrink:0}
+.skills-wrap{display:grid;grid-template-columns:.7fr 1.1fr 1.2fr;gap:3rem}
+.sk-title{font-family:var(--display);font-size:1.35rem;font-weight:600;margin-bottom:1.1rem}
+.sk-pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.sk{font-size:.95rem;padding:.3rem .85rem;border-radius:99px;border:1px solid var(--line);color:var(--text3);transition:background .4s,color .4s,border-color .4s}
+.sk.hl{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--text)}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem}
+.c-item{border-top:1px solid var(--line);padding:.75rem 0;color:var(--text2);display:flex;gap:1rem;align-items:baseline;line-height:1.4}
+.c-code{color:var(--text3);font-size:.9rem;min-width:4rem}
 
-/* ── RESPONSIBILITIES ── */
-.resp-list{display:flex;flex-direction:column;gap:1.25rem}
-.resp-card{background:var(--bg1);border:1px solid var(--border);border-left:3px solid rgba(91,112,255,.45);border-radius:var(--r);padding:1.5rem;transition:all var(--t)}
-.resp-card:hover{border-color:var(--border2);border-left-color:var(--indigo)}
-.resp-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--text)}
-.resp-org{font-size:.775rem;color:var(--indigo);font-weight:500;margin:.3rem 0 .85rem}
-.resp-buls{list-style:none;display:flex;flex-direction:column;gap:.35rem}
-.resp-buls li{font-size:.82rem;color:var(--text2);padding-left:1rem;position:relative;line-height:1.55}
-.resp-buls li::before{content:'•';position:absolute;left:0;color:var(--text3)}
+/* ── LEADERSHIP ── */
+.resp-list{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.resp-card{border-top:1px solid var(--line);padding:1.75rem 0 2.25rem}
+.resp-title{font-size:1.25rem;font-weight:600;line-height:1.3}
+.resp-org{font-size:.92rem;color:var(--text3);margin:.3rem 0 .9rem}
 
-/* ── ACHIEVEMENTS ── */
-.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.ach-card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;transition:all var(--t)}
-.ach-card:hover{border-color:var(--border2);transform:translateY(-1px)}
-.ach-icon{font-size:1.5rem;flex-shrink:0;line-height:1;margin-top:.1rem}
-.ach-text{font-size:.86rem;color:var(--text2);line-height:1.55}
-.ach-text strong{color:var(--text);font-weight:500}
+/* ── RECOGNITION ── */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.75rem 2.5rem}
+.ach-fig{display:block;font-family:var(--display);font-size:3.25rem;font-weight:700;letter-spacing:-.035em;line-height:1;margin-bottom:.7rem}
+.ach-card:first-child .ach-fig{color:var(--accent)}
+.ach-text{color:var(--text2);line-height:1.55}
+.ach-text strong{color:var(--text);font-weight:600}
 
 /* ── FOOTER ── */
-footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
-.footer-name{font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;letter-spacing:-.035em;color:var(--text);margin-bottom:.4rem}
-.footer-sub{color:var(--text3);font-size:.82rem;margin-bottom:2rem}
-.footer-links{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
-/* NOTE: Update href values below with your real email, LinkedIn, GitHub */
-.flink{display:inline-flex;align-items:center;gap:.4rem;color:var(--text2);text-decoration:none;font-size:.85rem;padding:.5rem 1.1rem;border:1px solid var(--border);border-radius:8px;transition:all var(--t)}
-.flink:hover{color:var(--text);border-color:var(--border2)}
-.footer-copy{font-size:.72rem;color:var(--text3)}
+footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5rem 0 7.5rem}
+.footer-name{font-family:var(--display);font-size:clamp(2.4rem,6vw,4.25rem);font-weight:700;letter-spacing:-.035em;line-height:1}
+.footer-sub{color:var(--text3);margin:1rem 0 2rem}
+.footer-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.flink{text-decoration:none;font-weight:500;padding:.6rem 1.2rem;border:1px solid var(--line2);border-radius:99px;transition:border-color .2s,transform .2s}
+.flink:hover{border-color:var(--accent);transform:translateY(-2px)}
+.footer-copy{font-size:.9rem;color:var(--text3)}
 
-/* ── FADE IN ── */
-.fi{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
-.fi.vis{opacity:1;transform:translateY(0)}
-.fi-d1{transition-delay:.1s}.fi-d2{transition-delay:.2s}.fi-d3{transition-delay:.3s}
+/* ── ROLE SWITCHER (steps aside while the project tabs are on screen) ── */
+#resume-switcher{position:fixed;bottom:1.5rem;right:1.5rem;z-index:998;background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:.3rem;display:flex;align-items:center;box-shadow:0 10px 30px rgba(5,10,24,.5);transition:opacity .3s,transform .3s,visibility .3s}
+#resume-switcher.away{opacity:0;transform:translateY(16px);visibility:hidden}
+.rm-label{font-size:.9rem;color:var(--text3);padding:0 .6rem 0 .9rem}
+.rm-btn{padding:.45rem .95rem;font-size:.92rem}
 
-/* ── RESUME MODE SWITCHER ── */
-#resume-switcher{position:fixed;bottom:1.75rem;right:1.75rem;z-index:998;background:var(--bg2);border:1px solid var(--border2);border-radius:50px;padding:.3rem;display:flex;align-items:center;gap:.15rem;box-shadow:0 8px 32px rgba(0,0,0,.65),0 2px 8px rgba(0,0,0,.3)}
-.rm-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--text3);letter-spacing:.07em;padding:.45rem .8rem;white-space:nowrap}
-.rm-btn{padding:.5rem 1.15rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .22s ease;border:none;background:transparent;color:var(--text2);font-family:'Inter',sans-serif;display:flex;align-items:center;gap:.4rem;white-space:nowrap;letter-spacing:.01em}
-.rm-btn:hover:not(.active){color:var(--text);background:rgba(255,255,255,.05)}
-.rm-btn.active{background:var(--indigo);color:#fff;box-shadow:0 2px 14px rgba(91,112,255,.45)}
-/* Mode banner */
-#mode-banner{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:997;font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.07em;padding:.35rem 1rem;border-radius:0 0 8px 8px;border:1px solid transparent;border-top:none;transition:all .3s ease;pointer-events:none;opacity:0}
-#mode-banner.vis{opacity:1}
-#mode-banner{background:rgba(91,112,255,.12);border-color:rgba(91,112,255,.25);color:var(--indigo)}
+/* ── REVEAL (only when JS runs, so content is never stuck hidden) ── */
+.js .fi{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .fi.vis{opacity:1;transform:none}
+.fi-d1{transition-delay:.08s!important}.fi-d2{transition-delay:.16s!important}.fi-d3{transition-delay:.24s!important}
 
 /* ── RESPONSIVE ── */
-@media(max-width:768px){
-  nav{padding:.8rem 1.25rem}.nav-links{display:none}.hero-stats{flex-wrap:wrap}
-  .about-grid{grid-template-columns:1fr;gap:2.5rem}
-  .skills-wrap{grid-template-columns:1fr}.ach-grid{grid-template-columns:1fr}
-  .courses-grid{grid-template-columns:1fr}.section-wrap{padding:4rem 1.25rem}
-  .r-card{grid-template-columns:1fr}.r-icon{display:none}
-  .proj-tabs{flex-wrap:wrap}.rm-label{display:none}
-  #resume-switcher{right:50%;transform:translateX(50%);bottom:1rem}.rm-btn{padding:.5rem .95rem}
-  .proj-grid{grid-template-columns:1fr}
+@media(max-width:940px){
+  #hero{grid-template-columns:1fr;min-height:0;gap:2.5rem}
+  .about-grid,.skills-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .p-card{grid-template-columns:1fr;gap:1.5rem}
+  .r-card{grid-template-columns:1fr;gap:1rem}
+  .ach-grid,.courses-grid{grid-template-columns:1fr 1fr}
+  footer{margin:0 2rem}
+}
+@media(max-width:640px){
+  nav{padding:0 1.25rem}.nav-links{display:none}
+  #hero{padding:6rem 1.25rem 2.5rem}.section-wrap{padding:4rem 1.25rem}
+  .hero-subtitle{font-size:1.05rem;min-height:0}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+  .hero-graph canvas{height:280px}.hero-graph figcaption{grid-template-columns:1fr}.hero-graph .btn{justify-self:start}
+  .proj-tabs{grid-template-columns:1fr 1fr;border-radius:1.5rem}.tab-btn{padding:.6rem .4rem;font-size:.95rem}
+  .story{padding-left:2.1rem}.track{left:.3rem}.stop::before,.stop-end::before{left:-2.36rem}
+  .p-card{padding:1.35rem}.p-fig b{font-size:2.8rem}.stop{padding-bottom:2.5rem}
+  .courses-grid,.resp-list{grid-template-columns:1fr}.ach-grid{gap:2rem 1.5rem}.ach-fig{font-size:2.5rem}
+  .r-card:first-child .r-title{font-size:1.6rem}
+  footer{margin:0 1.25rem}.rm-label{display:none}
+  #resume-switcher{right:50%;transform:translateX(50%);bottom:1rem}#resume-switcher.away{transform:translate(50%,16px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .fi{opacity:1;transform:none}
 }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -221,14 +224,13 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="https://www.linkedin.com/in/veenu-chhabra/" class="nav-cta" target="_blank" rel="noopener">Get in touch</a>
+  <div id="progress"></div>
 </nav>
 
 <!-- ═══════════════ HERO ═══════════════ -->
 <section id="hero">
-  <canvas id="hero-canvas"></canvas>
   <div class="hero-content">
     <div class="hero-eyebrow">
-      <span class="hero-eyebrow-dot"></span>
       M.S. by Research CSE · Roll No. 24M2135
     </div>
     <h1 class="hero-name">Veenu Chhabra</h1>
@@ -237,6 +239,10 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       information flow in neural networks, build and measure end-to-end ML systems from LLM
       inference to fraud detection, and write container runtimes and key-value stores from scratch.
     </p>
+    <div class="hero-cta">
+      <a href="#research" class="btn btn-primary" id="hero-cta-primary">View Research ↓</a>
+      <a href="#contact" class="btn btn-outline">Resume &amp; Contact</a>
+    </div>
     <div class="hero-stats">
       <div class="hero-stat">
         <span class="hero-stat-num">9.34</span>
@@ -255,26 +261,22 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
         <span class="hero-stat-label">Research Works</span>
       </div>
     </div>
-    <div class="hero-cta">
-      <a href="#research" class="btn btn-primary" id="hero-cta-primary">View Research ↓</a>
-      <a href="#contact" class="btn btn-outline">Resume &amp; Contact</a>
-    </div>
   </div>
-  <div class="scroll-hint">
-    <svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="1.5">
-      <rect x="1" y="1" width="14" height="20" rx="7"/>
-      <circle cx="8" cy="7.5" r="2" fill="currentColor" stroke="none"/>
-    </svg>
-    scroll
-  </div>
+  <figure class="hero-graph">
+    <canvas id="hero-canvas" role="img" aria-label="Animated graph of two clusters joined by a single edge. Messages between the clusters queue up at that edge."></canvas>
+    <figcaption>
+      <div><strong>My thesis, simplified.</strong> Every message between the two clusters has to squeeze through one edge, so they pile up. Add edges and they flow. My projects work the same way.</div>
+      <button class="btn btn-outline" id="rewire" type="button" aria-pressed="false">Rewire the graph</button>
+      <div id="queue-read"></div>
+    </figcaption>
+  </figure>
 </section>
 
 <div class="divider"></div>
 
 <!-- ═══════════════ ABOUT + EDUCATION ═══════════════ -->
 <div class="section-wrap" id="about">
-  <div class="section-eyebrow fi">// about</div>
-  <div class="section-title fi fi-d1">Background</div>
+  <h2 class="section-title fi">Background</h2>
   <div class="about-grid">
     <div class="about-text fi fi-d1">
       <p>
@@ -352,16 +354,16 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
 
 <!-- ═══════════════ RESEARCH ═══════════════ -->
 <div class="section-wrap" id="research">
-  <div class="section-eyebrow fi">// research</div>
-  <div class="section-title fi fi-d1">Research &amp; Collaboration</div>
+  <h2 class="section-title fi">Research &amp; Collaboration</h2>
   <div class="research-list">
 
-    <div class="r-card c-indigo fi">
-      <div class="r-icon i">🔬</div>
+    <div class="r-card fi">
+      <div class="r-side">
+        <span class="r-badge">M.S. by Research Thesis</span>
+        <div class="r-meta">mar 2026 – present</div>
+      </div>
       <div>
-        <span class="r-badge rb-t">M.S. by Research Thesis</span>
-        <div class="r-meta">MAR 2026 — PRESENT</div>
-        <div class="r-title">Understanding and Mitigating Over-Squashing in Graph Neural Networks</div>
+        <h3 class="r-title">Understanding and Mitigating Over-Squashing in Graph Neural Networks</h3>
         <div class="r-guide">Guide: Dr. Abir De · Department of CSE, IIT Bombay</div>
         <ul class="r-bullets">
           <li>Investigating over-squashing — how graph topology and message-passing create information bottlenecks that restrict long-range propagation and limit GNN expressiveness.</li>
@@ -371,13 +373,14 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </div>
     </div>
 
-    <div class="r-card c-cyan fi fi-d1">
-      <div class="r-icon c">🎬</div>
+    <div class="r-card fi fi-d1">
+      <div class="r-side">
+        <span class="r-badge">Dolby Collaboration</span>
+        <span class="r-badge">Research Assistant</span>
+        <div class="r-meta">aug 2025 – dec 2025</div>
+      </div>
       <div>
-        <span class="r-badge rb-c">Dolby Collaboration</span>
-        <span class="r-badge rb-k">Research Assistant</span>
-        <div class="r-meta">AUG 2025 — DEC 2025</div>
-        <div class="r-title">Video-to-Graph Dataset Generation using Vision-Language Models</div>
+        <h3 class="r-title">Video-to-Graph Dataset Generation using Vision-Language Models</h3>
         <div class="r-guide">Collaboration with Dolby Laboratories · Guide: Dr. Abir De</div>
         <ul class="r-bullets">
           <li>Built an automated pipeline for generating graph-structured video datasets using VLMs — extracting entities, relationships, temporal events, and hierarchical scene info from raw video sequences.</li>
@@ -387,12 +390,13 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </div>
     </div>
 
-    <div class="r-card c-violet fi fi-d2">
-      <div class="r-icon v">🛡️</div>
+    <div class="r-card fi fi-d2">
+      <div class="r-side">
+        <span class="r-badge">M.S. R&amp;D</span>
+        <div class="r-meta">jan 2025 – may 2025</div>
+      </div>
       <div>
-        <span class="r-badge rb-r">M.S. R&amp;D</span>
-        <div class="r-meta">JAN 2025 — MAY 2025</div>
-        <div class="r-title">Adversarial Attacks on Deep Learning Models and GNNs</div>
+        <h3 class="r-title">Adversarial Attacks on Deep Learning Models and GNNs</h3>
         <div class="r-guide">CS778: M.S. R&amp;D 2 · Guide: Dr. Abir De</div>
         <ul class="r-bullets">
           <li>Benchmarked gradient-based attacks (FGSM, PGD, C&amp;W) and graph perturbation techniques (Nettack, Metattack) across diverse threat models and network architectures.</li>
@@ -409,313 +413,379 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
 
 <!-- ═══════════════ PROJECTS ═══════════════ -->
 <div class="section-wrap" id="projects">
-  <div class="section-eyebrow fi">// projects</div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.75rem;flex-wrap:wrap;gap:1rem">
-    <h2 class="section-title fi fi-d1" style="margin-bottom:0">Projects by Role</h2>
-    <div class="proj-tabs fi fi-d2">
+  <h2 class="section-title fi">Every project starts with something stuck</h2>
+  <div class="proj-tabs" role="group" aria-label="Filter projects by job profile">
       <button class="tab-btn" data-role="swe" onclick="setRole('swe')">Software Engineer</button>
       <button class="tab-btn" data-role="ai" onclick="setRole('ai')">AI Engineer</button>
       <button class="tab-btn active" data-role="ml" onclick="setRole('ml')">ML Engineer</button>
       <button class="tab-btn" data-role="ds" onclick="setRole('ds')">Data Scientist</button>
-    </div>
   </div>
 
-  <!-- data-roles decides which job-profile tabs show a card: swe, ai, ml, ds -->
-  <div class="proj-grid" id="project-grid">
-    <div class="p-card fi" data-roles="swe">
-      <div class="p-card-top">
-        <span class="p-icon">🐳</span>
-        <div class="p-meta">
-          <div class="p-title">Docker-like Container Runtime</div>
+  <!-- which projects each job profile shows, in what order, is set by STORIES in the script below -->
+  <p class="story-open" id="story-open" aria-live="polite">Training a model is the first step. Keeping it fast, current and honest is the job.</p>
+  <div class="story" id="project-grid">
+    <div class="track" aria-hidden="true"><i id="track-fill"></i><b id="track-msg"></b></div>
+    <article class="stop" data-id="shell">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>0</b><span>zombie processes left behind</span></div>
+          <h3 class="p-title">Unix Shell Interpreter</h3>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">POSIX</span><span class="tag">Signals</span><span class="tag">Process Groups</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/UNIX-SHELL" target="_blank" rel="noopener" aria-label="Unix Shell Interpreter code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>A shell has to juggle many processes at once without losing track of any.</dd></div>
+          <div><dt>What I built</dt><dd>A Unix shell in C++ with pipelines, I/O redirection, foreground and background jobs, and signal handling.</dd></div>
+          <div><dt>What changed</dt><dd>Finished jobs are cleaned up without blocking, so no zombies, and command history persists.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Container runtime in Bash/C using Linux namespaces (PID, UTS, network, mount, IPC) via unshare/clone/setns. Dockerfile-style image builds with debootstrap + layered OverlayFS. Networking via veth pairs + iptables NAT/DNAT. Multi-container service orchestrator on top.</div>
-      <div class="p-tags">
-        <span class="tag">Linux</span><span class="tag">Namespaces</span><span class="tag">OverlayFS</span><span class="tag">iptables</span><span class="tag">C</span><span class="tag">Bash</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/Docker" target="_blank" rel="noopener" aria-label="Docker-like Container Runtime code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe">
-      <div class="p-card-top">
-        <span class="p-icon">🖥️</span>
-        <div class="p-meta">
-          <div class="p-title">Distributed KV Server</div>
+    <article class="stop" data-id="docker">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>5</b><span>Linux namespaces isolated</span></div>
+          <h3 class="p-title">Docker-like Container Runtime</h3>
+          <div class="p-tags"><span class="tag">Linux</span><span class="tag">Namespaces</span><span class="tag">OverlayFS</span><span class="tag">iptables</span><span class="tag">C</span><span class="tag">Bash</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Docker" target="_blank" rel="noopener" aria-label="Docker-like Container Runtime code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Containers feel like magic until you have to isolate a process yourself.</dd></div>
+          <div><dt>What I built</dt><dd>A runtime in Bash and C using PID, UTS, network, mount and IPC namespaces, layered OverlayFS images, and veth + iptables networking.</dd></div>
+          <div><dt>What changed</dt><dd>Dockerfile-style builds work, and an orchestrator on top runs multi-container services.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">HTTP-based distributed key-value store in C++ with consistent hashing (FNV-1a, 150 virtual nodes), quorum replication (N=3, W=2), PostgreSQL-backed persistence, thread-pooled server, and USL-fitting scalability analysis. CS744.</div>
-      <div class="p-tags">
-        <span class="tag">C++</span><span class="tag">Consistent Hashing</span><span class="tag">PostgreSQL</span><span class="tag">CS744</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/DECS" target="_blank" rel="noopener" aria-label="Distributed KV Server code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe">
-      <div class="p-card-top">
-        <span class="p-icon">🌐</span>
-        <div class="p-meta">
-          <div class="p-title">Mini-Torrent</div>
+    <article class="stop" data-id="gitlite">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>6</b><span>Git commands rebuilt</span></div>
+          <h3 class="p-title">GitLite</h3>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">OpenSSL</span><span class="tag">zlib</span><span class="tag">LCS</span><span class="tag">VCS</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Git-Lite" target="_blank" rel="noopener" aria-label="GitLite code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Saving every version as a full copy wastes space and hides what changed.</dd></div>
+          <div><dt>What I built</dt><dd>Version control in C++ with content-addressable storage, SHA-1 hashing, zlib compression and an LCS-based diff.</dd></div>
+          <div><dt>What changed</dt><dd>You can add, commit, branch, checkout, revert and diff, with changes shown line by line.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">P2P file sharing system with group-based access control and a centralized tracker managing auth, metadata, and seeder/leecher lists. Multi-threaded socket server for concurrent uploads/downloads with SHA-1 piece-wise integrity verification and efficient piece selection.</div>
-      <div class="p-tags">
-        <span class="tag">C++</span><span class="tag">Sockets</span><span class="tag">Multi-threading</span><span class="tag">SHA-1</span><span class="tag">P2P</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/Mini-Torrent" target="_blank" rel="noopener" aria-label="Mini-Torrent code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe">
-      <div class="p-card-top">
-        <span class="p-icon">📁</span>
-        <div class="p-meta">
-          <div class="p-title">GitLite</div>
+    <article class="stop" data-id="torrent">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>SHA-1</b><span>check on every piece</span></div>
+          <h3 class="p-title">Mini-Torrent</h3>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">Sockets</span><span class="tag">Multi-threading</span><span class="tag">SHA-1</span><span class="tag">P2P</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Mini-Torrent" target="_blank" rel="noopener" aria-label="Mini-Torrent code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>A single file server slows down with every new downloader.</dd></div>
+          <div><dt>What I built</dt><dd>P2P sharing in C++: a tracker handles login, groups and seeder lists while peers swap pieces over multi-threaded sockets.</dd></div>
+          <div><dt>What changed</dt><dd>Uploads and downloads run concurrently, and every piece is verified with SHA-1.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Custom C++ version control system inspired by Git — supports add, commit, branch, checkout, revert, diff with content-addressable storage, SHA-1 hashing via OpenSSL, zlib compression, and an LCS-based diff algorithm for precise line-level change detection.</div>
-      <div class="p-tags">
-        <span class="tag">C++</span><span class="tag">OpenSSL</span><span class="tag">zlib</span><span class="tag">LCS</span><span class="tag">VCS</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/Git-Lite" target="_blank" rel="noopener" aria-label="GitLite code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe">
-      <div class="p-card-top">
-        <span class="p-icon">⌨️</span>
-        <div class="p-meta">
-          <div class="p-title">Unix Shell Interpreter</div>
+    <article class="stop" data-id="kv">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>3</b><span>replicas, write quorum of 2</span></div>
+          <h3 class="p-title">Distributed KV Server</h3>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">Consistent Hashing</span><span class="tag">PostgreSQL</span><span class="tag">CS744</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/DECS" target="_blank" rel="noopener" aria-label="Distributed KV Server code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>One copy of the data on one server is one failure away from gone.</dd></div>
+          <div><dt>What I built</dt><dd>An HTTP key-value store in C++ with consistent hashing (150 virtual nodes), a thread pool and PostgreSQL persistence.</dd></div>
+          <div><dt>What changed</dt><dd>Each key lives on 3 replicas and a write needs 2 to agree. I also measured how throughput scales under load.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Full Unix shell from scratch in C++ — foreground/background jobs, pipelines, I/O redirection, SIGINT/SIGCHLD handlers, zombie-free non-blocking reaping, built-in commands (cd, jobs, kill), and persistent !!/!n history. CS744.</div>
-      <div class="p-tags">
-        <span class="tag">C++</span><span class="tag">POSIX</span><span class="tag">Signals</span><span class="tag">Process Groups</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/UNIX-SHELL" target="_blank" rel="noopener" aria-label="Unix Shell Interpreter code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe">
-      <div class="p-card-top">
-        <span class="p-icon">📚</span>
-        <div class="p-meta">
-          <div class="p-title">ExamWarriorz</div>
+    <article class="stop" data-id="exam">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>2,700+</b><span>past-year questions</span></div>
+          <h3 class="p-title">ExamWarriorz</h3>
+          <div class="p-tags"><span class="tag">Flask</span><span class="tag">MongoDB</span><span class="tag">Selenium</span><span class="tag">CS699</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>JEE and NEET past papers are scattered, and practice rarely feels like the real test.</dd></div>
+          <div><dt>What I built</dt><dd>A Selenium pipeline that collects questions into MongoDB, and a Flask app for timed tests with secure login.</dd></div>
+          <div><dt>What changed</dt><dd>2,700+ past-year questions in a timed test interface, with detailed analytics after each attempt.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Full-stack JEE/NEET exam platform. Selenium pipeline scraped 2,700+ past-year MCQs into MongoDB. Flask REST API, timed test interface with question palette, bcrypt auth, session management, and detailed post-test analytics. CS699.</div>
-      <div class="p-tags">
-        <span class="tag">Flask</span><span class="tag">MongoDB</span><span class="tag">Selenium</span><span class="tag">CS699</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe ai ml">
-      <div class="p-card-top">
-        <span class="p-icon">⚡</span>
-        <div class="p-meta">
-          <div class="p-title">LLM Inference Server from Scratch</div>
+    <article class="stop" data-id="fraud">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>27 h</b><span>to catch a new fraud pattern</span></div>
+          <h3 class="p-title">Real-Time Fraud Detection</h3>
+          <div class="p-tags"><span class="tag">MLOps</span><span class="tag">Streaming</span><span class="tag">LightGBM</span><span class="tag">Drift Detection</span><span class="tag">SHAP</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Fraud changes before the labels arrive, so a deployed model quietly goes stale.</dd></div>
+          <div><dt>What I built</dt><dd>A streaming pipeline over 455K simulated transactions with an online feature store, drift monitoring and automatic retraining.</dd></div>
+          <div><dt>What changed</dt><dd>It caught an injected shift in 27 hours and raised PR-AUC from 0.74 to 0.96 against a model left alone.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Inference engine with its own Qwen2.5 model, KV cache, prefix cache and continuous batching on a 4 GB GPU. Reaches <strong style="color:var(--text)">172 tokens/s</strong>: 11.3× one-at-a-time Hugging Face generation and 1.8× static batching, with p95 time to first token of 0.53 s at 1.2 requests/s.</div>
-      <div class="p-tags">
-        <span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">FastAPI</span><span class="tag">KV Cache</span><span class="tag">Quantization</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ai">
-      <div class="p-card-top">
-        <span class="p-icon">📑</span>
-        <div class="p-meta">
-          <div class="p-title">RAG over SEC Filings</div>
+    <article class="stop" data-id="llm">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>172</b><span>tokens/s on a 4 GB GPU</span></div>
+          <h3 class="p-title">LLM Inference Server from Scratch</h3>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">FastAPI</span><span class="tag">KV Cache</span><span class="tag">Quantization</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>A GPU that answers one request at a time leaves everyone else waiting.</dd></div>
+          <div><dt>What I built</dt><dd>An inference engine with its own Qwen2.5 model, KV cache, prefix cache and continuous batching.</dd></div>
+          <div><dt>What changed</dt><dd>172 tokens/s on a 4 GB GPU: 11.3× one-at-a-time Hugging Face generation, with p95 time to first token of 0.53 s at 1.2 requests/s.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Question answering with page-level citations over 84 filings (~12,000 pages). Best retriever puts the right filing in its top 5 for <strong style="color:var(--text)">97% of 150 FinanceBench questions</strong>. Ablations with bootstrap intervals showed dense search beating BM25 3.4× on Recall@5, and hybrid search making it worse.</div>
-      <div class="p-tags">
-        <span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Reranking</span><span class="tag">LLM Evaluation</span><span class="tag">Ollama</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ai ml">
-      <div class="p-card-top">
-        <span class="p-icon">🧩</span>
-        <div class="p-meta">
-          <div class="p-title">LoRA / QLoRA Fine-Tuning vs RAG</div>
+    <article class="stop" data-id="rag">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>97%</b><span>right filing in the top 5</span></div>
+          <h3 class="p-title">RAG over SEC Filings</h3>
+          <div class="p-tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Reranking</span><span class="tag">LLM Evaluation</span><span class="tag">Ollama</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>The answer an analyst needs is buried somewhere in 84 filings, about 12,000 pages.</dd></div>
+          <div><dt>What I built</dt><dd>Question answering with page-level citations, then a test of each component with bootstrap confidence intervals.</dd></div>
+          <div><dt>What changed</dt><dd>The right filing lands in the top 5 for 97% of 150 FinanceBench questions. Dense search beat BM25 3.4× on Recall@5, and the popular hybrid default made results worse.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Compared prompting, RAG, LoRA and QLoRA on 500 expert-labeled PubMedQA questions. QLoRA with RAG reached <strong style="color:var(--text)">67.2% accuracy</strong>, 11.6 points above a tuned RAG baseline (p &lt; 0.0001), training within 1.33 GB of GPU memory.</div>
-      <div class="p-tags">
-        <span class="tag">PEFT</span><span class="tag">QLoRA</span><span class="tag">Transformers</span><span class="tag">bitsandbytes</span><span class="tag">NLP</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ai">
-      <div class="p-card-top">
-        <span class="p-icon">🗃️</span>
-        <div class="p-meta">
-          <div class="p-title">Text-to-SQL Agent Benchmark</div>
+    <article class="stop" data-id="tool">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>2.9×</b><span>Recall@1 over all-head average</span></div>
+          <h3 class="p-title">LLM Tool Retrieval</h3>
+          <div class="p-tags"><span class="tag">BM25</span><span class="tag">Llama-3.2</span><span class="tag">Attention Analysis</span><span class="tag">CS728</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/cs728-assignment3" target="_blank" rel="noopener" aria-label="LLM Tool Retrieval code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>An agent can’t read a hundred tool descriptions before every answer.</dd></div>
+          <div><dt>What I built</dt><dd>In a team, we benchmarked BM25, MiniLM and UAE-Large on 5,000 queries, then used Llama-3.2-1B’s own attention as a retriever.</dd></div>
+          <div><dt>What changed</dt><dd>UAE-Large led at 61% Recall@1. Keeping only the 10 best attention heads gave 2.9× the Recall@1 of averaging all of them.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Tool-calling agent and a 120-task benchmark across three local models. The self-correcting agent spent <strong style="color:var(--text)">4–8× the tokens for no significant accuracy gain</strong>; moving from a 1.5B to a 7B model raised one-shot accuracy from 55% to 73%.</div>
-      <div class="p-tags">
-        <span class="tag">LLM Agents</span><span class="tag">Tool Calling</span><span class="tag">SQL</span><span class="tag">Qwen2.5-Coder</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ai">
-      <div class="p-card-top">
-        <span class="p-icon">🔍</span>
-        <div class="p-meta">
-          <div class="p-title">LLM Tool Retrieval</div>
+    <article class="stop" data-id="lora">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>67.2%</b><span>PubMedQA accuracy</span></div>
+          <h3 class="p-title">LoRA / QLoRA Fine-Tuning vs RAG</h3>
+          <div class="p-tags"><span class="tag">PEFT</span><span class="tag">QLoRA</span><span class="tag">Transformers</span><span class="tag">bitsandbytes</span><span class="tag">NLP</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Fine-tuning costs time and memory. When does it beat better prompts or retrieval?</dd></div>
+          <div><dt>What I built</dt><dd>A comparison of prompting, RAG, LoRA and QLoRA on 500 expert-labeled PubMedQA questions.</dd></div>
+          <div><dt>What changed</dt><dd>QLoRA with RAG reached 67.2%, 11.6 points above a tuned RAG baseline (p &lt; 0.0001), within 1.33 GB of GPU memory.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Benchmarked BM25 and embedding models (msmarco-MiniLM, UAE-LargeV1) for semantic tool selection on 5,000 queries. UAE-Large was the strongest at 61% Recall@1. Selecting the 10 best attention heads in Llama-3.2-1B gave <strong style="color:var(--text)">2.9× the Recall@1</strong> of averaging all heads. CS728.</div>
-      <div class="p-tags">
-        <span class="tag">BM25</span><span class="tag">Llama-3.2</span><span class="tag">Attention Analysis</span><span class="tag">CS728</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/cs728-assignment3" target="_blank" rel="noopener" aria-label="LLM Tool Retrieval code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ai">
-      <div class="p-card-top">
-        <span class="p-icon">🤖</span>
-        <div class="p-meta">
-          <div class="p-title">VLM-based MCQ Solver</div>
+    <article class="stop" data-id="sql">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>4–8×</b><span>the tokens, no clear gain</span></div>
+          <h3 class="p-title">Text-to-SQL Agent Benchmark</h3>
+          <div class="p-tags"><span class="tag">LLM Agents</span><span class="tag">Tool Calling</span><span class="tag">SQL</span><span class="tag">Qwen2.5-Coder</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Agents that correct themselves sound better. Are they?</dd></div>
+          <div><dt>What I built</dt><dd>A tool-calling agent and a 120-task benchmark across three local models.</dd></div>
+          <div><dt>What changed</dt><dd>The agent spent 4–8× the tokens for no significant gain. Moving from a 1.5B to a 7B model raised one-shot accuracy from 55% to 73%.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Automated MCQ-solving system with Qwen2.5-VL-7B — chain-of-thought prompting, option elimination, confidence estimation, self-consistency voting, and batch inference. Achieved <strong style="color:var(--text)">95.24% accuracy</strong> on the test set. GNR638.</div>
-      <div class="p-tags">
-        <span class="tag">Qwen2.5-VL</span><span class="tag">CoT Prompting</span><span class="tag">VLM</span><span class="tag">GNR638</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/GNR-PROJECT" target="_blank" rel="noopener" aria-label="VLM-based MCQ Solver code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ml">
-      <div class="p-card-top">
-        <span class="p-icon">🎞️</span>
-        <div class="p-meta">
-          <div class="p-title">Two-Stage Movie Recommender</div>
+    <article class="stop" data-id="vlm">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>7B</b><span>vision-language model</span></div>
+          <h3 class="p-title">VLM-based MCQ Solver</h3>
+          <div class="p-tags"><span class="tag">Qwen2.5-VL</span><span class="tag">CoT Prompting</span><span class="tag">VLM</span><span class="tag">GNR638</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/GNR-PROJECT" target="_blank" rel="noopener" aria-label="VLM-based MCQ Solver code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Some exam questions only exist as images.</dd></div>
+          <div><dt>What I built</dt><dd>A Qwen2.5-VL-7B pipeline with chain-of-thought prompting, option elimination, confidence estimates and self-consistency voting.</dd></div>
+          <div><dt>What changed</dt><dd>95.24% accuracy on the test set.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">PyTorch two-tower retrieval with FAISS, then a LightGBM ranker, on 1M ratings. <strong style="color:var(--text)">Recall@10 of 0.278</strong>: 6.4× a popularity baseline and 19% above retrieval alone. Served at 2.6 ms p95 on one worker and ~1,400 requests/s on four.</div>
-      <div class="p-tags">
-        <span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="swe ml">
-      <div class="p-card-top">
-        <span class="p-icon">🚨</span>
-        <div class="p-meta">
-          <div class="p-title">Real-Time Fraud Detection</div>
+    <article class="stop" data-id="rec">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>6.4×</b><span>the popularity baseline</span></div>
+          <h3 class="p-title">Two-Stage Movie Recommender</h3>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Scoring 3,706 movies with a heavy model on every request is too slow.</dd></div>
+          <div><dt>What I built</dt><dd>PyTorch two-tower retrieval with FAISS to shortlist, then a LightGBM ranker, trained on 1M ratings.</dd></div>
+          <div><dt>What changed</dt><dd>Recall@10 of 0.278, 6.4× a popularity baseline, served at 2.6 ms p95 on one worker and ~1,400 requests/s on four.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Streaming pipeline over a simulated 455K-transaction stream with an online feature store, drift monitoring and automatic retraining. Caught an injected fraud shift in 27 hours and <strong style="color:var(--text)">raised PR-AUC from 0.74 to 0.96</strong> against a static model.</div>
-      <div class="p-tags">
-        <span class="tag">MLOps</span><span class="tag">Streaming</span><span class="tag">LightGBM</span><span class="tag">Drift Detection</span><span class="tag">SHAP</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ml ds">
-      <div class="p-card-top">
-        <span class="p-icon">🕸️</span>
-        <div class="p-meta">
-          <div class="p-title">GNNs for Illicit Bitcoin Transactions</div>
+    <article class="stop" data-id="cnn">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>20%</b><span>unfrozen beats 100%</span></div>
+          <h3 class="p-title">CNN Transfer Learning &amp; Robustness</h3>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">timm</span><span class="tag">Transfer Learning</span><span class="tag">GNR638</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Assignment-2-GNR638" target="_blank" rel="noopener" aria-label="CNN Transfer Learning &amp; Robustness code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>How much of a pretrained network should you retrain?</dd></div>
+          <div><dt>What I built</dt><dd>In a team, we tested ResNet-50, DenseNet-121 and EfficientNet-B0 under five fine-tuning strategies, with few-shot and corruption tests.</dd></div>
+          <div><dt>What changed</dt><dd>Unfreezing only the deepest ~20% beat full fine-tuning on all three models (ResNet-50: 94.9% vs 92.1%).</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Benchmarked GCN, GraphSAGE and GAT against tree models on a 204K-node graph over 56 runs. XGBoost with 1- and 2-hop neighbor features reached <strong style="color:var(--text)">F1 of 0.784</strong>, beating every end-to-end GNN by at least 0.15.</div>
-      <div class="p-tags">
-        <span class="tag">GNN</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">Fraud Detection</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ml ds">
-      <div class="p-card-top">
-        <span class="p-icon">💳</span>
-        <div class="p-meta">
-          <div class="p-title">Credit Risk Scoring</div>
+    <article class="stop" data-id="gnn">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>0.784</b><span>F1, ahead of every GNN</span></div>
+          <h3 class="p-title">GNNs for Illicit Bitcoin Transactions</h3>
+          <div class="p-tags"><span class="tag">GNN</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">Fraud Detection</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Graph Neural Networks look ideal for tracing illicit money. Do they earn their complexity?</dd></div>
+          <div><dt>What I built</dt><dd>GCN, GraphSAGE and GAT against tree models on a 204K-node graph, over 56 runs.</dd></div>
+          <div><dt>What changed</dt><dd>XGBoost with neighbor features reached F1 of 0.784, beating every end-to-end GNN by at least 0.15.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Loan-default model over 307,511 applications and 172 engineered features, with <strong style="color:var(--text)">ROC-AUC of 0.789</strong>. Platt calibration cut calibration error from 0.278 to 0.003, and a cost-based approval rule added 6.9% simulated profit over approving everyone.</div>
-      <div class="p-tags">
-        <span class="tag">LightGBM</span><span class="tag">Calibration</span><span class="tag">SHAP</span><span class="tag">scikit-learn</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ml ds">
-      <div class="p-card-top">
-        <span class="p-icon">📦</span>
-        <div class="p-meta">
-          <div class="p-title">Retail Demand Forecasting</div>
+    <article class="stop" data-id="credit">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>0.789</b><span>ROC-AUC on 307K loans</span></div>
+          <h3 class="p-title">Credit Risk Scoring</h3>
+          <div class="p-tags"><span class="tag">LightGBM</span><span class="tag">Calibration</span><span class="tag">SHAP</span><span class="tag">scikit-learn</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>A risk score is only useful if its probabilities can be trusted.</dd></div>
+          <div><dt>What I built</dt><dd>A LightGBM model over 307,511 applications and 172 features, with Platt calibration and a cost-based approval rule.</dd></div>
+          <div><dt>What changed</dt><dd>ROC-AUC of 0.789, calibration error cut from 0.278 to 0.003, and 6.9% more simulated profit than approving everyone.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Daily forecasts for 8,230 Walmart item-store series with a leak-tested rolling backtest. LightGBM cut error (WRMSSE) 22% against seasonal naive and, in simulation, hit a 95% fill rate with <strong style="color:var(--text)">25% less inventory</strong>.</div>
-      <div class="p-tags">
-        <span class="tag">Time Series</span><span class="tag">LightGBM</span><span class="tag">PyTorch</span><span class="tag">Backtesting</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ml">
-      <div class="p-card-top">
-        <span class="p-icon">🛰️</span>
-        <div class="p-meta">
-          <div class="p-title">CNN Transfer Learning &amp; Robustness</div>
+    <article class="stop" data-id="demand">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>25%</b><span>less inventory, simulated</span></div>
+          <h3 class="p-title">Retail Demand Forecasting</h3>
+          <div class="p-tags"><span class="tag">Time Series</span><span class="tag">LightGBM</span><span class="tag">PyTorch</span><span class="tag">Backtesting</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Too much stock ties up cash. Too little loses the sale.</dd></div>
+          <div><dt>What I built</dt><dd>Daily forecasts for 8,230 Walmart item-store series, checked with a leak-tested rolling backtest.</dd></div>
+          <div><dt>What changed</dt><dd>Error fell 22% against seasonal naive and, in simulation, a 95% fill rate took 25% less inventory.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Team study of ResNet-50, DenseNet-121 and EfficientNet-B0 under five fine-tuning strategies, plus few-shot and corruption tests. Unfreezing only the deepest ~20% of parameters <strong style="color:var(--text)">beat full fine-tuning on all three models</strong> (ResNet-50: 94.9% vs 92.1%). GNR638.</div>
-      <div class="p-tags">
-        <span class="tag">PyTorch</span><span class="tag">timm</span><span class="tag">Transfer Learning</span><span class="tag">GNR638</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/Assignment-2-GNR638" target="_blank" rel="noopener" aria-label="CNN Transfer Learning &amp; Robustness code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ds">
-      <div class="p-card-top">
-        <span class="p-icon">🎯</span>
-        <div class="p-meta">
-          <div class="p-title">Uplift Modeling for Marketing</div>
+    <article class="stop" data-id="trade">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>3</b><span>recurrent models compared</span></div>
+          <h3 class="p-title">Algorithmic Trading</h3>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Time Series</span><span class="tag">CS725</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/CS-725_Project_Algorithmic_Trading" target="_blank" rel="noopener" aria-label="Algorithmic Trading code on GitHub">View code →</a>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Stock prices are noisy. Which signals are worth acting on?</dd></div>
+          <div><dt>What I built</dt><dd>RNN, LSTM and Bi-LSTM price prediction with a financial-indicator filter, across NSE-500 stocks.</dd></div>
+          <div><dt>What changed</dt><dd>~70% profit in backtesting.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Compared 7 causal uplift methods on a 64,000-customer e-mail experiment, including a tree and forest written from scratch. The best <strong style="color:var(--text)">doubled the response model’s Qini score</strong> (0.061 vs 0.031) on the women’s e-mail. Extended to 1M Criteo ad records.</div>
-      <div class="p-tags">
-        <span class="tag">Causal Inference</span><span class="tag">LightGBM</span><span class="tag">Uplift</span><span class="tag">NumPy</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ds">
-      <div class="p-card-top">
-        <span class="p-icon">🧪</span>
-        <div class="p-meta">
-          <div class="p-title">A/B Testing Toolkit</div>
+    <article class="stop" data-id="uplift">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>2×</b><span>the response model’s Qini</span></div>
+          <h3 class="p-title">Uplift Modeling for Marketing</h3>
+          <div class="p-tags"><span class="tag">Causal Inference</span><span class="tag">LightGBM</span><span class="tag">Uplift</span><span class="tag">NumPy</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Response models target people who might have bought anyway.</dd></div>
+          <div><dt>What I built</dt><dd>Seven causal uplift methods on a 64,000-customer e-mail experiment, including a tree and forest written from scratch.</dd></div>
+          <div><dt>What changed</dt><dd>The best doubled the response model’s Qini score on the women’s e-mail (0.061 vs 0.031). I then extended the study to 1M Criteo ad records.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">Experimentation toolkit with group-sequential tests, CUPED and the delta method. Holds <strong style="color:var(--text)">false positives at 4.9–5.1%</strong> where ten unadjusted looks at a 5% test gave 19.7%. Checked against published boundary tables to 3 decimals.</div>
-      <div class="p-tags">
-        <span class="tag">SciPy</span><span class="tag">Hypothesis Testing</span><span class="tag">CUPED</span><span class="tag">Power Analysis</span>
-      </div>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ml ds">
-      <div class="p-card-top">
-        <span class="p-icon">📈</span>
-        <div class="p-meta">
-          <div class="p-title">Algorithmic Trading</div>
+    <article class="stop" data-id="ab">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>5%</b><span>false positives, held</span></div>
+          <h3 class="p-title">A/B Testing Toolkit</h3>
+          <div class="p-tags"><span class="tag">SciPy</span><span class="tag">Hypothesis Testing</span><span class="tag">CUPED</span><span class="tag">Power Analysis</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>Check an A/B test early and often, and sooner or later it hands you a false win.</dd></div>
+          <div><dt>What I built</dt><dd>Group-sequential tests, CUPED and the delta method, checked against published boundary tables.</dd></div>
+          <div><dt>What changed</dt><dd>False positives hold at 4.9–5.1%, where ten unadjusted looks at a 5% test gave 19.7%.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">ML-driven portfolio management with RNN, LSTM, and Bi-LSTM for price prediction. Financial-indicator filtering pipeline achieving ~70% profit in backtesting across NSE-500 stocks. CS725.</div>
-      <div class="p-tags">
-        <span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Time Series</span><span class="tag">CS725</span>
-      </div>
-      <a class="p-link" href="https://github.com/gods-gift/CS-725_Project_Algorithmic_Trading" target="_blank" rel="noopener" aria-label="Algorithmic Trading code on GitHub">View code →</a>
-    </div>
+    </article>
 
-    <div class="p-card fi" data-roles="ds">
-      <div class="p-card-top">
-        <span class="p-icon">🌾</span>
-        <div class="p-meta">
-          <div class="p-title">Agricultural Economics Policy Simulation</div>
+    <article class="stop" data-id="agri">
+      <p class="stop-lead"></p>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-fig"><b>100 yr</b><span>policy scenarios</span></div>
+          <h3 class="p-title">Agricultural Economics Policy Simulation</h3>
+          <div class="p-tags"><span class="tag">Vensim</span><span class="tag">System Dynamics</span><span class="tag">CLD/SFD</span><span class="tag">Policy Analysis</span><span class="tag">CS752</span></div>
         </div>
+        <dl class="p-story">
+          <div><dt>The bottleneck</dt><dd>A farm policy that helps today can wear out the soil and water it depends on.</dd></div>
+          <div><dt>What I built</dt><dd>A system dynamics model of India’s farm sector: soil, water, yield, land, population and economics.</dd></div>
+          <div><dt>What changed</dt><dd>Century-long scenarios that expose the trade-offs between MSP reforms, subsidies, cold storage and soil conservation.</dd></div>
+        </dl>
       </div>
-      <div class="p-desc">End-to-end system dynamics simulation of India's agricultural sector — modeling soil, water, crop yield, land conversion, population growth, and farm economics under long-term uncertainty. Conducted policy-impact analysis across MSP reforms, subsidies, cold-storage, and soil conservation, revealing key trade-offs through century-scale scenario simulations. CS752.</div>
-      <div class="p-tags">
-        <span class="tag">Vensim</span><span class="tag">System Dynamics</span><span class="tag">CLD/SFD</span><span class="tag">Policy Analysis</span><span class="tag">CS752</span>
-      </div>
-    </div>
+    </article>
+    <div class="stop-end"><p id="story-end">Fast, current, honest. What does your model need?</p><a href="#contact" class="btn btn-primary">Get in touch</a></div>
   </div>
 </div>
 
@@ -723,11 +793,10 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
 
 <!-- ═══════════════ SKILLS ═══════════════ -->
 <div class="section-wrap" id="skills">
-  <div class="section-eyebrow fi">// skills</div>
-  <div class="section-title fi fi-d1">Technical Arsenal</div>
+  <h2 class="section-title fi">Technical Arsenal</h2>
   <div class="skills-wrap">
     <div class="sk-group fi">
-      <div class="sk-title">// languages</div>
+      <h3 class="sk-title">Languages</h3>
       <div class="sk-pills">
         <span class="sk">C++</span>
         <span class="sk">Python</span>
@@ -738,7 +807,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </div>
     </div>
     <div class="sk-group fi fi-d1">
-      <div class="sk-title">// tools &amp; libraries</div>
+      <h3 class="sk-title">Tools &amp; libraries</h3>
       <div class="sk-pills">
         <span class="sk">PyTorch</span>
         <span class="sk">Hugging Face</span>
@@ -763,7 +832,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </div>
     </div>
     <div class="sk-group fi fi-d2">
-      <div class="sk-title">// core concepts</div>
+      <h3 class="sk-title">Core concepts</h3>
       <div class="sk-pills">
         <span class="sk">Graph Neural Nets</span>
         <span class="sk">Machine Learning</span>
@@ -786,7 +855,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
     </div>
   </div>
 
-  <div class="section-eyebrow fi" style="margin-top:3rem">// coursework</div>
+  <h3 class="sub-title fi">Coursework</h3>
   <div class="courses-grid fi fi-d1">
     <div class="c-item"><span class="c-code">CS601</span>Algorithms and Complexity</div>
     <div class="c-item"><span class="c-code">CS699</span>Software Lab</div>
@@ -809,11 +878,10 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
 
 <!-- ═══════════════ RESPONSIBILITIES ═══════════════ -->
 <div class="section-wrap" id="responsibilities">
-  <div class="section-eyebrow fi">// leadership</div>
-  <div class="section-title fi fi-d1">Positions of Responsibility</div>
+  <h2 class="section-title fi">Positions of Responsibility</h2>
   <div class="resp-list">
     <div class="resp-card fi">
-      <div class="resp-title">M.S. Representative</div>
+      <h3 class="resp-title">M.S. Representative</h3>
       <div class="resp-org">Department of CSE · IIT Bombay · Apr '25 – May '26</div>
       <ul class="resp-buls">
         <li>Represented 100+ M.S. students across 3 batches as the primary point of contact between students, class representatives, faculty, and departmental administration.</li>
@@ -821,7 +889,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </ul>
     </div>
     <div class="resp-card fi fi-d1">
-      <div class="resp-title">Interview Coordinator</div>
+      <h3 class="resp-title">Interview Coordinator</h3>
       <div class="resp-org">Placement Cell · IIT Bombay · Nov '24 – Dec '24 &amp; Sep '25 – Dec '25</div>
       <ul class="resp-buls">
         <li>Coordinated with a team of 250+ members to manage interviews and recruitment activities for 2,300+ students.</li>
@@ -829,7 +897,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </ul>
     </div>
     <div class="resp-card fi fi-d2">
-      <div class="resp-title">Class Representative</div>
+      <h3 class="resp-title">Class Representative</h3>
       <div class="resp-org">Department of CSE · IIT Bombay · Sep '24 – Mar '25</div>
       <ul class="resp-buls">
         <li>Represented 35+ M.S. students, advocating for student concerns and resolving queries promptly.</li>
@@ -837,7 +905,7 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </ul>
     </div>
     <div class="resp-card fi fi-d3">
-      <div class="resp-title">Teaching Assistant — CS725: Foundations of Machine Learning</div>
+      <h3 class="resp-title">Teaching Assistant — CS725: Foundations of Machine Learning</h3>
       <div class="resp-org">Department of CSE · IIT Bombay · Instructor: Dr. Abir De · Autumn 2025</div>
       <ul class="resp-buls">
         <li>Assisted in conducting tutorials, grading assignments, and supporting students in the Foundations of Machine Learning course.</li>
@@ -845,14 +913,14 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
       </ul>
     </div>
     <div class="resp-card fi fi-d1">
-      <div class="resp-title">Volunteer — RISC 2025</div>
+      <h3 class="resp-title">Volunteer — RISC 2025</h3>
       <div class="resp-org">IIT Bombay · 2025</div>
       <ul class="resp-buls">
         <li>Volunteered at the Research Internship and Summer Camp (RISC) 2025 organized at IIT Bombay, supporting event coordination and participant engagement.</li>
       </ul>
     </div>
     <div class="resp-card fi fi-d2">
-      <div class="resp-title">Volunteer — Amazon × IIT Bombay Collaboration Event</div>
+      <h3 class="resp-title">Volunteer — Amazon × IIT Bombay Collaboration Event</h3>
       <div class="resp-org">IIT Bombay · 2025</div>
       <ul class="resp-buls">
         <li>Volunteered at the Amazon–IIT Bombay collaboration event, assisting with logistics, guest coordination, and on-ground operations.</li>
@@ -865,31 +933,30 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
 
 <!-- ═══════════════ ACHIEVEMENTS ═══════════════ -->
 <div class="section-wrap" id="achievements">
-  <div class="section-eyebrow fi">// achievements</div>
-  <div class="section-title fi fi-d1">Recognition</div>
+  <h2 class="section-title fi">Recognition</h2>
   <div class="ach-grid">
     <div class="ach-card fi">
-      <span class="ach-icon">🥇</span>
+      <span class="ach-fig" aria-hidden="true">1st</span>
       <div class="ach-text"><strong>Department Rank 1</strong> in B.Tech IT from Government College of Engineering and Textile Technology, Hooghly.</div>
     </div>
     <div class="ach-card fi fi-d1">
-      <span class="ach-icon">🏆</span>
+      <span class="ach-fig" aria-hidden="true">Top 10</span>
       <div class="ach-text"><strong>Top 10</strong> among 200+ participants in the Foundational ML Kaggle competition organized at IIT Bombay.</div>
     </div>
     <div class="ach-card fi fi-d2">
-      <span class="ach-icon">⭐</span>
+      <span class="ach-fig" aria-hidden="true">3 × AA</span>
       <div class="ach-text"><strong>AA grade in 3 courses</strong> and <strong>AB grade in 6 courses</strong> at IIT Bombay — consistently among the top performers in the M.S. by Research CSE cohort.</div>
     </div>
     <div class="ach-card fi fi-d3">
-      <span class="ach-icon">📊</span>
+      <span class="ach-fig" aria-hidden="true">9.34</span>
       <div class="ach-text">Consistent academic excellence — <strong>9.34 CPI</strong> in M.S. by Research CSE and <strong>9.30 CPI</strong> in B.Tech IT across both degrees.</div>
     </div>
     <div class="ach-card fi fi-d1">
-      <span class="ach-icon">🎯</span>
+      <span class="ach-fig" aria-hidden="true">282</span>
       <div class="ach-text"><strong>GATE DA Rank 282</strong> (Data Science &amp; Artificial Intelligence) · 2024.</div>
     </div>
     <div class="ach-card fi fi-d2">
-      <span class="ach-icon">🧮</span>
+      <span class="ach-fig" aria-hidden="true">1795</span>
       <div class="ach-text"><strong>GATE CS Rank 1795</strong> (Computer Science) · 2024 — qualified for M.S. by Research CSE admission.</div>
     </div>
   </div>
@@ -900,16 +967,15 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
   <div class="footer-name">Veenu Chhabra</div>
   <div class="footer-sub">M.S. by Research CSE · Roll No. 24M2135 · IIT Bombay · Powai, Mumbai</div>
   <div class="footer-links">
-    <a href="mailto:veenuchhabra2@gmail.com" class="flink">✉ veenuchhabra2@gmail.com</a>
-    <a href="https://www.linkedin.com/in/veenu-chhabra/" class="flink" target="_blank" rel="noopener">💼 LinkedIn</a>
-    <a href="https://github.com/gods-gift" class="flink" target="_blank" rel="noopener">⌨ github.com/gods-gift</a>
-    <a href="#" class="flink">📄 Resume</a>
+    <a href="mailto:veenuchhabra2@gmail.com" class="flink">veenuchhabra2@gmail.com</a>
+    <a href="https://www.linkedin.com/in/veenu-chhabra/" class="flink" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/gods-gift" class="flink" target="_blank" rel="noopener">github.com/gods-gift</a>
+    <a href="#" class="flink">Resume</a>
   </div>
   <div class="footer-copy">Veenu Chhabra · 24M2135 · IIT Bombay · 2027</div>
 </footer>
 
 <!-- ═══════════════ RESUME MODE SWITCHER ═══════════════ -->
-<div id="mode-banner">VIEWING: ML Engineer</div>
 <div id="resume-switcher">
   <span class="rm-label">View as:</span>
   <button class="rm-btn" data-role="swe" onclick="setRole('swe')" aria-label="View as Software Engineer">Software</button>
@@ -919,82 +985,177 @@ footer{text-align:center;padding:4.5rem 2rem;border-top:1px solid var(--border)}
 </div>
 
 <script>
-/* ═══════ ANIMATED GRAPH CANVAS — GNN themed ═══════ */
+/* ═══════ HERO GRAPH — over-squashing: messages between two clusters jam at one bridge ═══════ */
 (function(){
-  const canvas=document.getElementById('hero-canvas');
-  const ctx=canvas.getContext('2d');
-  const N=30, MAX=190;
-  let nodes=[], raf;
+  const canvas = document.getElementById('hero-canvas'), ctx = canvas.getContext('2d');
+  const btn = document.getElementById('rewire'), read = document.getElementById('queue-read');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const PER = 15, MAX_WAIT = 36, BRIDGE_GAP = 36;      // frames between crossings on one bridge
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  const COLORS=['#5B70FF','#00C4DC','#9B6FFF'];
-
-  function resize(){
-    canvas.width=window.innerWidth;
-    canvas.height=window.innerHeight;
-  }
-
-  function init(){
-    nodes=[];
-    for(let i=0;i<N;i++){
-      const big=Math.random()<0.18;
-      nodes.push({
-        x:Math.random()*canvas.width,
-        y:Math.random()*canvas.height,
-        vx:(Math.random()-.5)*.28,
-        vy:(Math.random()-.5)*.28,
-        r:big?4+Math.random()*3:1.5+Math.random()*2,
-        col:COLORS[Math.floor(Math.random()*COLORS.length)]
-      });
+  /* nodes: index 0 of each cluster is its bridge node; positions are 0..1 */
+  const nodes = [];
+  [[.24, .47, 1], [.76, .53, -1]].forEach(([cx, cy, dir]) => {
+    const own = [{ x: cx + dir * .165, y: .5 }];
+    for (let tries = 0; own.length < PER && tries < 4000; tries++) {
+      const a = rnd() * 6.283, r = Math.sqrt(rnd());
+      const p = { x: cx + Math.cos(a) * r * .2 - dir * .02, y: cy + Math.sin(a) * r * .42 };
+      if (dir * (p.x - own[0].x) < -.03 && own.every(q => Math.hypot(q.x - p.x, (q.y - p.y) * .8) > .072)) own.push(p);
     }
-  }
+    nodes.push(...own);
+  });
+  const half = nodes.findIndex((n, i) => i > 0 && n.x > .5);
+  nodes.forEach((n, i) => { n.side = i < half ? 0 : 1; n.ph = rnd() * 6.283; n.ox = n.oy = 0; });
 
-  function hex2rgb(h){
-    return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-  }
+  const edges = [], adj = nodes.map(() => []);
+  const link = (a, b, bridge) => {
+    if (adj[a].some(l => l.to === b)) return;
+    const e = { a, b, bridge, extra: bridge === 2, wait: [[], []], next: 0, grow: bridge === 2 ? 0 : 1 };
+    edges.push(e); adj[a].push({ to: b, e }); adj[b].push({ to: a, e });
+  };
+  const dist = (a, b) => Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y);
+  nodes.forEach((n, i) => nodes.map((_, j) => j).filter(j => j !== i && nodes[j].side === n.side)
+    .sort((p, q) => dist(i, p) - dist(i, q)).slice(0, 3).forEach(j => link(i, j, 0)));
+  link(0, half, 1);
+  /* extra edges used by the rewire button: pair nodes by height */
+  const byY = s => nodes.map((_, i) => i).filter(i => nodes[i].side === s && i !== 0 && i !== half).sort((a, b) => nodes[a].y - nodes[b].y);
+  const L = byY(0), Rr = byY(1);
+  [.05, .3, .7, .95].forEach(f => link(L[Math.floor(f * (L.length - 1))], Rr[Math.floor(f * (Rr.length - 1))], 2));
 
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    /* edges */
-    for(let i=0;i<N;i++){
-      for(let j=i+1;j<N;j++){
-        const dx=nodes[j].x-nodes[i].x,dy=nodes[j].y-nodes[i].y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        if(d<MAX){
-          const a=(1-d/MAX)*0.18;
-          ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);
-          ctx.strokeStyle=`rgba(91,112,255,${a})`;ctx.lineWidth=.8;ctx.stroke();
-        }
+  let rewired = false, msgs = [], tick = 0, W = 0, H = 0, mouse = null;
+  const bridges = edges.filter(e => e.bridge);
+  function route(from, to, m) {
+    /* crossing messages take the open bridge with the fewest messages already headed for it */
+    let via = null;
+    if (nodes[from].side !== nodes[to].side) {
+      const load = e => msgs.filter(x => x.via === e).length;
+      via = bridges.filter(e => rewired || !e.extra).sort((p, q) => load(p) - load(q))[0];
+    }
+    if (m) m.via = via;
+    const prev = { [from]: null }, q = [from];
+    while (q.length) {
+      const n = q.shift();
+      if (n === to) break;
+      for (const l of adj[n]) if (!(l.to in prev) && (!l.e.bridge || l.e === via)) { prev[l.to] = { n, e: l.e }; q.push(l.to); }
+    }
+    if (!(to in prev)) return null;
+    const path = [];
+    for (let n = to; prev[n]; n = prev[n].n) path.unshift({ from: prev[n].n, to: n, e: prev[n].e });
+    return path;
+  }
+  const waiting = () => msgs.filter(m => m.waiting).length;
+
+  function step() {
+    tick++;
+    if (tick % 20 === 0 && msgs.length < 60 && waiting() < MAX_WAIT) {
+      const s = Math.random() < .5 ? 0 : 1;
+      const pick = k => k === 0 ? Math.floor(Math.random() * half) : half + Math.floor(Math.random() * (nodes.length - half));
+      const a = pick(s), b = pick(1 - s), m = {}, path = route(a, b, m);
+      if (path) msgs.push({ via: m.via, path, k: 0, t: 0, to: b, waiting: false, a: Math.random() * 6.283, side: s });
+    }
+    for (const m of msgs) {
+      const hop = m.path[m.k];
+      if (hop.e.bridge && m.t === 0) {
+        if (tick < hop.e.next) { m.waiting = true; continue; }
+        hop.e.next = tick + BRIDGE_GAP; m.waiting = false; m.via = null;
       }
+      m.t += hop.e.bridge ? .016 : .03;
+      if (m.t >= 1) { m.t = 0; m.k++; }
     }
-    /* nodes */
-    for(const n of nodes){
-      const[r,g,b]=hex2rgb(n.col);
-      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(${r},${g},${b},0.55)`;ctx.fill();
+    msgs = msgs.filter(m => m.k < m.path.length);
+    edges.forEach(e => { if (e.extra) e.grow += ((rewired ? 1 : 0) - e.grow) * .07; });
+  }
+
+  const pos = n => [n.x * W + n.ox + Math.sin(tick * .012 + n.ph) * 3, n.y * H + n.oy + Math.cos(tick * .01 + n.ph) * 3];
+  function draw() {
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+    ctx.clearRect(0, 0, W, H);
+    for (const n of nodes) {                            // nodes lean away from the pointer
+      let tx = 0, ty = 0;
+      if (mouse) {
+        const dx = n.x * W - mouse.x, dy = n.y * H - mouse.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 95) { tx = dx / d * (95 - d) * .35; ty = dy / d * (95 - d) * .35; }
+      }
+      n.ox += (tx - n.ox) * .12; n.oy += (ty - n.oy) * .12;
+    }
+    const P = nodes.map(pos);
+    for (const e of edges) {
+      if (e.grow < .02) continue;
+      const [x1, y1] = P[e.a], [x2, y2] = P[e.b];
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * e.grow, y1 + (y2 - y1) * e.grow);
+      ctx.strokeStyle = e.bridge ? accent : '#B4C0D8'; ctx.globalAlpha = e.bridge ? .75 : .26; ctx.lineWidth = e.bridge ? 2 : 1.2; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    nodes.forEach((n, i) => {
+      ctx.beginPath(); ctx.arc(P[i][0], P[i][1], i === 0 || i === half ? 8 : 5, 0, 6.283);
+      ctx.fillStyle = '#111A2E'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#B4C0D8'; ctx.stroke();
+    });
+    ctx.fillStyle = accent;
+    const slot = {};
+    for (const m of msgs) {
+      const hop = m.path[m.k], [x1, y1] = P[hop.from], [x2, y2] = P[hop.to];
+      let x = x1 + (x2 - x1) * m.t, y = y1 + (y2 - y1) * m.t;
+      if (m.waiting) {                                  // queue packs into rings around the node
+        const i = slot[hop.from] = (slot[hop.from] || 0) + 1, r = 13 + 4.2 * Math.sqrt(i), a = i * 2.4 + tick * .006;
+        x = x1 + Math.cos(a) * r; y = y1 + Math.sin(a) * r;
+      }
+      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.283); ctx.fill();
+    }
+    if (tick % 12 === 0 || still.matches) {
+      const w = waiting();
+      read.innerHTML = '<b>' + w + '</b> ' + (w === 1 ? 'message' : 'messages') + ' waiting to cross';
     }
   }
 
-  function update(){
-    for(const n of nodes){
-      n.x+=n.vx;n.y+=n.vy;
-      if(n.x<-20)n.x=canvas.width+20;
-      if(n.x>canvas.width+20)n.x=-20;
-      if(n.y<-20)n.y=canvas.height+20;
-      if(n.y>canvas.height+20)n.y=-20;
-    }
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    if (still.matches) draw();
   }
-
-  function loop(){update();draw();raf=requestAnimationFrame(loop);}
-
-  resize();init();loop();
-  window.addEventListener('resize',()=>{resize();init();});
+  let raf = 0, seen = true, last = 0;
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (now - last < 15) return;                        // about 60 steps a second on any display
+    last = now; step(); draw();
+  }
+  function play() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (still.matches) draw(); else if (seen && !document.hidden) raf = requestAnimationFrame(loop);
+  }
+  btn.addEventListener('click', () => {
+    rewired = !rewired;
+    btn.textContent = rewired ? 'Undo the rewiring' : 'Rewire the graph';
+    btn.setAttribute('aria-pressed', rewired);
+    /* messages inside a cluster, or stuck at the bridge, pick a new route */
+    msgs.forEach(m => { m.via = null; });
+    msgs = msgs.filter(m => {
+      const hop = m.path[m.k];
+      if (m.t > 0) {
+        const rest = hop.to === m.to ? [] : route(hop.to, m.to, m);
+        if (!rest || (!rewired && hop.e.extra)) return false;
+        m.path = [hop, ...rest]; m.k = 0; return true;
+      }
+      const p = route(hop.from, m.to, m); if (!p || !p.length) return false;
+      m.path = p; m.k = 0; m.waiting = false; return true;
+    });
+    if (still.matches) { for (let i = 0; i < 900; i++) step(); draw(); }
+  });
+  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+  canvas.addEventListener('pointerleave', () => { mouse = null; });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; play(); }).observe(canvas);
+  document.addEventListener('visibilitychange', play);
+  still.addEventListener('change', play);
+  addEventListener('resize', size);
+  for (let i = 0; i < 1500; i++) step();                 // start with the jam already formed
+  size(); play();
 })();
 
-/* ═══════ INTERSECTION OBSERVER — fade-in ═══════ */
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
-},{threshold:0.08});
-document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+/* ═══════ REVEAL ON SCROLL ═══════ */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
+}), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
 
 /* ═══════ JOB PROFILE SWITCHER — project tabs and "View as" stay in sync ═══════ */
 const ROLES = {
@@ -1020,12 +1181,80 @@ const ROLES = {
   }
 };
 
+/* The story each job profile tells: opening line, projects in order with the line that leads into each, closing line */
+const STORIES = {
+  swe: {
+    open: "It starts with one process and ends with a server handling many people at once.",
+    end: "From one process to many users. What should I build next?",
+    stops: {
+      shell: "First, run a single command properly.",
+      docker: "Next, give that process a world of its own.",
+      gitlite: "Then make sure no work is ever lost.",
+      torrent: "One machine is not enough, so let many share the load.",
+      kv: "Now the data itself has to survive a failure.",
+      exam: "Put real users in front of it.",
+      fraud: "Let the events arrive nonstop.",
+      llm: "And finally, serve a language model under the same pressure."
+    }
+  },
+  ai: {
+    open: "A language model is only as good as what reaches it, and how fast it can reply.",
+    end: "Retrieval, tuning, agents, serving. Where is your model stuck?",
+    stops: {
+      rag: "First, get the right page in front of the model.",
+      tool: "Then the right tool.",
+      lora: "When context is not enough, change the model.",
+      sql: "Let it act on its own, and check whether that helps.",
+      vlm: "Give it eyes.",
+      llm: "Then make it fast enough for people to use."
+    }
+  },
+  ml: {
+    open: "Training a model is the first step. Keeping it fast, current and honest is the job.",
+    end: "Fast, current, honest. What does your model need?",
+    stops: {
+      rec: "First, make it answer in milliseconds.",
+      fraud: "Then keep it right when the world changes.",
+      llm: "Scale up to a model that fills the whole GPU.",
+      lora: "Adapt a big model on small hardware.",
+      cnn: "Find out how much really needs retraining.",
+      gnn: "Ask whether the fancier model is worth it.",
+      credit: "Make its confidence mean something.",
+      demand: "Measure the error in stock, not just in decimals.",
+      trade: "And test it where the signal is faintest."
+    }
+  },
+  ds: {
+    open: "A number matters when it changes what someone does next.",
+    end: "Seven questions, seven decisions. What is yours?",
+    stops: {
+      demand: "How much should we stock?",
+      credit: "Who should we lend to?",
+      uplift: "Who is worth contacting?",
+      ab: "Did it really work?",
+      gnn: "Where is the illicit money moving?",
+      trade: "When should we buy or sell?",
+      agri: "And what happens a hundred years from now?"
+    }
+  }
+};
+
 function applyRole(role) {
+  document.documentElement.dataset.role = role;
   document.querySelectorAll('.tab-btn,.rm-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.role === role);
     b.setAttribute('aria-pressed', b.dataset.role === role);
   });
-  document.querySelectorAll('.p-card').forEach(c => { c.hidden = !c.dataset.roles.split(' ').includes(role); });
+  const story = STORIES[role], box = document.getElementById('project-grid'), end = box.querySelector('.stop-end');
+  box.querySelectorAll('.stop').forEach(c => { c.hidden = !(c.dataset.id in story.stops); });
+  Object.entries(story.stops).forEach(([id, lead], i) => {
+    const c = box.querySelector('[data-id="' + id + '"]');
+    c.querySelector('.stop-lead').textContent = lead;
+    c.style.setProperty('--i', Math.min(i, 5));
+    box.insertBefore(c, end);
+  });
+  document.getElementById('story-open').textContent = story.open;
+  document.getElementById('story-end').textContent = story.end;
   document.querySelectorAll('.sk').forEach(k => k.classList.toggle('hl', ROLES[role].skills.includes(k.textContent)));
 }
 
@@ -1035,20 +1264,42 @@ function setRole(role) {
   const cta = document.getElementById('hero-cta-primary');
   cta.href = '#projects';
   cta.textContent = 'View Projects ↓';
-  const banner = document.getElementById('mode-banner');
-  banner.textContent = 'VIEWING: ' + ROLES[role].label;
-  banner.classList.add('vis');
-  clearTimeout(banner._timer);
-  banner._timer = setTimeout(() => banner.classList.remove('vis'), 3500);
+  const grid = document.getElementById('project-grid');
+  grid.classList.remove('swap'); void grid.offsetWidth; grid.classList.add('swap');
+  /* switching mid-story: go back to the opening line of the new one */
+  if (grid.getBoundingClientRect().top < 0) document.getElementById('projects').scrollIntoView();
+  onScroll();
 }
 
 applyRole('ml');
 
-/* ═══════ NAV SCROLL EFFECT ═══════ */
-window.addEventListener('scroll',()=>{
-  const nav=document.getElementById('main-nav');
-  nav.style.borderBottomColor=window.scrollY>60?'rgba(255,255,255,0.09)':'rgba(255,255,255,0.06)';
-},{ passive:true });
+/* ═══════ SCROLL PROGRESS, CURRENT SECTION, CARD LIGHT ═══════ */
+const bar = document.getElementById('progress'), switcher = document.getElementById('resume-switcher');
+const track = document.querySelector('.track'), fill = document.getElementById('track-fill'), msg = document.getElementById('track-msg');
+const links = [...document.querySelectorAll('.nav-links a')], tabs = document.querySelector('.proj-tabs');
+function onScroll() {
+  const root = document.documentElement;
+  bar.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)) + ')';
+  let current = null;
+  for (const a of links) if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) current = a;
+  if (innerHeight + scrollY >= root.scrollHeight - 4) current = links[links.length - 1];
+  links.forEach(a => a.classList.toggle('on', a === current));
+  const r = track.getBoundingClientRect(), done = Math.max(0, Math.min(r.height, innerHeight * .55 - r.top));
+  fill.style.transform = 'scaleY(' + done / r.height + ')';
+  msg.style.transform = 'translateY(' + (done - 7) + 'px)';
+  document.querySelectorAll('.stop:not([hidden]),.stop-end').forEach(c => c.classList.toggle('lit', c.getBoundingClientRect().top + 8 <= r.top + done && done > 0));
+  const t = tabs.getBoundingClientRect();
+  switcher.classList.toggle('away', t.bottom > 0 && t.top < innerHeight);
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+document.getElementById('project-grid').addEventListener('pointermove', e => {
+  const c = e.target.closest('.p-card'); if (!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+});
 </script>
 </body>
 </html>
