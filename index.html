@@ -6,25 +6,19 @@
 <title>Veenu Chhabra · M.S. by Research CSE @ IIT Bombay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 <style>
-@property --accent{syntax:'<color>';inherits:true;initial-value:#93A5FF}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#111A2E;--surface:#19243D;--surface2:#202D4A;
-  --text:#F0F4FC;--text2:#B4C0D8;--text3:#8E9CBA;
-  --line:rgba(180,192,216,.16);--line2:rgba(180,192,216,.34);
-  --accent:#93A5FF;--on-accent:#111A2E;
-  --display:'Bricolage Grotesque','Segoe UI',sans-serif;
-  --body:'Instrument Sans','Segoe UI',sans-serif;
+  --bg:#FFFFFF;--surface:#FFFFFF;--surface2:#EDEDED;--text:#0B0B0B;--text2:#1C1C1C;--text3:#454545;--line:#D4D4D4;--line2:#0B0B0B;--accent:#0B0B0B;--on-accent:#FFFFFF;--ink:#0B0B0B;--paper:#FFFFFF;--mid:#A3A3A3;--soft:#E2E2E2;
+  --display:'Bangers','Impact',sans-serif;
+  --body:'Comic Neue','Comic Sans MS',sans-serif;
   --r:14px;
 }
-/* one accent per job profile */
-html[data-role="swe"]{--accent:#56D3C2}
-html[data-role="ai"]{--accent:#FF9676}
-html[data-role="ml"]{--accent:#93A5FF}
-html[data-role="ds"]{--accent:#F2C250}
-html{scroll-behavior:smooth;scroll-padding-top:5rem;transition:--accent .6s ease}
+/* white, grey and black sections take turns */
+.grey{--bg:#EEEEEE;--surface2:#DDDDDD;--line:#C6C6C6;--text3:#404040;--soft:#D6D6D6;--mid:#999999}
+.dark{--bg:#0B0B0B;--surface:#171717;--surface2:#2A2A2A;--text:#FFFFFF;--text2:#EFEFEF;--text3:#C2C2C2;--line:#333333;--line2:#FFFFFF;--accent:#FFFFFF;--on-accent:#0B0B0B;--ink:#FFFFFF;--paper:#0B0B0B;--mid:#7A7A7A;--soft:#333333;}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
 body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:1rem;line-height:1.65;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -34,12 +28,16 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance}
 /* ── NAV ── */
 nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+#walker{position:absolute;left:0;bottom:-9px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 36% 42%,var(--on-accent) 13%,transparent 15%),radial-gradient(circle at 68% 42%,var(--on-accent) 13%,transparent 15%),var(--accent)}
 .nav-logo{font-family:var(--display);font-weight:700;font-size:1.3rem;text-decoration:none;letter-spacing:-.02em}
 .nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{color:var(--text2);text-decoration:none;font-size:.95rem;font-weight:500;padding:.35rem 0;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s ease,color .2s}
 .nav-links a:hover,.nav-links a.on{color:var(--text);background-size:100% 2px}
 .nav-cta{background:var(--accent);color:var(--on-accent);padding:.5rem 1.1rem;border-radius:99px;font-size:.9rem;font-weight:600;text-decoration:none;transition:filter .2s}
+.nav-cta{order:3}
+#motion{margin-left:auto;margin-right:1rem;background:none;border:0;color:var(--text2);font:500 .9rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-width:7rem}
+.nav-links{margin-left:auto}
 .nav-cta:hover{filter:brightness(1.1)}
 
 /* ── HERO ── */
@@ -66,9 +64,11 @@ nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;displa
 #queue-read b{color:var(--accent);font-weight:600}
 
 /* ── LAYOUT ── */
-.section-wrap{padding:6rem 2rem;max-width:1160px;margin:0 auto}
-.divider{height:1px;background:var(--line);max-width:1096px;margin:0 auto}
+.section-wrap{padding:6rem max(2rem,calc((100% - 1096px)/2));background:var(--bg);color:var(--text)}
 .section-title{font-size:clamp(2.1rem,4.5vw,3.25rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:2.75rem}
+.head-scene{display:grid;grid-template-columns:1fr minmax(0,26rem);gap:2rem;align-items:end;margin-bottom:3rem}
+.head-scene .section-title{margin:0}
+.side-scene{margin-top:2rem}
 .sub-title{font-size:1.35rem;font-weight:600;margin:3rem 0 1.25rem}
 
 /* ── ABOUT ── */
@@ -84,10 +84,11 @@ nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;displa
 .edu-row:first-child .edu-num{color:var(--accent);font-size:2.4rem}
 
 /* ── RESEARCH ── */
-.r-card{display:grid;grid-template-columns:13rem 1fr;gap:2.5rem;padding:2.5rem 0;border-top:1px solid var(--line)}
+.r-card{display:grid;grid-template-columns:22rem 1fr;gap:2.5rem;padding:2.5rem 0;border-top:1px solid var(--line)}
 .r-side{display:flex;flex-direction:column;gap:.3rem;align-items:flex-start}
 .r-badge{font-weight:600;color:var(--text)}
 .r-badge+.r-badge{color:var(--text2);font-weight:500}
+.r-side canvas{margin-top:1rem;border:2px solid var(--line);border-radius:12px}
 .r-meta{font-size:.92rem;color:var(--text3);text-transform:capitalize}
 .r-title{font-size:1.45rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;margin-bottom:.35rem}
 .r-card:first-child .r-title{font-size:2rem;letter-spacing:-.02em}
@@ -97,16 +98,16 @@ nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;displa
 .r-bullets li::before,.resp-buls li::before{content:'';position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 /* ── PROJECTS ── */
-.proj-tabs{position:sticky;top:4.75rem;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;background:var(--surface);padding:.35rem;border-radius:99px;margin-bottom:2rem;box-shadow:0 8px 24px rgba(5,10,24,.35)}
+.proj-tabs{position:sticky;top:4.75rem;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;background:var(--surface);padding:.35rem;border-radius:99px;margin-bottom:2rem;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .tab-btn,.rm-btn{border:0;background:transparent;color:var(--text2);font:600 1rem var(--body);padding:.7rem 1rem;border-radius:99px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
 .tab-btn:hover,.rm-btn:hover{color:var(--text);background:var(--surface2)}
 .tab-btn.active,.rm-btn.active{background:var(--accent);color:var(--on-accent)}
 .story-open{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:600;line-height:1.3;letter-spacing:-.015em;max-width:26em;margin:3rem 0 3.25rem;text-wrap:balance}
 .story{position:relative;padding-left:4rem}
 /* the edge a message travels down as you scroll */
-.track{position:absolute;left:1rem;top:.8rem;bottom:1.6rem;width:2px;background:var(--line2)}
+.track{position:absolute;left:1rem;top:.8rem;bottom:1.6rem;width:2px;background:var(--mid)}
 .track i{position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:50% 0}
-.track b{position:absolute;left:-6px;top:0;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent);z-index:2}
+.track b{position:absolute;left:-13px;top:-7px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 36% 42%,var(--on-accent) 13%,transparent 15%),radial-gradient(circle at 68% 42%,var(--on-accent) 13%,transparent 15%),var(--accent);z-index:2}
 .stop{position:relative;padding-bottom:3rem}
 .stop[hidden]{display:none}
 .stop::before,.stop-end::before{content:'';position:absolute;left:-3.56rem;top:.35rem;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--text3);transition:background .35s,border-color .35s}
@@ -115,14 +116,16 @@ nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;displa
 .stop.lit .stop-lead{color:var(--text)}
 .stop-end{position:relative;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .stop-end p{font-family:var(--display);font-size:1.45rem;font-weight:600;line-height:1.3}
-.p-card{position:relative;isolation:isolate;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.9rem;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:2.5rem;transition:border-color .25s,transform .25s}
-.p-head{display:flex;flex-direction:column;gap:.8rem}
-/* light follows the pointer */
-.p-card::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%)}
-.p-card:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);transform:translateY(-3px)}
-.p-card:hover::before{opacity:1}
+.p-card{background:var(--surface);border:2px solid var(--ink);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);transition:transform .25s,box-shadow .25s}
+.p-body{padding:1.75rem 1.9rem;display:flex;flex-direction:column;gap:1.15rem}
+.p-stage{background:#F6F6F6;border-right:2px solid var(--ink);display:grid;align-items:center}
+.stop.flip .p-stage{order:2;border-right:0;border-left:2px solid var(--ink)}
+canvas[data-scene]{display:block;width:100%;aspect-ratio:320/200}
+.p-head{display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;align-items:start}
+.p-head .p-title{grid-column:1/-1}
+.p-card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
 .p-fig{line-height:1.25}
-.p-fig b{display:block;line-height:1;margin-bottom:.35rem;font-family:var(--display);font-size:3.4rem;font-weight:700;letter-spacing:-.03em;color:var(--accent)}
+.p-fig b{display:block;line-height:1;margin-bottom:.3rem;font-family:var(--display);font-size:2.9rem;font-weight:700;letter-spacing:-.03em;color:var(--accent)}
 .p-fig span{font-size:.92rem;color:var(--text2)}
 .p-title{font-size:1.25rem;font-weight:600;line-height:1.25}
 .p-story{display:grid;gap:1.05rem;align-content:start}
@@ -142,8 +145,8 @@ nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;displa
 .skills-wrap{display:grid;grid-template-columns:.7fr 1.1fr 1.2fr;gap:3rem}
 .sk-title{font-family:var(--display);font-size:1.35rem;font-weight:600;margin-bottom:1.1rem}
 .sk-pills{display:flex;flex-wrap:wrap;gap:.5rem}
-.sk{font-size:.95rem;padding:.3rem .85rem;border-radius:99px;border:1px solid var(--line);color:var(--text3);transition:background .4s,color .4s,border-color .4s}
-.sk.hl{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--text)}
+.sk{font-size:.95rem;padding:.3rem .85rem;border-radius:99px;border:1px solid var(--mid);color:var(--text3);transition:background .4s,color .4s,border-color .4s}
+.sk.hl{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.5rem}
 .c-item{border-top:1px solid var(--line);padding:.75rem 0;color:var(--text2);display:flex;gap:1rem;align-items:baseline;line-height:1.4}
 .c-code{color:var(--text3);font-size:.9rem;min-width:4rem}
@@ -162,7 +165,7 @@ nav{position:fixed;inset:0 0 auto;z-index:1000;height:4rem;padding:0 2rem;displa
 .ach-text strong{color:var(--text);font-weight:600}
 
 /* ── FOOTER ── */
-footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5rem 0 7.5rem}
+footer{background:var(--bg);color:var(--text);padding:5rem max(2rem,calc((100% - 1096px)/2)) 7.5rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
 .footer-name{font-family:var(--display);font-size:clamp(2.4rem,6vw,4.25rem);font-weight:700;letter-spacing:-.035em;line-height:1}
 .footer-sub{color:var(--text3);margin:1rem 0 2rem}
 .footer-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2.5rem}
@@ -171,7 +174,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
 .footer-copy{font-size:.9rem;color:var(--text3)}
 
 /* ── ROLE SWITCHER (steps aside while the project tabs are on screen) ── */
-#resume-switcher{position:fixed;bottom:1.5rem;right:1.5rem;z-index:998;background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:.3rem;display:flex;align-items:center;box-shadow:0 10px 30px rgba(5,10,24,.5);transition:opacity .3s,transform .3s,visibility .3s}
+#resume-switcher{position:fixed;bottom:1.5rem;right:1.5rem;z-index:998;background:var(--surface);border:1px solid var(--line2);border-radius:99px;padding:.3rem;display:flex;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.22);transition:opacity .3s,transform .3s,visibility .3s}
 #resume-switcher.away{opacity:0;transform:translateY(16px);visibility:hidden}
 .rm-label{font-size:.9rem;color:var(--text3);padding:0 .6rem 0 .9rem}
 .rm-btn{padding:.45rem .95rem;font-size:.92rem}
@@ -181,14 +184,65 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
 .js .fi.vis{opacity:1;transform:none}
 .fi-d1{transition-delay:.08s!important}.fi-d2{transition-delay:.16s!important}.fi-d3{transition-delay:.24s!important}
 
+/* ── COMIC BOOK INK ── */
+body{font-size:1.06rem}
+h1,h2,h3,.nav-logo,.hero-stat-num,.edu-num,.p-fig b,.ach-fig,.footer-name,.story-open,.stop-end p{font-weight:400!important;letter-spacing:.025em!important}
+.hero-name{font-size:clamp(4rem,9.5vw,8rem);line-height:.9;text-transform:uppercase;transform:rotate(-2deg);transform-origin:0 50%;text-shadow:3px 3px 0 var(--bg),7px 7px 0 var(--mid);margin-bottom:1.8rem}
+#hero{max-width:none;padding-inline:max(2rem,calc((100% - 1176px)/2));border-bottom:5px solid var(--ink);background:radial-gradient(circle at 74% 42%,#fff 0 9rem,transparent 26rem),linear-gradient(90deg,#fff 30%,transparent 62%),repeating-conic-gradient(from 0deg at 74% 42%,#E4E4E4 0 5deg,#fff 5deg 10deg)}
+.hero-graph figcaption,.hero-subtitle{background:var(--bg)}
+.hero-graph figcaption{border:3px solid var(--ink);padding:1rem 1.2rem;box-shadow:6px 6px 0 var(--ink);transform:rotate(.6deg)}
+.section-wrap{border-bottom:5px solid var(--ink)}
+/* halftone print dots, fading out under the text */
+.grey{background:linear-gradient(100deg,var(--bg) 45%,transparent 100%),radial-gradient(circle,#B5B5B5 24%,transparent 27%) 0 0/11px 11px,var(--bg)}
+.dark{background:linear-gradient(100deg,var(--bg) 40%,transparent 120%),radial-gradient(circle,#5A5A5A 22%,transparent 25%) 0 0/11px 11px,var(--bg)}
+.section-title{display:inline-block;justify-self:start;background:var(--ink);color:var(--paper);padding:.3em .55em .22em;transform:rotate(-1.6deg);text-transform:uppercase;box-shadow:8px 8px 0 var(--mid);font-size:clamp(2.1rem,5vw,3.6rem)}
+.btn,.nav-cta{border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--mid);transition:transform .12s,box-shadow .12s}
+.btn:hover,.nav-cta:hover{filter:none;transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:7px 7px 0 var(--mid)}
+.btn:active,.nav-cta:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--mid)}
+.btn-outline{background:var(--bg)}
+.proj-tabs,#resume-switcher{border:3px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink)}
+.tab-btn,.rm-btn{border-radius:5px}
+/* narration boxes lead from panel to panel */
+.stop-lead{display:inline-block;background:var(--bg);color:var(--text);border:3px solid var(--ink);padding:.45rem 1rem;font-weight:700;transform:rotate(-1deg);box-shadow:4px 4px 0 var(--mid);margin-bottom:1.25rem;position:relative;z-index:1}
+.stop.flip .stop-lead{transform:rotate(1deg)}
+.story-open{font-size:clamp(1.7rem,3.4vw,2.5rem);max-width:24em}
+.p-card{border-width:4px;border-radius:3px;box-shadow:9px 9px 0 var(--ink);transform:rotate(-.35deg)}
+.stop.flip .p-card{transform:rotate(.35deg)}
+.p-card:hover,.stop.flip .p-card:hover{transform:translate(-4px,-4px) rotate(0);box-shadow:15px 15px 0 var(--ink)}
+.p-stage{border-right-width:4px;cursor:crosshair;background:radial-gradient(circle at 50% 42%,#fff 22%,rgba(255,255,255,.35) 75%),radial-gradient(circle,#C2C2C2 26%,transparent 29%) 0 0/10px 10px,#fff}
+.stop.flip .p-stage{border-left-width:4px}
+@media(min-width:941px){.p-stage canvas{background:#fff;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink)}}
+.p-title{font-size:1.75rem;line-height:1.1}.p-fig b{font-size:3.6rem}
+.p-story dt{font-weight:700;color:var(--text)}
+.p-story div:first-child dt,.p-story div:last-child dt{justify-self:start;width:max-content;padding:0 .5rem;border:2px solid var(--ink)}
+.p-story div:last-child dt{background:var(--ink);color:var(--paper)}
+.tag,.sk,.flink{border-width:2px;border-color:var(--ink);border-radius:5px;color:var(--text)}
+.tag{border-width:1.5px}
+.sk:hover,.tag:hover{animation:wob .35s linear infinite}
+@keyframes wob{0%,100%{transform:rotate(-4deg) scale(1.08)}50%{transform:rotate(4deg) scale(1.08)}}
+.r-title{font-size:1.85rem}.r-card:first-child .r-title{font-size:2.5rem}.resp-title,.sk-title,.sub-title{font-size:1.65rem}
+.r-side canvas{border:3px solid var(--ink);border-radius:3px;transform:rotate(-1deg);background:var(--bg)}
+.r-card,.resp-card,.edu-row,.c-item{border-color:var(--ink)}
+.r-card,.resp-card{border-top-width:3px}
+.edu-num{font-size:2rem}.edu-row:first-child .edu-num{font-size:3.2rem}.hero-stat-num{font-size:2.6rem}
+.ach-fig{font-size:4.4rem;text-shadow:3px 3px 0 var(--bg),5px 5px 0 var(--mid)}
+.footer-name{text-transform:uppercase}
+.stop-end p{font-size:2rem}
+/* things do not fade in, they land */
+html,body{overflow-x:clip}
+.js .fi{transform:scale(1.18) rotate(-4deg);transition:opacity .18s,transform .55s cubic-bezier(.2,1.9,.4,1)}
+@keyframes rise{0%{opacity:0;transform:translateY(-60px) rotate(-7deg) scale(1.15)}60%{opacity:1;transform:translateY(8px) rotate(2deg) scale(.98)}100%{transform:none}}
+#motion{min-width:7.5rem;font-weight:700}
+
 /* ── RESPONSIVE ── */
 @media(max-width:940px){
   #hero{grid-template-columns:1fr;min-height:0;gap:2.5rem}
   .about-grid,.skills-wrap{grid-template-columns:1fr;gap:2.5rem}
-  .p-card{grid-template-columns:1fr;gap:1.5rem}
+  .head-scene{grid-template-columns:1fr}.head-scene canvas,.r-side canvas,footer canvas{max-width:30rem}
+  .p-card{grid-template-columns:1fr}.p-stage,.stop.flip .p-stage{order:0;border:0;border-bottom:2px solid var(--ink)}
   .r-card{grid-template-columns:1fr;gap:1rem}
   .ach-grid,.courses-grid{grid-template-columns:1fr 1fr}
-  footer{margin:0 2rem}
+  footer{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   nav{padding:0 1.25rem}.nav-links{display:none}
@@ -197,10 +251,11 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
   .hero-graph canvas{height:280px}.hero-graph figcaption{grid-template-columns:1fr}.hero-graph .btn{justify-self:start}
   .proj-tabs{grid-template-columns:1fr 1fr;border-radius:1.5rem}.tab-btn{padding:.6rem .4rem;font-size:.95rem}
   .story{padding-left:2.1rem}.track{left:.3rem}.stop::before,.stop-end::before{left:-2.36rem}
-  .p-card{padding:1.35rem}.p-fig b{font-size:2.8rem}.stop{padding-bottom:2.5rem}
+  .p-body{padding:1.35rem}.p-fig b{font-size:2.5rem}.stop{padding-bottom:2.5rem}
   .courses-grid,.resp-list{grid-template-columns:1fr}.ach-grid{gap:2rem 1.5rem}.ach-fig{font-size:2.5rem}
-  .r-card:first-child .r-title{font-size:1.6rem}
-  footer{margin:0 1.25rem}.rm-label{display:none}
+  .r-card:first-child .r-title{font-size:1.9rem}.hero-name{font-size:clamp(3.4rem,17.5vw,5rem)}.ach-fig{font-size:3.2rem}.p-card{box-shadow:5px 5px 0 var(--ink)}
+  #hero{padding-inline:1.25rem;background:var(--bg)}
+  footer{padding:4rem 1.25rem 6.5rem}.rm-label{display:none}
   #resume-switcher{right:50%;transform:translateX(50%);bottom:1rem}#resume-switcher.away{transform:translate(50%,16px)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -224,7 +279,8 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="https://www.linkedin.com/in/veenu-chhabra/" class="nav-cta" target="_blank" rel="noopener">Get in touch</a>
-  <div id="progress"></div>
+  <button id="motion" type="button">Pause motion</button>
+  <div id="progress"></div><i id="walker" aria-hidden="true"></i>
 </nav>
 
 <!-- ═══════════════ HERO ═══════════════ -->
@@ -272,10 +328,8 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
   </figure>
 </section>
 
-<div class="divider"></div>
-
 <!-- ═══════════════ ABOUT + EDUCATION ═══════════════ -->
-<div class="section-wrap" id="about">
+<section class="section-wrap grey" id="about">
   <h2 class="section-title fi">Background</h2>
   <div class="about-grid">
     <div class="about-text fi fi-d1">
@@ -346,14 +400,13 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
           </div>
         </div>
       </div>
+      <canvas data-scene="journey" class="side-scene"></canvas>
     </div>
   </div>
-</div>
-
-<div class="divider"></div>
+</section>
 
 <!-- ═══════════════ RESEARCH ═══════════════ -->
-<div class="section-wrap" id="research">
+<section class="section-wrap dark" id="research">
   <h2 class="section-title fi">Research &amp; Collaboration</h2>
   <div class="research-list">
 
@@ -361,6 +414,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       <div class="r-side">
         <span class="r-badge">M.S. by Research Thesis</span>
         <div class="r-meta">mar 2026 – present</div>
+        <canvas data-scene="thesis"></canvas>
       </div>
       <div>
         <h3 class="r-title">Understanding and Mitigating Over-Squashing in Graph Neural Networks</h3>
@@ -378,6 +432,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
         <span class="r-badge">Dolby Collaboration</span>
         <span class="r-badge">Research Assistant</span>
         <div class="r-meta">aug 2025 – dec 2025</div>
+        <canvas data-scene="video"></canvas>
       </div>
       <div>
         <h3 class="r-title">Video-to-Graph Dataset Generation using Vision-Language Models</h3>
@@ -394,6 +449,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       <div class="r-side">
         <span class="r-badge">M.S. R&amp;D</span>
         <div class="r-meta">jan 2025 – may 2025</div>
+        <canvas data-scene="attack"></canvas>
       </div>
       <div>
         <h3 class="r-title">Adversarial Attacks on Deep Learning Models and GNNs</h3>
@@ -407,12 +463,10 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
     </div>
 
   </div>
-</div>
-
-<div class="divider"></div>
+</section>
 
 <!-- ═══════════════ PROJECTS ═══════════════ -->
-<div class="section-wrap" id="projects">
+<section class="section-wrap" id="projects">
   <h2 class="section-title fi">Every project starts with something stuck</h2>
   <div class="proj-tabs" role="group" aria-label="Filter projects by job profile">
       <button class="tab-btn" data-role="swe" onclick="setRole('swe')">Software Engineer</button>
@@ -428,372 +482,436 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
     <article class="stop" data-id="shell">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>0</b><span>zombie processes left behind</span></div>
-          <h3 class="p-title">Unix Shell Interpreter</h3>
-          <div class="p-tags"><span class="tag">C++</span><span class="tag">POSIX</span><span class="tag">Signals</span><span class="tag">Process Groups</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/UNIX-SHELL" target="_blank" rel="noopener" aria-label="Unix Shell Interpreter code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="shell"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Unix Shell Interpreter</h3>
+            <div class="p-fig"><b>0</b><span>zombie processes left behind</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>A shell has to juggle many processes at once without losing track of any.</dd></div>
           <div><dt>What I built</dt><dd>A Unix shell in C++ with pipelines, I/O redirection, foreground and background jobs, and signal handling.</dd></div>
           <div><dt>What changed</dt><dd>Finished jobs are cleaned up without blocking, so no zombies, and command history persists.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">POSIX</span><span class="tag">Signals</span><span class="tag">Process Groups</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/UNIX-SHELL" target="_blank" rel="noopener" aria-label="Unix Shell Interpreter code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="docker">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>5</b><span>Linux namespaces isolated</span></div>
-          <h3 class="p-title">Docker-like Container Runtime</h3>
-          <div class="p-tags"><span class="tag">Linux</span><span class="tag">Namespaces</span><span class="tag">OverlayFS</span><span class="tag">iptables</span><span class="tag">C</span><span class="tag">Bash</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/Docker" target="_blank" rel="noopener" aria-label="Docker-like Container Runtime code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="docker"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Docker-like Container Runtime</h3>
+            <div class="p-fig"><b>5</b><span>Linux namespaces isolated</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Containers feel like magic until you have to isolate a process yourself.</dd></div>
           <div><dt>What I built</dt><dd>A runtime in Bash and C using PID, UTS, network, mount and IPC namespaces, layered OverlayFS images, and veth + iptables networking.</dd></div>
           <div><dt>What changed</dt><dd>Dockerfile-style builds work, and an orchestrator on top runs multi-container services.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">Linux</span><span class="tag">Namespaces</span><span class="tag">OverlayFS</span><span class="tag">iptables</span><span class="tag">C</span><span class="tag">Bash</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Docker" target="_blank" rel="noopener" aria-label="Docker-like Container Runtime code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="gitlite">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>6</b><span>Git commands rebuilt</span></div>
-          <h3 class="p-title">GitLite</h3>
-          <div class="p-tags"><span class="tag">C++</span><span class="tag">OpenSSL</span><span class="tag">zlib</span><span class="tag">LCS</span><span class="tag">VCS</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/Git-Lite" target="_blank" rel="noopener" aria-label="GitLite code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="gitlite"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">GitLite</h3>
+            <div class="p-fig"><b>6</b><span>Git commands rebuilt</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Saving every version as a full copy wastes space and hides what changed.</dd></div>
           <div><dt>What I built</dt><dd>Version control in C++ with content-addressable storage, SHA-1 hashing, zlib compression and an LCS-based diff.</dd></div>
           <div><dt>What changed</dt><dd>You can add, commit, branch, checkout, revert and diff, with changes shown line by line.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">OpenSSL</span><span class="tag">zlib</span><span class="tag">LCS</span><span class="tag">VCS</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Git-Lite" target="_blank" rel="noopener" aria-label="GitLite code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="torrent">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>SHA-1</b><span>check on every piece</span></div>
-          <h3 class="p-title">Mini-Torrent</h3>
-          <div class="p-tags"><span class="tag">C++</span><span class="tag">Sockets</span><span class="tag">Multi-threading</span><span class="tag">SHA-1</span><span class="tag">P2P</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/Mini-Torrent" target="_blank" rel="noopener" aria-label="Mini-Torrent code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="torrent"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Mini-Torrent</h3>
+            <div class="p-fig"><b>SHA-1</b><span>check on every piece</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>A single file server slows down with every new downloader.</dd></div>
           <div><dt>What I built</dt><dd>P2P sharing in C++: a tracker handles login, groups and seeder lists while peers swap pieces over multi-threaded sockets.</dd></div>
           <div><dt>What changed</dt><dd>Uploads and downloads run concurrently, and every piece is verified with SHA-1.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">Sockets</span><span class="tag">Multi-threading</span><span class="tag">SHA-1</span><span class="tag">P2P</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Mini-Torrent" target="_blank" rel="noopener" aria-label="Mini-Torrent code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="kv">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>3</b><span>replicas, write quorum of 2</span></div>
-          <h3 class="p-title">Distributed KV Server</h3>
-          <div class="p-tags"><span class="tag">C++</span><span class="tag">Consistent Hashing</span><span class="tag">PostgreSQL</span><span class="tag">CS744</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/DECS" target="_blank" rel="noopener" aria-label="Distributed KV Server code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="kv"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Distributed KV Server</h3>
+            <div class="p-fig"><b>3</b><span>replicas, write quorum of 2</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>One copy of the data on one server is one failure away from gone.</dd></div>
           <div><dt>What I built</dt><dd>An HTTP key-value store in C++ with consistent hashing (150 virtual nodes), a thread pool and PostgreSQL persistence.</dd></div>
           <div><dt>What changed</dt><dd>Each key lives on 3 replicas and a write needs 2 to agree. I also measured how throughput scales under load.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">C++</span><span class="tag">Consistent Hashing</span><span class="tag">PostgreSQL</span><span class="tag">CS744</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/DECS" target="_blank" rel="noopener" aria-label="Distributed KV Server code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="exam">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>2,700+</b><span>past-year questions</span></div>
-          <h3 class="p-title">ExamWarriorz</h3>
-          <div class="p-tags"><span class="tag">Flask</span><span class="tag">MongoDB</span><span class="tag">Selenium</span><span class="tag">CS699</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="exam"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">ExamWarriorz</h3>
+            <div class="p-fig"><b>2,700+</b><span>past-year questions</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>JEE and NEET past papers are scattered, and practice rarely feels like the real test.</dd></div>
           <div><dt>What I built</dt><dd>A Selenium pipeline that collects questions into MongoDB, and a Flask app for timed tests with secure login.</dd></div>
           <div><dt>What changed</dt><dd>2,700+ past-year questions in a timed test interface, with detailed analytics after each attempt.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">Flask</span><span class="tag">MongoDB</span><span class="tag">Selenium</span><span class="tag">CS699</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="fraud">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>27 h</b><span>to catch a new fraud pattern</span></div>
-          <h3 class="p-title">Real-Time Fraud Detection</h3>
-          <div class="p-tags"><span class="tag">MLOps</span><span class="tag">Streaming</span><span class="tag">LightGBM</span><span class="tag">Drift Detection</span><span class="tag">SHAP</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="fraud"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Real-Time Fraud Detection</h3>
+            <div class="p-fig"><b>27 h</b><span>to catch a new fraud pattern</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Fraud changes before the labels arrive, so a deployed model quietly goes stale.</dd></div>
           <div><dt>What I built</dt><dd>A streaming pipeline over 455K simulated transactions with an online feature store, drift monitoring and automatic retraining.</dd></div>
           <div><dt>What changed</dt><dd>It caught an injected shift in 27 hours and raised PR-AUC from 0.74 to 0.96 against a model left alone.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">MLOps</span><span class="tag">Streaming</span><span class="tag">LightGBM</span><span class="tag">Drift Detection</span><span class="tag">SHAP</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="llm">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>172</b><span>tokens/s on a 4 GB GPU</span></div>
-          <h3 class="p-title">LLM Inference Server from Scratch</h3>
-          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">FastAPI</span><span class="tag">KV Cache</span><span class="tag">Quantization</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="llm"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">LLM Inference Server from Scratch</h3>
+            <div class="p-fig"><b>172</b><span>tokens/s on a 4 GB GPU</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>A GPU that answers one request at a time leaves everyone else waiting.</dd></div>
           <div><dt>What I built</dt><dd>An inference engine with its own Qwen2.5 model, KV cache, prefix cache and continuous batching.</dd></div>
           <div><dt>What changed</dt><dd>172 tokens/s on a 4 GB GPU: 11.3× one-at-a-time Hugging Face generation, with p95 time to first token of 0.53 s at 1.2 requests/s.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">CUDA</span><span class="tag">FastAPI</span><span class="tag">KV Cache</span><span class="tag">Quantization</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="rag">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>97%</b><span>right filing in the top 5</span></div>
-          <h3 class="p-title">RAG over SEC Filings</h3>
-          <div class="p-tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Reranking</span><span class="tag">LLM Evaluation</span><span class="tag">Ollama</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="rag"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">RAG over SEC Filings</h3>
+            <div class="p-fig"><b>97%</b><span>right filing in the top 5</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>The answer an analyst needs is buried somewhere in 84 filings, about 12,000 pages.</dd></div>
           <div><dt>What I built</dt><dd>Question answering with page-level citations, then a test of each component with bootstrap confidence intervals.</dd></div>
           <div><dt>What changed</dt><dd>The right filing lands in the top 5 for 97% of 150 FinanceBench questions. Dense search beat BM25 3.4× on Recall@5, and the popular hybrid default made results worse.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">Reranking</span><span class="tag">LLM Evaluation</span><span class="tag">Ollama</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="tool">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>2.9×</b><span>Recall@1 over all-head average</span></div>
-          <h3 class="p-title">LLM Tool Retrieval</h3>
-          <div class="p-tags"><span class="tag">BM25</span><span class="tag">Llama-3.2</span><span class="tag">Attention Analysis</span><span class="tag">CS728</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/cs728-assignment3" target="_blank" rel="noopener" aria-label="LLM Tool Retrieval code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="tool"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">LLM Tool Retrieval</h3>
+            <div class="p-fig"><b>2.9×</b><span>Recall@1 over all-head average</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>An agent can’t read a hundred tool descriptions before every answer.</dd></div>
           <div><dt>What I built</dt><dd>In a team, we benchmarked BM25, MiniLM and UAE-Large on 5,000 queries, then used Llama-3.2-1B’s own attention as a retriever.</dd></div>
           <div><dt>What changed</dt><dd>UAE-Large led at 61% Recall@1. Keeping only the 10 best attention heads gave 2.9× the Recall@1 of averaging all of them.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">BM25</span><span class="tag">Llama-3.2</span><span class="tag">Attention Analysis</span><span class="tag">CS728</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/cs728-assignment3" target="_blank" rel="noopener" aria-label="LLM Tool Retrieval code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="lora">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>67.2%</b><span>PubMedQA accuracy</span></div>
-          <h3 class="p-title">LoRA / QLoRA Fine-Tuning vs RAG</h3>
-          <div class="p-tags"><span class="tag">PEFT</span><span class="tag">QLoRA</span><span class="tag">Transformers</span><span class="tag">bitsandbytes</span><span class="tag">NLP</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="lora"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">LoRA / QLoRA Fine-Tuning vs RAG</h3>
+            <div class="p-fig"><b>67.2%</b><span>PubMedQA accuracy</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Fine-tuning costs time and memory. When does it beat better prompts or retrieval?</dd></div>
           <div><dt>What I built</dt><dd>A comparison of prompting, RAG, LoRA and QLoRA on 500 expert-labeled PubMedQA questions.</dd></div>
           <div><dt>What changed</dt><dd>QLoRA with RAG reached 67.2%, 11.6 points above a tuned RAG baseline (p &lt; 0.0001), within 1.33 GB of GPU memory.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">PEFT</span><span class="tag">QLoRA</span><span class="tag">Transformers</span><span class="tag">bitsandbytes</span><span class="tag">NLP</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="sql">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>4–8×</b><span>the tokens, no clear gain</span></div>
-          <h3 class="p-title">Text-to-SQL Agent Benchmark</h3>
-          <div class="p-tags"><span class="tag">LLM Agents</span><span class="tag">Tool Calling</span><span class="tag">SQL</span><span class="tag">Qwen2.5-Coder</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="sql"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Text-to-SQL Agent Benchmark</h3>
+            <div class="p-fig"><b>4–8×</b><span>the tokens, no clear gain</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Agents that correct themselves sound better. Are they?</dd></div>
           <div><dt>What I built</dt><dd>A tool-calling agent and a 120-task benchmark across three local models.</dd></div>
           <div><dt>What changed</dt><dd>The agent spent 4–8× the tokens for no significant gain. Moving from a 1.5B to a 7B model raised one-shot accuracy from 55% to 73%.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">LLM Agents</span><span class="tag">Tool Calling</span><span class="tag">SQL</span><span class="tag">Qwen2.5-Coder</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="vlm">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>7B</b><span>vision-language model</span></div>
-          <h3 class="p-title">VLM-based MCQ Solver</h3>
-          <div class="p-tags"><span class="tag">Qwen2.5-VL</span><span class="tag">CoT Prompting</span><span class="tag">VLM</span><span class="tag">GNR638</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/GNR-PROJECT" target="_blank" rel="noopener" aria-label="VLM-based MCQ Solver code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="vlm"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">VLM-based MCQ Solver</h3>
+            <div class="p-fig"><b>7B</b><span>vision-language model</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Some exam questions only exist as images.</dd></div>
           <div><dt>What I built</dt><dd>A Qwen2.5-VL-7B pipeline with chain-of-thought prompting, option elimination, confidence estimates and self-consistency voting.</dd></div>
           <div><dt>What changed</dt><dd>95.24% accuracy on the test set.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">Qwen2.5-VL</span><span class="tag">CoT Prompting</span><span class="tag">VLM</span><span class="tag">GNR638</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/GNR-PROJECT" target="_blank" rel="noopener" aria-label="VLM-based MCQ Solver code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="rec">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>6.4×</b><span>the popularity baseline</span></div>
-          <h3 class="p-title">Two-Stage Movie Recommender</h3>
-          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="rec"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Two-Stage Movie Recommender</h3>
+            <div class="p-fig"><b>6.4×</b><span>the popularity baseline</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Scoring 3,706 movies with a heavy model on every request is too slow.</dd></div>
           <div><dt>What I built</dt><dd>PyTorch two-tower retrieval with FAISS to shortlist, then a LightGBM ranker, trained on 1M ratings.</dd></div>
           <div><dt>What changed</dt><dd>Recall@10 of 0.278, 6.4× a popularity baseline, served at 2.6 ms p95 on one worker and ~1,400 requests/s on four.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="cnn">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>20%</b><span>unfrozen beats 100%</span></div>
-          <h3 class="p-title">CNN Transfer Learning &amp; Robustness</h3>
-          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">timm</span><span class="tag">Transfer Learning</span><span class="tag">GNR638</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/Assignment-2-GNR638" target="_blank" rel="noopener" aria-label="CNN Transfer Learning &amp; Robustness code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="cnn"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">CNN Transfer Learning &amp; Robustness</h3>
+            <div class="p-fig"><b>20%</b><span>unfrozen beats 100%</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>How much of a pretrained network should you retrain?</dd></div>
           <div><dt>What I built</dt><dd>In a team, we tested ResNet-50, DenseNet-121 and EfficientNet-B0 under five fine-tuning strategies, with few-shot and corruption tests.</dd></div>
           <div><dt>What changed</dt><dd>Unfreezing only the deepest ~20% beat full fine-tuning on all three models (ResNet-50: 94.9% vs 92.1%).</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">timm</span><span class="tag">Transfer Learning</span><span class="tag">GNR638</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/Assignment-2-GNR638" target="_blank" rel="noopener" aria-label="CNN Transfer Learning &amp; Robustness code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="gnn">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>0.784</b><span>F1, ahead of every GNN</span></div>
-          <h3 class="p-title">GNNs for Illicit Bitcoin Transactions</h3>
-          <div class="p-tags"><span class="tag">GNN</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">Fraud Detection</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="gnn"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">GNNs for Illicit Bitcoin Transactions</h3>
+            <div class="p-fig"><b>0.784</b><span>F1, ahead of every GNN</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Graph Neural Networks look ideal for tracing illicit money. Do they earn their complexity?</dd></div>
           <div><dt>What I built</dt><dd>GCN, GraphSAGE and GAT against tree models on a 204K-node graph, over 56 runs.</dd></div>
           <div><dt>What changed</dt><dd>XGBoost with neighbor features reached F1 of 0.784, beating every end-to-end GNN by at least 0.15.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">GNN</span><span class="tag">PyTorch</span><span class="tag">XGBoost</span><span class="tag">Fraud Detection</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="credit">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>0.789</b><span>ROC-AUC on 307K loans</span></div>
-          <h3 class="p-title">Credit Risk Scoring</h3>
-          <div class="p-tags"><span class="tag">LightGBM</span><span class="tag">Calibration</span><span class="tag">SHAP</span><span class="tag">scikit-learn</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="credit"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Credit Risk Scoring</h3>
+            <div class="p-fig"><b>0.789</b><span>ROC-AUC on 307K loans</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>A risk score is only useful if its probabilities can be trusted.</dd></div>
           <div><dt>What I built</dt><dd>A LightGBM model over 307,511 applications and 172 features, with Platt calibration and a cost-based approval rule.</dd></div>
           <div><dt>What changed</dt><dd>ROC-AUC of 0.789, calibration error cut from 0.278 to 0.003, and 6.9% more simulated profit than approving everyone.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">LightGBM</span><span class="tag">Calibration</span><span class="tag">SHAP</span><span class="tag">scikit-learn</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="demand">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>25%</b><span>less inventory, simulated</span></div>
-          <h3 class="p-title">Retail Demand Forecasting</h3>
-          <div class="p-tags"><span class="tag">Time Series</span><span class="tag">LightGBM</span><span class="tag">PyTorch</span><span class="tag">Backtesting</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="demand"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Retail Demand Forecasting</h3>
+            <div class="p-fig"><b>25%</b><span>less inventory, simulated</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Too much stock ties up cash. Too little loses the sale.</dd></div>
           <div><dt>What I built</dt><dd>Daily forecasts for 8,230 Walmart item-store series, checked with a leak-tested rolling backtest.</dd></div>
           <div><dt>What changed</dt><dd>Error fell 22% against seasonal naive and, in simulation, a 95% fill rate took 25% less inventory.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">Time Series</span><span class="tag">LightGBM</span><span class="tag">PyTorch</span><span class="tag">Backtesting</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="trade">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>3</b><span>recurrent models compared</span></div>
-          <h3 class="p-title">Algorithmic Trading</h3>
-          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Time Series</span><span class="tag">CS725</span></div>
-          <a class="p-link" href="https://github.com/gods-gift/CS-725_Project_Algorithmic_Trading" target="_blank" rel="noopener" aria-label="Algorithmic Trading code on GitHub">View code →</a>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="trade"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Algorithmic Trading</h3>
+            <div class="p-fig"><b>3</b><span>recurrent models compared</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Stock prices are noisy. Which signals are worth acting on?</dd></div>
           <div><dt>What I built</dt><dd>RNN, LSTM and Bi-LSTM price prediction with a financial-indicator filter, across NSE-500 stocks.</dd></div>
           <div><dt>What changed</dt><dd>~70% profit in backtesting.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">PyTorch</span><span class="tag">LSTM</span><span class="tag">Time Series</span><span class="tag">CS725</span></div>
+          <a class="p-link" href="https://github.com/gods-gift/CS-725_Project_Algorithmic_Trading" target="_blank" rel="noopener" aria-label="Algorithmic Trading code on GitHub">View code →</a>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="uplift">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>2×</b><span>the response model’s Qini</span></div>
-          <h3 class="p-title">Uplift Modeling for Marketing</h3>
-          <div class="p-tags"><span class="tag">Causal Inference</span><span class="tag">LightGBM</span><span class="tag">Uplift</span><span class="tag">NumPy</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="uplift"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Uplift Modeling for Marketing</h3>
+            <div class="p-fig"><b>2×</b><span>the response model’s Qini</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Response models target people who might have bought anyway.</dd></div>
           <div><dt>What I built</dt><dd>Seven causal uplift methods on a 64,000-customer e-mail experiment, including a tree and forest written from scratch.</dd></div>
           <div><dt>What changed</dt><dd>The best doubled the response model’s Qini score on the women’s e-mail (0.061 vs 0.031). I then extended the study to 1M Criteo ad records.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">Causal Inference</span><span class="tag">LightGBM</span><span class="tag">Uplift</span><span class="tag">NumPy</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="ab">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>5%</b><span>false positives, held</span></div>
-          <h3 class="p-title">A/B Testing Toolkit</h3>
-          <div class="p-tags"><span class="tag">SciPy</span><span class="tag">Hypothesis Testing</span><span class="tag">CUPED</span><span class="tag">Power Analysis</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="ab"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">A/B Testing Toolkit</h3>
+            <div class="p-fig"><b>5%</b><span>false positives, held</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>Check an A/B test early and often, and sooner or later it hands you a false win.</dd></div>
           <div><dt>What I built</dt><dd>Group-sequential tests, CUPED and the delta method, checked against published boundary tables.</dd></div>
           <div><dt>What changed</dt><dd>False positives hold at 4.9–5.1%, where ten unadjusted looks at a 5% test gave 19.7%.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">SciPy</span><span class="tag">Hypothesis Testing</span><span class="tag">CUPED</span><span class="tag">Power Analysis</span></div>
+        </div>
       </div>
     </article>
 
     <article class="stop" data-id="agri">
       <p class="stop-lead"></p>
       <div class="p-card">
-        <div class="p-head">
-          <div class="p-fig"><b>100 yr</b><span>policy scenarios</span></div>
-          <h3 class="p-title">Agricultural Economics Policy Simulation</h3>
-          <div class="p-tags"><span class="tag">Vensim</span><span class="tag">System Dynamics</span><span class="tag">CLD/SFD</span><span class="tag">Policy Analysis</span><span class="tag">CS752</span></div>
-        </div>
-        <dl class="p-story">
+        <div class="p-stage"><canvas data-scene="agri"></canvas></div>
+        <div class="p-body">
+          <div class="p-head">
+            <h3 class="p-title">Agricultural Economics Policy Simulation</h3>
+            <div class="p-fig"><b>100 yr</b><span>policy scenarios</span></div>
+          </div>
+          <dl class="p-story">
           <div><dt>The bottleneck</dt><dd>A farm policy that helps today can wear out the soil and water it depends on.</dd></div>
           <div><dt>What I built</dt><dd>A system dynamics model of India’s farm sector: soil, water, yield, land, population and economics.</dd></div>
           <div><dt>What changed</dt><dd>Century-long scenarios that expose the trade-offs between MSP reforms, subsidies, cold storage and soil conservation.</dd></div>
         </dl>
+          <div class="p-tags"><span class="tag">Vensim</span><span class="tag">System Dynamics</span><span class="tag">CLD/SFD</span><span class="tag">Policy Analysis</span><span class="tag">CS752</span></div>
+        </div>
       </div>
     </article>
     <div class="stop-end"><p id="story-end">Fast, current, honest. What does your model need?</p><a href="#contact" class="btn btn-primary">Get in touch</a></div>
   </div>
-</div>
-
-<div class="divider"></div>
+</section>
 
 <!-- ═══════════════ SKILLS ═══════════════ -->
-<div class="section-wrap" id="skills">
-  <h2 class="section-title fi">Technical Arsenal</h2>
+<section class="section-wrap grey" id="skills">
+  <div class="head-scene fi"><h2 class="section-title">Technical Arsenal</h2><canvas data-scene="juggle"></canvas></div>
   <div class="skills-wrap">
     <div class="sk-group fi">
       <h3 class="sk-title">Languages</h3>
@@ -872,13 +990,11 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
     <div class="c-item"><span class="c-code">CS777</span>M.S. R&amp;D 1</div>
     <div class="c-item"><span class="c-code">CS778</span>M.S. R&amp;D 2</div>
   </div>
-</div>
-
-<div class="divider"></div>
+</section>
 
 <!-- ═══════════════ RESPONSIBILITIES ═══════════════ -->
-<div class="section-wrap" id="responsibilities">
-  <h2 class="section-title fi">Positions of Responsibility</h2>
+<section class="section-wrap" id="responsibilities">
+  <div class="head-scene fi"><h2 class="section-title">Positions of Responsibility</h2><canvas data-scene="por"></canvas></div>
   <div class="resp-list">
     <div class="resp-card fi">
       <h3 class="resp-title">M.S. Representative</h3>
@@ -927,13 +1043,11 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       </ul>
     </div>
   </div>
-</div>
-
-<div class="divider"></div>
+</section>
 
 <!-- ═══════════════ ACHIEVEMENTS ═══════════════ -->
-<div class="section-wrap" id="achievements">
-  <h2 class="section-title fi">Recognition</h2>
+<section class="section-wrap grey" id="achievements">
+  <div class="head-scene fi"><h2 class="section-title">Recognition</h2><canvas data-scene="podium"></canvas></div>
   <div class="ach-grid">
     <div class="ach-card fi">
       <span class="ach-fig" aria-hidden="true">1st</span>
@@ -960,10 +1074,11 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       <div class="ach-text"><strong>GATE CS Rank 1795</strong> (Computer Science) · 2024 — qualified for M.S. by Research CSE admission.</div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ═══════════════ FOOTER / CONTACT ═══════════════ -->
-<footer id="contact">
+<footer id="contact" class="dark">
+  <div>
   <div class="footer-name">Veenu Chhabra</div>
   <div class="footer-sub">M.S. by Research CSE · Roll No. 24M2135 · IIT Bombay · Powai, Mumbai</div>
   <div class="footer-links">
@@ -973,6 +1088,8 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
     <a href="#" class="flink">Resume</a>
   </div>
   <div class="footer-copy">Veenu Chhabra · 24M2135 · IIT Bombay · 2027</div>
+  </div>
+  <canvas data-scene="wave"></canvas>
 </footer>
 
 <!-- ═══════════════ RESUME MODE SWITCHER ═══════════════ -->
@@ -985,12 +1102,409 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
 </div>
 
 <script>
+/* ═══════ MOTION — one switch for every animation on the page ═══════ */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = false;
+const moving = () => !paused && !still.matches;
+
+/* ═══════ SCENES — small looping cartoons, drawn on a 320 × 200 stage.
+   Each one is a function of time, starring "Dot", the message from the graph at the top. ═══════ */
+let c, INK, PAPER, MID, SOFT, LABEL = '#5F5F5F', GREY = '#8A8A8A', T = 0, LOOK = null;
+/* boil: every line is redrawn a little differently ten times a second, like hand inking */
+const boil = (a, b, n = 1.1) => (hash(a * .37 + b * 1.7 + Math.floor(T * 10) * 3.1) - .5) * n;
+const solid = col => col === MID || col === SOFT ? GREY : col;
+const tones = {};
+function tone(col, r) {                                  // halftone dots as a fill
+  const key = col + r; if (tones[key]) return tones[key];
+  const k = document.createElement('canvas'), n = 20; k.width = k.height = n; const g = k.getContext('2d'); g.fillStyle = col;
+  for (const [x, y] of [[0, 0], [n, 0], [0, n], [n, n], [n / 2, n / 2]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  const q = g.createPattern(k, 'repeat'); q.setTransform(new DOMMatrix().scale(.25)); return tones[key] = q;
+}
+const TAU = Math.PI * 2, sin = Math.sin, cos = Math.cos;
+const seg = (u, a, b) => { const k = Math.max(0, Math.min(1, (u - a) / (b - a))); return k * k * (3 - 2 * k); };
+const mix = (a, b, k) => a + (b - a) * k;
+const loop = (t, s) => (t % s) / s;
+const hash = n => { const v = sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
+
+function line(x1, y1, x2, y2, w = 2, col = INK, dash = []) {
+  c.beginPath(); c.moveTo(x1 + boil(x1, y1), y1 + boil(y1, x1)); c.lineTo(x2 + boil(x2, y2), y2 + boil(y2, x2)); c.lineWidth = w * 1.25; c.strokeStyle = solid(col); c.setLineDash(dash); c.stroke(); c.setLineDash([]);
+}
+const under = fill => { if (fill === MID || fill === SOFT) { c.fillStyle = PAPER; c.fill(); } };
+function path(pts, w = 2, col = INK, fill) {
+  c.beginPath(); pts.forEach((p, i) => { const x = p[0] + boil(i, 1), y = p[1] + boil(i, 5); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+  if (fill) { c.closePath(); under(fill); c.fillStyle = fill; c.fill(); }
+  if (w) { c.lineWidth = w * 1.25; c.strokeStyle = solid(col); c.stroke(); }
+}
+function box(x, y, w, h, fill = PAPER, r = 4, sw = 2) {
+  const a = boil(w, 1), b = boil(h, 2);
+  if (sw >= 2 && w > 30 && h > 20) { c.beginPath(); c.roundRect(x + 4, y + 4, w, h, r); c.fillStyle = INK; c.fill(); }
+  c.beginPath(); c.roundRect(x + a, y + b, w - a, h - b, r); if (fill) { under(fill); c.fillStyle = fill; c.fill(); }
+  if (sw) { c.lineWidth = sw * 1.25; c.strokeStyle = INK; c.stroke(); }
+}
+function disc(x, y, r, fill = INK, sw = 0) {
+  c.beginPath(); c.arc(x, y, Math.max(0, r + (r > 6 ? boil(r, 3, .7) : 0)), 0, TAU); if (fill) { under(fill); c.fillStyle = fill; c.fill(); }
+  if (sw) { c.lineWidth = sw; c.strokeStyle = INK; c.stroke(); }
+}
+function say(s, x, y, size = 13, col = INK, align = 'center', weight = 600) {
+  c.font = '700 ' + size + "px 'Comic Neue','Comic Sans MS',sans-serif"; c.textAlign = align; c.textBaseline = 'middle'; if (col !== PAPER) { c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = PAPER; c.strokeText(s, x, y); } c.fillStyle = col === MID ? LABEL : col; c.fillText(s, x, y);
+}
+function bubble(s, x, y, tail = 0, size = 11.5) {
+  s = s.toUpperCase();
+  if (s.endsWith('!')) {
+    c.font = '700 ' + size + "px 'Comic Neue','Comic Sans MS',sans-serif"; const w = c.measureText(s).width, rx = w / 2 + 32, k = 1 + sin(T * 18) * .035;
+    x = Math.max(rx - 6, Math.min(326 - rx, x)); y = Math.max(25, y); const pts = []; for (let i = 0; i < 30; i++) { const a = i / 30 * TAU, q = i % 2 ? .83 : 1.05; pts.push([x + cos(a) * rx * q * k, y + sin(a) * 23 * q * k]); }
+    path(pts, 0, INK, INK); path(pts.map(q => [q[0] - 2, q[1] - 2]), 0, INK, PAPER); c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(q[0] - 2, q[1] - 2) : c.moveTo(q[0] - 2, q[1] - 2)); c.closePath(); c.lineWidth = 2; c.strokeStyle = INK; c.stroke();
+    say(s, x - 2, y - 1, size); return;
+  }          // tail: how far the pointer leans left or right
+  c.font = '700 ' + size + "px 'Comic Neue','Comic Sans MS',sans-serif";
+  const w = c.measureText(s).width + 18, bx = Math.max(3, Math.min(317 - w, x - w / 2));
+  box(bx, y - 12, w, 24, PAPER, 12);
+  const m = Math.max(bx + 14, Math.min(bx + w - 14, x));
+  path([[m - 5, y + 11], [m + tail, y + 20], [m + 5, y + 11]], 2, INK); path([[m - 4, y + 10], [m + tail, y + 18], [m + 4, y + 10]], 0, INK, PAPER);
+  say(s, bx + w / 2, y + 1, size);
+}
+/* Dot: a round body with eyes. mood: '', 'x' (gone), 'z' (asleep), 'o' (surprised), 'u' (happy) */
+function dot(x, y, r = 11, mood = '', o = {}) {
+  const id = o.id || 0, q = mood === 'z' || mood === 'x' ? 0 : sin(T * (mood === 'o' ? 26 : 13) + id * 1.9 + r) * (mood === 'o' ? .13 : .1);
+  const px = x, py = y + r; c.save(); c.translate(px, py); c.rotate(mood === 'x' ? 1.2 : sin(T * 9 + id * 2) * (mood === 'u' ? .2 : .1)); c.scale(1 + q, 1 - q); c.translate(-px, -py);
+  if (mood === 'o') for (let i = 0; i < 3; i++) { const a = -2.3 + i * .72; line(x + cos(a) * r * 1.3, y + sin(a) * r * 1.3, x + cos(a) * r * 1.75, y + sin(a) * r * 1.75, 1.8); }
+  if (o.walk) for (let i = 0; i < 3; i++) { const dir = (o.look || 1) < 0 ? 1 : -1, l = 6 + hash(i + Math.floor(T * 12)) * r; line(x + dir * (r + 4), y - r * .5 + i * r * .5, x + dir * (r + 4 + l), y - r * .5 + i * r * .5, 1.5); }
+  const wild = mood === 'o' ? 1.45 : 1.12, dark = o.fill !== 'paper', body = dark ? INK : PAPER, eye = dark ? PAPER : INK;
+  if (o.walk) for (const s of [0, Math.PI]) { const k = sin(T * 11 + s) * r * .5; line(x + (s ? 1 : -1) * r * .25, y + r * .8, x + k, y + r * 1.55, 2); }
+  disc(x, y, r, body, dark ? 0 : 2);
+  let lx = o.look || .5, ly = 0;
+  if (LOOK) { const d = Math.hypot(LOOK.x - x, LOOK.y - y) || 1; lx = (LOOK.x - x) / d; ly = (LOOK.y - y) / d; }
+  const blink = (T * .6 + hash(Math.round(r * 7) + (o.id || 0)) * 3) % 3 < .07;
+  for (const s of [-1, 1]) {
+    const ex = x + s * r * .36 + lx * r * .1, ey = y - r * .12 + ly * r * .1;
+    if (mood === 'x') { const q = r * .16; line(ex - q, ey - q, ex + q, ey + q, 1.5, eye); line(ex - q, ey + q, ex + q, ey - q, 1.5, eye); }
+    else if (mood === 'z' || blink) line(ex - r * .18, ey, ex + r * .18, ey, 1.6, eye);
+    else if (mood === 'u') { c.beginPath(); c.arc(ex, ey + r * .08, r * .2, Math.PI, 0); c.lineWidth = 1.6; c.strokeStyle = eye; c.stroke(); }
+    else { disc(ex, ey, r * .25 * wild, eye); disc(ex + lx * r * .1 + (mood === 'o' ? boil(s, 9, r * .16) : 0), ey + ly * r * .1, r * (mood === 'o' ? .08 : .12), body); }
+  }
+  if (mood === 'o') { c.beginPath(); c.ellipse(x + lx * r * .1, y + r * .52, r * .2, r * (.22 + Math.abs(sin(T * 14)) * .14), 0, 0, TAU); c.fillStyle = eye; c.fill(); }
+  if (mood === 'u') { c.beginPath(); c.arc(x, y + r * .22, r * .38, .1, Math.PI - .1); c.closePath(); c.fillStyle = eye; c.fill(); }
+  c.restore();
+}
+/* sound effects: a spiky star slams in, rattles and shrinks away. k runs 0..1 */
+function burst(word, x, y, k, size = 25) {
+  const z = k < .18 ? 1.7 * seg(k, 0, .12) : k < .8 ? mix(1.25, 1, seg(k, .18, .32)) + sin(T * 40) * .03 : 1 - seg(k, .8, 1); if (z <= .02) return;
+  c.font = size + "px Bangers,Impact,sans-serif"; const w = c.measureText(word).width, R = Math.max(30, w * .74);
+  x = Math.max(R * .92, Math.min(320 - R * .92, x)); y = Math.max(28, Math.min(168, y));
+  c.save(); c.translate(x, y); c.rotate(-.16 + sin(T * 34) * .03); c.scale(z, z);
+  const star = m => { c.beginPath(); for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, q = (i % 2 ? .7 : 1 + hash(i + word.length) * .22) * m; c.lineTo(cos(a) * R * q, sin(a) * R * .66 * q); } c.closePath(); };
+  c.save(); c.translate(4, 5); star(1.06); c.fillStyle = INK; c.fill(); c.restore();
+  star(1.06); c.fillStyle = PAPER; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); star(.86); c.fillStyle = MID; c.fill();
+  c.font = size + "px Bangers,Impact,sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = PAPER; c.strokeText(word, 0, 1); c.fillStyle = INK; c.fillText(word, 0, 1); c.restore();
+}
+/* rays shooting out from an impact */
+function rays(x, y, k) {
+  c.globalAlpha = .9 * (1 - k);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + hash(i) * .2, r = 46 + k * 120 + hash(i + 4) * 26; path([[x + cos(a) * r, y + sin(a) * r], [x + cos(a - .035) * 420, y + sin(a - .035) * 420], [x + cos(a + .035) * 420, y + sin(a + .035) * 420]], 0, INK, INK); }
+  c.globalAlpha = 1;
+}
+/* when each scene goes off: loop length, then [moment 0..1, word, x, y] */
+const BOOM = {
+  shell: [7, [.45, 'SWOOSH!', 250, 60], [.84, 'POOF!', 255, 140]], docker: [7, [.16, 'THUD!', 62, 75], [.29, 'THUD!', 160, 75], [.42, 'THUD!', 258, 75]],
+  gitlite: [8, [.5, 'CRASH!', 262, 105], [.7, 'YOINK!', 262, 160]], torrent: [8, [.22, 'ZIP!', 160, 40], [.5, 'ZAP!', 160, 150], [.8, 'TA-DA!', 160, 150]],
+  kv: [7, [.5, 'KABOOM!', 232, 138]], exam: [7, [.3, 'TICK!', 270, 130], [.62, 'TOCK!', 270, 130], [.86, 'BRRING!', 262, 130]],
+  fraud: [12, [.14, 'BONK!', 240, 60], [.66, 'BZZT!', 250, 60], [.8, 'POW!', 245, 60]], llm: [2.8, [.45, 'VROOM!', 262, 102]], rag: [7, [.2, 'FLIP!', 250, 150], [.66, 'AHA!', 262, 120]],
+  tool: [6, [.58, 'ZAP!', 262, 105]], lora: [7, [.22, 'CREAK!', 56, 50], [.67, 'CLICK!', 60, 60]], sql: [7, [.4, 'TA-DA!', 232, 60], [.78, 'KA-CHING!', 245, 36]],
+  vlm: [6, [.72, 'DING!', 62, 38]], rec: [6, [.3, 'PLOP!', 250, 50], [.72, 'MUNCH!', 45, 160]], gnn: [7, [.1, 'GO!', 200, 45], [.54, 'ZOOM!', 60, 50]], credit: [7, [.5, 'TWANG!', 110, 100]],
+  demand: [7, [.28, 'GRAB!', 240, 60], [.73, 'SCREECH!', 245, 60]], cnn: [6, [.5, 'ZAP!', 250, 50]], trade: [5, [.3, 'AAAAH!', 245, 150], [.8, 'WHEEE!', 245, 150]], uplift: [7, [.1, 'WHOOSH!', 70, 60], [.55, 'DING-DONG!', 70, 104]],
+  ab: [8, [.25, 'WOOHOO!', 232, 120], [.39, 'SPLAT!', 232, 125]], agri: [9, [.2, 'BOING!', 200, 50], [.78, 'CRACK!', 255, 66]],
+  thesis: [8, [.25, 'SQUEEZE!', 160, 102], [.7, 'POP!', 160, 130]], video: [6, [.35, 'WHIRR!', 151, 30], [.75, 'PLINK!', 262, 105]], attack: [7, [.45, 'ZAP!', 76, 92]], journey: [9, [.18, 'BOING!', 70, 80], [.38, 'BOING!', 110, 60], [.66, 'TA-DA!', 90, 60]],
+  juggle: [5, [.3, 'HUP!', 60, 60], [.75, 'HA!', 262, 60]], por: [28, [.06, 'STREEETCH!', 160, 160], [.324, 'PARTY!', 262, 92], [.374, 'HOORAY!', 58, 92], [.424, 'FLASH!', 262, 92], [.52, 'STAMPEDE!', 255, 46], [.648, 'NEXT!', 255, 45], [.805, 'STAMP!', 262, 60], [.925, 'AVALANCHE!', 225, 110]], podium: [5, [.3, 'WOOO!', 62, 60], [.75, 'BANG!', 262, 60]], wave: [5, [.48, 'PING!', 232, 84]]
+};
+const WORDS = ['POW!', 'BAM!', 'WHAM!', 'ZAP!', 'BOOM!', 'KAPOW!', 'BONK!'];
+const ground = (y = 172) => line(0, y, 320, y, 2);
+function paper(x, y, w, h, fill = PAPER) { box(x, y, w, h, fill, 2, 1.6); for (let i = 1; i < 4; i++) line(x + w * .2, y + h * i / 4, x + w * .8, y + h * i / 4, 1.2, fill === INK ? PAPER : MID); }
+function flag(x, y) { line(x, y, x, y - 46, 2); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) box(x + i * 6, y - 46 + j * 6, 6, 6, (i + j) % 2 ? INK : PAPER, 0, .5); }
+
+const SCENES = {
+/* ── software ── */
+shell: ['Little dots run through the boxes ls, sort and head while a broom sweeps away a finished process', t => {
+  const u = loop(t, 7); line(0, 72, 320, 72, 12, SOFT);
+  for (let i = 0; i < 6; i++) { const x = mix(-15, 335, (t / 5 + i / 6) % 1); dot(x, 68, 8, '', { walk: 1, id: i }); }
+  ['ls', 'sort', 'head'].forEach((s, i) => { box(35 + i * 92, 48, 66, 46, PAPER, 6); say('$ ' + s, 68 + i * 92, 71, 14); });
+  ground();
+  const push = seg(u, .45, .85), x = mix(175, -30, push);
+  dot(x, mix(94, 160, seg(u, 0, .15)), 11, 'x');
+  const bx = mix(345, 190, seg(u, .2, .45)) - push * 205; line(bx + 34, 108, bx + 6, 160, 3); path([[bx - 2, 158], [bx + 12, 160], [bx + 8, 172], [bx - 10, 172]], 2, INK, MID);
+  if (u > .45 && u < .95) bubble('No zombies allowed', bx + 50, 118);
+}],
+docker: ['Three dots drop into separate boxes and each one believes it is process number one', t => {
+  const u = loop(t, 7); ground();
+  for (let i = 0; i < 3; i++) {
+    const a = i * .13, y = mix(-80, 104, seg(u, a, a + .16)), x = 22 + i * 98;
+    box(x, y, 80, 66, SOFT, 4); for (let k = 1; k < 4; k++) line(x + k * 20, y + 54, x + k * 20, y + 66, 1.5); line(x, y + 54, x + 80, y + 54, 1.5);
+    dot(x + 40 + sin(t * 2 + i * 2) * 18, y + 38 - Math.abs(sin(t * 5 + i)) * 7, 11, 'u', { id: i });
+    if (u > .5 + i * .1 && u < .97) bubble('I am PID 1', x + 40, 72 - (i % 2) * 30);
+  }
+}],
+gitlite: ['A dot walks along a line of saved versions, takes a wrong branch, then is pulled back', t => {
+  const u = loop(t, 8), N = [[30, 130], [85, 130], [140, 130], [195, 130], [250, 130]], B = [[140, 130], [185, 75], [245, 75]];
+  path(N, 3); const k = seg(u, .35, .5); path([B[0], [mix(140, 185, Math.min(1, k * 2)), mix(130, 75, Math.min(1, k * 2))]], 3); if (k > .5) line(185, 75, mix(185, 245, k * 2 - 1), 75, 3);
+  N.forEach(p => disc(p[0], p[1], 8, PAPER, 2.5)); if (k > .5) disc(185, 75, 8, PAPER, 2.5);
+  if (k > .95) { const j = sin(t * 30) * 1.5; path([[245 + j, 58], [251, 70], [263, 68], [256, 78], [262, 88], [250, 86], [243, 96], [239, 84], [227, 84], [235, 75], [228, 64], [240, 68]], 2, INK, MID); }
+  let x, y; if (u < .35) { x = mix(30, 140, seg(u, 0, .33)); y = 130; } else if (u < .62) { const q = seg(u, .35, .5); x = mix(140, 224, q); y = mix(130, 75, Math.min(1, q * 1.9)); }
+  else { const q = seg(u, .62, .75); x = mix(224, 140, q); y = mix(75, 130, q) - sin(q * Math.PI) * 40; if (u > .78) x = mix(140, 250, seg(u, .78, .95)); }
+  dot(x, y - 20, 12, u > .5 && u < .7 ? 'o' : '', { walk: u < .5 || u > .78 });
+  if (u > .5 && u < .63) bubble('Bad idea', 215, 24); if (u > .63 && u < .8) bubble('git revert', 120, 60);
+  say('main', 290, 130, 12, MID);
+}],
+torrent: ['Four friends each hold different pieces of a file and throw them to one another until everyone has all of it', t => {
+  const u = loop(t, 8), P = [[50, 50], [270, 50], [50, 145], [270, 145]];
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) line(...P[i], ...P[j], 1.2, MID, [3, 5]);
+  let n = 0;
+  P.forEach((p, i) => { for (let k = 0; k < 4; k++) { const arrive = k === i ? 0 : .1 + ((k * 3 + i * 5) % 12) / 12 * .6 + .1;
+    if (k !== i && u > arrive - .1 && u < arrive) { const q = seg(u, arrive - .1, arrive); c.save(); c.translate(mix(P[k][0], p[0], q), mix(P[k][1], p[1], q) - sin(q * 3.14) * 26); c.rotate(q * 6); box(-6, -6, 12, 12, [INK, MID, SOFT, PAPER][k], 2); c.restore(); }
+    const has = u >= arrive; n += has; box(p[0] - 27 + k * 14, p[1] + 17, 12, 12, has ? [INK, MID, SOFT, PAPER][k] : null, 2, has ? 2 : .6); } dot(p[0], p[1], 13, u > .82 ? 'u' : '', { id: i }); });
+  if (u > .82) bubble('Everybody has it', 160, 96);
+}],
+kv: ['Three servers on a ring each keep a copy of the data. One fails and the data is still there', t => {
+  const u = loop(t, 7); disc(160, 108, 66, null, 2); const A = [-1.57, .52, 2.62], dead = u > .5 && u < .93;
+  A.forEach((a, i) => { const x = 160 + cos(a) * 66, y = 108 + sin(a) * 66, off = dead && i === 1; const sh = off && u < .58 ? sin(t * 50) * 2 : 0;
+    box(x - 24 + sh, y - 21, 48, 42, off ? MID : PAPER, 5); dot(x + sh, y - 5, 9, off ? 'x' : '', { id: i });
+    if (u > .32) box(x - 7 + sh, y + 8, 14, 8, INK, 1, 0); });
+  for (let i = 0; i < 3; i++) { const q = seg(u, .1 + i * .06, .22 + i * .06); if (q > 0 && q < 1) box(mix(20, 160 + cos(A[i]) * 66, q) - 7, mix(108, 108 + sin(A[i]) * 66 + 8, q), 14, 8, INK, 1, 0); }
+  if (u < .25) { dot(20, 100, 12, '', {}); say('save', 26, 128, 12); }
+  if (dead && u > .6) { dot(28, 150, 12, 'u'); bubble('Still got it', 52, 118, -12); say('1 of 3 down', 268, 180, 12); }
+}],
+exam: ['A dot answers a multiple choice paper while a clock races round', t => {
+  const u = loop(t, 7); box(112, 18, 112, 160, PAPER, 4); line(126, 36, 208, 36, 3); line(126, 47, 180, 47, 3, MID);
+  const pick = u < .25 ? -1 : u < .5 ? 1 : 2;
+  for (let i = 0; i < 4; i++) { const y = 72 + i * 26; disc(134, y, 8, i === pick ? INK : PAPER, 2); say('ABCD'[i], 134, y + .5, 10, i === pick ? PAPER : INK); line(150, y, 200 - i * 7, y, 3, MID); }
+  disc(270, 58, 30, PAPER, 2.5); const a = -1.57 + u * TAU; line(270, 58, 270 + cos(a) * 21, 58 + sin(a) * 21, 2.5); line(270, 58, 270 + cos(a * 6) * 24, 58 + sin(a * 6) * 24, 1.2);
+  const jit = u > .6 ? sin(t * 45) * 1.4 : 0; dot(58 + jit, 128, 22, u > .6 ? 'o' : ''); if (u > .6) { const q = (t * 1.5) % 1; path([[84, 104 + q * 26], [80, 112 + q * 26], [88, 112 + q * 26]], 0, INK, MID); }
+  if (u > .45 && u < .62) bubble('Wait, C', 62, 84); if (u > .68) bubble('5 minutes left?!', 72, 84);
+}],
+fraud: ['Payments ride a conveyor belt. A scanner kicks out the crooks, misses a new disguise, retrains, and catches it', t => {
+  const u = loop(t, 12), nw = u > .36, blind = u > .36 && u < .66; line(0, 142, 320, 142, 3); for (let i = 0; i < 12; i++) { const a = t * 4; disc(14 + i * 28, 153, 8, PAPER, 2); line(14 + i * 28, 153, 14 + i * 28 + cos(a) * 7, 153 + sin(a) * 7, 1.5); }
+  for (let i = 0; i < 6; i++) { const q = (t / 6 + i / 6) % 1, x = mix(-25, 345, q), bad = i % 3 === 1, cut = (165 - -25) / 370, hit = bad && !blind && q > cut; const k = hit ? (q - cut) * 4 : 0; if (k > 1.6) continue;
+    const yy = 128 - (hit ? k * 190 - k * k * 40 : 0); dot(hit ? 165 + k * 50 : x, yy, 11, hit ? 'o' : '', { fill: bad ? 'ink' : 'paper', id: i });
+    if (bad) { const X = hit ? 165 + k * 50 : x; if (nw) { path([[X - 12, yy - 9], [X + 12, yy - 9], [X, yy - 25]], 2, INK, PAPER); } else { line(X - 15, yy - 10, X + 15, yy - 10, 3); box(X - 9, yy - 22, 18, 12, INK, 1, 0); } } }
+  box(146, 38, 38, 18, INK, 4, 0); path([[150, 58], [180, 58], [190, 140], [140, 140]], 0, INK, blind ? 'rgba(128,128,128,.10)' : 'rgba(128,128,128,.28)'); disc(165, 47, 5, PAPER);
+  if (u > .4 && u < .55) bubble('Nice party hat', 85, 80, 20); if (u >= .55 && u < .66) { bubble('Retraining', 80, 80, 20); c.beginPath(); c.arc(206, 47, 9, t * 6, t * 6 + 4.4); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); } if (u > .76 && u < .95) bubble('Gotcha', 90, 80, 20);
+}],
+/* ── AI ── */
+llm: ['Above, riders cross one at a time in a tiny cart. Below, a bus picks everybody up together', t => {
+  say('one at a time', 8, 20, 12, MID, 'left'); say('batched', 8, 104, 12, MID, 'left'); line(0, 80, 320, 80, 2); ground();
+  const u = (t / 7) % 1, x = mix(-10, 330, u); for (let i = 0; i < 4; i++) dot(18 + i * 19, 69, 8, i ? 'z' : 'o', { id: i });
+  box(Math.max(95, x) - 14, 58, 30, 14, PAPER, 4); dot(Math.max(95, x), 52, 8); disc(Math.max(95, x) - 7, 75, 4); disc(Math.max(95, x) + 8, 75, 4);
+  const b = mix(-130, 340, (t / 2.8) % 1); box(b, 116, 120, 46, PAPER, 8, 2.5); for (let i = 0; i < 5; i++) { box(b + 7 + i * 22, 122, 18, 20, SOFT, 3, 1.5); dot(b + 16 + i * 22, 134 - Math.abs(sin(t * 7 + i)) * 3, 7, 'u', { id: i }); }
+  say('GPU', b + 60, 153, 10); disc(b + 26, 164, 8, INK); disc(b + 94, 164, 8, INK); disc(b + 26, 164, 3, PAPER); disc(b + 94, 164, 3, PAPER); for (let i = 0; i < 3; i++) line(b - 12 - i * 5, 128 + i * 11, b - 32 - i * 7, 128 + i * 11, 2, MID);
+}],
+rag: ['A dot with a magnifying glass searches a wall of pages and pulls out the right one', t => {
+  const u = loop(t, 7), g = [6, 1]; let mx, my; const stops = [[1, 0], [8, 2], [3, 1], g]; const s = Math.min(3, Math.floor(u / .14)), q = seg(u, s * .14, s * .14 + .1), A = stops[Math.max(0, s - 1)], B = stops[s]; mx = 24 + mix(A[0], B[0], q) * 29; my = 30 + mix(A[1], B[1], q) * 40; const f = seg(u, .55, .68) * (1 - seg(u, .92, .99));
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 3; j++) if (!(i === g[0] && j === g[1])) paper(13 + i * 29, 14 + j * 40, 22, 30);
+  ground(); dot(60, 158, 13, f > .5 ? 'u' : '', { look: 1 });
+  const px = mix(13 + g[0] * 29, 128, f), py = mix(14 + g[1] * 40, 62, f), k = 1 + f * 2; paper(px, py, 22 * k, 30 * k); if (f > .9) { box(px + 12, py + 42, 42, 11, INK, 1, 0); bubble('Found it. With the page number.', 130, 42); }
+  if (f < .1) { disc(mx, my, 17, null, 4); line(mx + 12, my + 12, mx + 27, my + 27, 5); }
+}],
+tool: ['A dot looks at a shelf of tools. Lines of attention settle on the right one', t => {
+  const u = loop(t, 6), s = seg(u, .3, .6), pick = 3, D = [[40, 40], [100, 30], [160, 26], [220, 30], [280, 40]];
+  D.forEach(([x, y], i) => { const w = mix(1.5 + sin(t * 5 + i * 2) * 1, i === pick ? 7 : .4, s); line(160, 148, x, y + 22, Math.max(.3, w), i === pick ? INK : MID); });
+  const up = s > .9 ? Math.abs(sin(t * 6)) * 5 : 0;
+  D.forEach(([x, y], i) => { const Y = y - (i === pick ? up : 0); box(x - 21, Y - 19, 42, 40, i === pick && s > .9 ? SOFT : PAPER, 8);
+    if (i === 0) { line(x - 8, Y + 10, x + 6, Y - 6, 4); box(x - 1, Y - 13, 15, 9, INK, 2, 0); } if (i === 1) { disc(x, Y, 9, null, 3); line(x + 6, Y + 6, x + 12, Y + 12, 4); } if (i === 2) { box(x - 10, Y - 12, 20, 25, PAPER, 2); for (let k = 0; k < 6; k++) disc(x - 5 + k % 3 * 5, Y + 1 + (k > 2) * 6, 1.6); box(x - 7, Y - 9, 14, 5, INK, 0, 0); }
+    if (i === 3) { path([[x + 3, Y - 13], [x - 8, Y + 3], [x, Y + 3], [x - 3, Y + 13], [x + 9, Y - 3], [x + 1, Y - 3]], 0, INK, INK); } if (i === 4) { disc(x, Y, 10, null, 2); line(x - 10, Y, x + 10, Y, 1.5); c.beginPath(); c.ellipse(x, Y, 4.5, 10, 0, 0, TAU); c.lineWidth = 1.5; c.stroke(); } });
+  ground(); dot(160, 155, 17, s > .9 ? 'u' : ''); if (u < .3) bubble('So many buttons', 84, 122, 30); if (s > .95) bubble('That one', 84, 122, 30);
+}],
+lora: ['A dot tries to push a huge frozen block, gives up, and clips on a small piece instead', t => {
+  const u = loop(t, 7), push = u < .4, sh = push ? sin(t * 40) * .8 : 0; ground(); box(150 + sh, 42, 120, 130, SOFT, 6, 2.5); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) disc(170 + i * 27 + sh, 64 + j * 28, 4, MID); say('7 billion', 210 + sh, 32, 12, MID);
+  const k = seg(u, .52, .68); if (push) { dot(132 + sh, 156, 15, 'o', { look: 1 }); line(144, 150, 150, 148, 3); for (let i = 0; i < 2; i++) { const q = (t * 1.4 + i * .5) % 1; disc(122 - q * 16, 138 - q * 14, 2.5, MID); } bubble('Hnnngh', 92, 112, 20); }
+  else { const x = mix(132, 96, seg(u, .4, .5)); dot(x, 157, 14, k === 1 ? 'u' : '', { look: 1 }); if (u > .45) { const X = mix(x + 14, 128, k), Y = mix(138, 92, k) - sin(k * 3.14) * 30; box(X, Y, 24, 34, INK, 4, 0); say('A', X + 12, Y + 10, 10, PAPER); say('B', X + 12, Y + 24, 10, PAPER); } if (k === 1) { bubble('Just this bit', 88, 118, 10); for (let i = 0; i < 5; i++) { const a = -2.6 + i * .5; line(140 + cos(a) * 24, 92 + sin(a) * 24, 140 + cos(a) * 32, 92 + sin(a) * 32, 2); } } }
+}],
+sql: ['One dot walks straight to the flag. Another runs in a hamster wheel, spending coins', t => {
+  ground(); const u = loop(t, 7); c.save(); c.translate(92, 104); c.rotate(-t * 3); disc(0, 0, 58, null, 3); for (let i = 0; i < 12; i++) line(cos(i * .5236) * 50, sin(i * .5236) * 50, cos(i * .5236) * 58, sin(i * .5236) * 58, 2); c.restore(); line(92, 104, 66, 172, 3); line(92, 104, 118, 172, 3);
+  dot(92, 138, 13, 'o', { walk: 1, look: 1 }); for (let i = 0; i < 5; i++) { const q = (t * .7 + i / 5) % 1; const x = 92 - 30 * q - 40 * q, y = 74 - sin(q * 3.1) * 50 + q * 70; disc(x, y, 6, PAPER, 1.8); say('$', x, y + .5, 8); }
+  flag(286, 172); const x = mix(165, 272, seg(u, .05, .4)); dot(x, 154, 12, u > .4 ? 'u' : '', { walk: u < .4, look: 1 }); if (u > .42) bubble('Done', 248, 120, 10); if (u > .5) bubble('Let me try again', 92, 22);
+}],
+vlm: ['A large eye scans a picture question and three votes settle on one answer', t => {
+  const u = loop(t, 6); box(150, 20, 150, 156, PAPER, 5); path([[165, 82], [192, 42], [214, 70], [232, 54], [284, 82]], 2, INK, SOFT); disc(262, 42, 8, INK); line(160, 84, 290, 84, 1.5);
+  const won = u > .72; for (let i = 0; i < 4; i++) { const x = 168 + (i % 2) * 66, y = 108 + (i > 1) * 34; box(x - 8, y - 12, 58, 25, won && i === 2 ? INK : PAPER, 12); say('ABCD'[i], x + 21, y + 1, 13, won && i === 2 ? PAPER : INK); }
+  const y = mix(24, 172, (sin(t * 2.4) + 1) / 2); if (!won) { path([[80, 92], [150, y - 5], [150, y + 5]], 0, INK, 'rgba(128,128,128,.25)'); line(150, y, 300, y, 2, MID); }
+  c.beginPath(); c.ellipse(62, 92, 44, 27, 0, 0, TAU); c.fillStyle = PAPER; c.fill(); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); disc(won ? 62 : 74, won ? 92 : 92 + (y - 98) * .12, 16, INK); disc((won ? 62 : 74) + 5, 87 + (won ? 0 : (y - 98) * .12), 5, PAPER);
+  for (let i = 0; i < 3; i++) if (u > .3 + i * .14) { dot(28 + i * 34, 158, 11, 'u', { id: i }); say('C', 28 + i * 34, 136, 13); }
+}],
+/* ── ML ── */
+rec: ['Hundreds of films pour into a funnel and three come out for a dot on a sofa', t => {
+  for (let i = 0; i < 20; i++) { const q = (t * .45 + hash(i)) % 1, x0 = 20 + hash(i + 50) * 150, x = mix(x0, 95, seg(q, .35, 1)), y = mix(-12, 92, q); c.save(); c.translate(x, y); c.rotate(hash(i) * 6 + t); box(-6, -4.5, 12, 9, i % 3 ? MID : INK, 1, 0); c.restore(); }
+  path([[14, 50], [80, 100], [80, 128], [110, 128], [110, 100], [176, 50]], 3); ground();
+  for (let i = 0; i < 3; i++) { const q = (t / 3 + i / 3) % 1; if (q < .6) { const k = q / .6; box(mix(95, 206, k) - 9, mix(132, 112, k) - sin(k * 3.14) * 26, 20, 15, PAPER, 2); path([[mix(95, 206, k) - 2, mix(135, 115, k) - sin(k * 3.14) * 26], [mix(95, 206, k) + 6, mix(139.5, 119.5, k) - sin(k * 3.14) * 26], [mix(95, 206, k) - 2, mix(144, 124, k) - sin(k * 3.14) * 26]], 0, INK, INK); } }
+  box(214, 112, 90, 46, MID, 12); dot(258, 124, 17, 'u', { look: -1 }); box(206, 138, 106, 24, SOFT, 8); line(218, 162, 218, 172, 3); line(300, 162, 300, 172, 3); box(284, 120, 18, 20, PAPER, 2); for (let i = 0; i < 4; i++) disc(287 + i * 4, 119 - (i % 2) * 3, 3.4, PAPER, 1.3);
+  if (loop(t, 6) > .5) bubble('Just one more', 246, 84);
+}],
+gnn: ['A tangled network and a tree run a race. The tree wins', t => {
+  const u = loop(t, 7), a = mix(30, 262, seg(u, 0, .55)), b = mix(30, 186, seg(u, 0, .9)); line(0, 88, 320, 88, 2); ground(); flag(286, 88); flag(286, 172);
+  const hop = Math.abs(sin(t * 9)) * 4 * (u < .55); box(a - 5, 60 - hop, 10, 20, PAPER, 1); path([[a - 22, 62 - hop], [a + 22, 62 - hop], [a, 18 - hop]], 2.5, INK, SOFT); for (const s of [-1, 1]) { disc(a + s * 6, 48 - hop, 3.5, INK); } line(a - 3, 80 - hop, a - 3 + sin(t * 12) * 6 * (u < .55), 88, 2); line(a + 3, 80 - hop, a + 3 - sin(t * 12) * 6 * (u < .55), 88, 2);
+  const w = k => [b + cos(k * 1.05 + t * .8) * 26, 134 + sin(k * 1.05 + t * .8) * 22]; for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) line(...w(i), ...w(j), 1.2, MID); for (let i = 0; i < 6; i++) disc(...w(i), 5, PAPER, 2); dot(b, 134, 11, 'o'); 
+  if (u > .58) bubble('Trees still got it', 196, 20, 24); if (u > .68) bubble('But I have attention', 110, 104, 20);
+}],
+credit: ['A wobbly curve is pulled straight until the predicted risk matches the real one', t => {
+  const u = loop(t, 7), k = seg(u, .25, .6) * (1 - seg(u, .95, 1)); line(60, 20, 60, 170, 2.5); line(60, 170, 290, 170, 2.5); line(60, 170, 280, 28, 1.5, MID, [5, 5]); say('predicted risk', 175, 187, 12, MID); c.save(); c.translate(42, 96); c.rotate(-1.57); say('actual risk', 0, 0, 12, MID); c.restore();
+  const f = q => mix(q * q * q * .75 + sin(q * 9) * .035, q, k), pts = []; for (let i = 0; i <= 30; i++) pts.push([60 + i / 30 * 220, 170 - f(i / 30) * 142]); path(pts, 4);
+  const q = (sin(t * .9) + 1) / 2 * .85 + .07; dot(60 + q * 220, 170 - f(q) * 142 - 14, 12, k > .95 ? 'u' : 'o', { walk: 1 });
+  if (u < .25) bubble('Trust me, 90% sure', 140, 34); if (k > .95) bubble('Now you can trust me', 145, 34);
+}],
+demand: ['Shoppers empty a shelf and a truck restocks it just in time', t => {
+  const u = loop(t, 7); ground(); box(18, 28, 124, 144, PAPER, 3, 2.5); line(18, 76, 142, 76, 2.5); line(18, 124, 142, 124, 2.5); const left = u < .6 ? 12 - Math.floor(seg(u, .05, .55) * 10.99) : 1 + Math.floor(seg(u, .74, .9) * 11.01);
+  for (let i = 0; i < left; i++) box(26 + (i % 4) * 28, 145 - Math.floor(i / 4) * 48, 24, 24, i % 3 ? SOFT : MID, 2);
+  for (let i = 0; i < 3; i++) { const q = (t / 2.4 + i / 3) % 1; if (u < .58) { dot(mix(150, 340, q), 158, 10, 'u', { walk: 1, id: i, look: 1 }); box(mix(150, 340, q) - 7, 130, 14, 14, MID, 2); } }
+  const x = mix(345, 158, seg(u, .6, .74)) + seg(u, .9, 1) * 190; box(x + 32, 112, 78, 48, PAPER, 3, 2.5); box(x, 128, 32, 32, MID, 5, 2.5); dot(x + 15, 139, 7, '', { look: -1 }); disc(x + 18, 164, 8); disc(x + 88, 164, 8); disc(x + 18, 164, 3, PAPER); disc(x + 88, 164, 3, PAPER); say('just in time', x + 71, 136, 11);
+  if (u > .45 && u < .6) bubble('One left!', 220, 90);
+}],
+cnn: ['A tower of sleeping layers. Only the top one is awake and working', t => {
+  ground(); for (let i = 0; i < 5; i++) { const top = i === 4, w = 150 - i * 13, x = 110 - w / 2, y = 146 - i * 27, j = top ? sin(t * 8) * 3 : 0; box(x + j, y, w, 24, top ? INK : i % 2 ? SOFT : PAPER, 5); const e = top ? PAPER : INK; for (const s of [-1, 1]) { const X = 110 + s * 9 + j; if (top) { disc(X, y + 11, 4.5, e); disc(X + 1.5 * sin(t * 3), y + 11, 2, INK); } else { c.beginPath(); c.arc(X, y + 10, 4, .2, 2.9); c.lineWidth = 1.8; c.strokeStyle = e; c.stroke(); } }
+    if (!top) { const q = (t * .35 + i * .27) % 1; c.globalAlpha = 1 - q; say('z', 110 + w / 2 + 8 + q * 18, y + 8 - q * 18, 11 + q * 8); c.globalAlpha = 1; } }
+  dot(262, 155, 15, loop(t, 6) > .5 ? '' : 'u', { look: -1 }); bubble(loop(t, 6) < .5 ? 'Shh' : 'Only wake the top', 246, 118, 6);
+}],
+trade: ['A dot rides a stock price like a roller coaster', t => {
+  const f = x => 104 + sin(x * .021) * 34 + sin(x * .057 + 1) * 17 + sin(x * .13) * 6, o = t * 60, pts = []; for (let x = 0; x <= 320; x += 4) pts.push([x, f(x + o)]); for (let i = 0; i < 9; i++) { const x = ((i * 40 - o) % 360 + 360) % 360 - 20; line(x, f(x + o), x, 200, 1.5, MID); } path(pts, 4);
+  const s = (f(134 + o) - f(126 + o)) / 8; c.save(); c.translate(130, f(130 + o) - 4); c.rotate(Math.atan(s)); box(-20, -16, 40, 14, PAPER, 5, 2.5); disc(-11, 0, 4); disc(11, 0, 4); dot(0, -23, 12, s > .25 ? 'o' : 'u'); if (s > .25) { line(-8, -30, -14, -44, 2.5); line(8, -30, 14, -44, 2.5); } c.restore();
+  if (s > .3) bubble('This was not in the backtest', 190, 22); else if (s < -.5) bubble('I am a genius', 190, 22);
+}],
+/* ── data science ── */
+uplift: ['A postman has one letter and three doors. Only the undecided neighbour changes their mind', t => {
+  const u = loop(t, 7); ground(); ['buys anyway', 'undecided', 'never buys'].forEach((s, i) => { const x = 130 + i * 66, on = i === 1 && u > .55; path([[x - 27, 92], [x, 66], [x + 27, 92]], 2.5, INK, on ? INK : SOFT); box(x - 23, 92, 46, 80, PAPER, 1, 2.5); dot(x, 122, 12, i === 0 ? 'u' : i === 2 ? 'z' : on ? 'u' : '', { id: i, fill: on ? 'ink' : 'paper', look: -1 }); say(s, x, 186, 10.5, i === 1 ? INK : MID); });
+  const go = seg(u, .1, .3); dot(mix(-15, 50, go), 155, 14, '', { walk: go < 1, look: 1 }); const q = seg(u, .35, .55), X = mix(mix(-15, 50, go) + 14, 196, q), Y = mix(138, 120, q) - sin(q * 3.14) * 90; if (q < 1) { box(X, Y, 22, 15, PAPER, 1); path([[X, Y], [X + 11, Y + 9], [X + 22, Y]], 1.6); }
+  if (u > .6) bubble('Oh! I will take one', 196, 42);
+}],
+ab: ['A result crosses the line early, a dot celebrates, and then it drops back', t => {
+  const u = loop(t, 8), k = Math.min(1, u / .8), f = q => 118 - 58 * Math.exp(-Math.pow((q - .36) / .1, 2)) + sin(q * 40) * 7 * (1 - q * .7) + 8 * q; line(24, 170, 300, 170, 2.5); line(24, 78, 300, 78, 2, INK, [6, 5]); say('significant', 262, 67, 11, MID); const pts = []; for (let q = 0; q <= k; q += .012) pts.push([24 + q * 276, f(q)]); if (pts.length > 1) path(pts, 3); disc(24 + k * 276, f(k), 5);
+  const win = k > .3 && k < .47; dot(58, 152 - (win ? Math.abs(sin(t * 12)) * 12 : 0), 14, win ? 'u' : k > .47 && k < .75 ? 'o' : ''); if (win) { bubble('We won! Ship it!', 92, 22, -6); for (let i = 0; i < 10; i++) box(30 + hash(i) * 90, 40 + ((t * 70 + hash(i + 9) * 90) % 90), 4, 4, i % 2 ? INK : MID, 0, 0); } if (k > .5 && k < .8) bubble('Oh no', 92, 40, -10); if (k >= .8) bubble('So that is why we wait', 110, 40, -10);
+}],
+agri: ['A field grows year after year while the soil under it gets thinner', t => {
+  const u = loop(t, 9), y = Math.round(u * 100), soil = mix(54, 12, u), top = 190 - soil; box(-4, top, 328, soil + 14, MID, 0, 2); for (let i = 0; i < 16; i++) disc(10 + i * 21, top + 8 + hash(i) * Math.max(2, soil - 12), 1.8, PAPER);
+  const a = Math.PI + (t * .9 % Math.PI); disc(160 + cos(a) * 130, 120 + sin(a) * 92, 12, PAPER, 2.5); const h = 52 * Math.sin(Math.min(1, u * 1.15) * 2.6 + .35); for (let i = 0; i < 9; i++) { const x = 84 + i * 26, H = Math.max(4, h * (.8 + hash(i) * .3)), b = sin(t * 2 + i) * 4; c.beginPath(); c.moveTo(x, top); c.quadraticCurveTo(x, top - H / 2, x + b, top - H); c.lineWidth = 2.5; c.strokeStyle = INK; c.stroke(); for (let j = 1; j < 4; j++) { const q = j / 4; line(x + b * q * q, top - H * q, x + b * q * q + (j % 2 ? 9 : -9), top - H * q - 6, 2); } }
+  dot(38, top - 15, 14, u > .75 ? 'o' : u > .3 ? '' : 'u'); say('year ' + y, 282, 20, 14); if (u > .78) bubble('Where did the soil go?', 90, top - 52, -20); else if (u > .15 && u < .4) bubble('Great harvest!', 80, top - 52, -16);
+}],
+/* ── research and the other sections ── */
+thesis: ['Dots crowd the neck of an hourglass and squeeze through one by one', t => {
+  const n = 16; path([[90, 14], [230, 14]], 4); path([[90, 188], [230, 188]], 4); path([[98, 16], [98, 50], [152, 98], [152, 104], [98, 152], [98, 186]], 2.5); path([[222, 16], [222, 50], [168, 98], [168, 104], [222, 152], [222, 186]], 2.5);
+  for (let i = 0; i < n; i++) { const q = (t / 11 + i / n) % 1; let x, y, r = 8; if (q < .6) { const k = q / .6, w = mix(50, 2, Math.pow(k, 1.1)); x = 160 + (hash(i) * 2 - 1) * w; y = mix(28, 88, k); } else if (q < .7) { x = 160; y = mix(88, 116, (q - .6) / .1); r = 6; } else { const k = Math.min(1, (q - .7) / .1); x = 160 + (hash(i) * 2 - 1) * 46 * k; y = mix(116, 176 - (i % 2) * 12, k * k); } if (r < 8) { c.save(); c.translate(x, y); c.scale(.8, 1.3); dot(0, 0, 7, 'o', { id: i }); c.restore(); } else dot(x, y, r, q > .8 ? 'u' : '', { id: i }); }
+  if (loop(t, 8) > .5) bubble('Excuse me', 266, 84, -24); else bubble('One at a time!', 52, 84, 20);
+}],
+video: ['Frames of a film strip slide through a box and come out as a graph', t => {
+  for (let i = 0; i < 4; i++) { const x = ((i * 58 + t * 26) % 232) - 60; if (x > 130) continue; box(x, 66, 52, 62, INK, 2, 0); for (let k = 0; k < 4; k++) { box(x + 5 + k * 12, 69, 6, 5, PAPER, 1, 0); box(x + 5 + k * 12, 120, 6, 5, PAPER, 1, 0); } box(x + 4, 78, 44, 38, PAPER, 1, 0); dot(x + 14 + (i * 6) % 20, 103, 8, '', { walk: 0, id: i }); disc(x + 38, 90 + i * 3, 4, MID); }
+  box(118, 48, 66, 98, PAPER, 8, 2.5); say('VLM', 151, 84, 15); for (let i = 0; i < 3; i++) disc(138 + i * 13, 108, 4, (Math.floor(t * 3) % 3) === i ? INK : SOFT, 1.5);
+  const u = loop(t, 6), N = [[222, 60], [290, 76], [232, 138], [292, 146]], L = ['person', 'cup', 'table', 'room']; [[0, 1], [0, 2], [1, 2], [2, 3]].forEach(([a, b], i) => { const k = seg(u, .25 + i * .1, .4 + i * .1); if (k) line(...N[a], mix(N[a][0], N[b][0], k), mix(N[a][1], N[b][1], k), 2); }); N.forEach((p, i) => { const k = seg(u, i * .09, .12 + i * .09); disc(p[0], p[1], 9 * k, i ? PAPER : INK, k ? 2 : 0); if (k > .9) { if (!i) dot(p[0], p[1], 9); say(L[i], p[0], p[1] + (i < 2 ? -18 : 20), 11); } });
+}],
+attack: ['A little noise is sprinkled on a cat and the model calls it a toaster', t => {
+  const u = loop(t, 7), n = seg(u, .25, .5); box(24, 40, 104, 104, PAPER, 4, 2.5); path([[50, 78], [54, 54], [70, 68], [84, 68], [100, 54], [104, 78]], 0, INK, INK); disc(77, 90, 27, INK); for (const s of [-1, 1]) { disc(77 + s * 10, 86, 6, PAPER); disc(77 + s * 10, 86, 2.6, INK); for (let k = -1; k < 2; k++) line(77 + s * 10, 100 + k * 3, 77 + s * 38, 99 + k * 7, 1.3, MID); } path([[73, 97], [81, 97], [77, 101]], 0, INK, PAPER);
+  const st = Math.floor(t * 8); for (let i = 0; i < 120 * n; i++) { const r = hash(i + st * 3.7); box(27 + hash(i * 2.3 + st) * 96, 43 + hash(i * 5.1 + st) * 96, 2.5, 2.5, r > .5 ? INK : PAPER, 0, 0); }
+  line(138, 92, 176, 92, 3); path([[170, 85], [180, 92], [170, 99]], 3); const fool = n > .8; dot(236, 120, 28, fool ? 'u' : '', { look: -1 }); bubble(fool ? 'Toaster. 99% sure.' : 'Cat', 236, 62); say(fool ? '+ tiny noise' : 'original', 76, 160, 12, MID);
+}],
+journey: ['A dot climbs four steps, from school to IIT Bombay', t => {
+  const u = loop(t, 9), S = [['2017', 150], ['2019', 122], ['2024', 90], ['IITB', 56]]; S.forEach(([s, y], i) => { box(30 + i * 70, y, 70, 190 - y, [PAPER, SOFT, MID, INK][i], 0); say(s, 65 + i * 70, y + 17, 13, i === 3 ? PAPER : INK); });
+  const k = Math.min(3.2, u * 5) , i = Math.min(3, Math.floor(k)), q = i === 3 ? 0 : seg(k - i, .55, 1), y1 = S[i][1], y2 = S[Math.min(3, i + 1)][1]; const end = u > .66; dot(65 + (i + q) * 70, mix(y1, y2, q) - 16 - sin(q * 3.14) * 24 - (end ? Math.abs(sin(t * 6)) * 6 : 0), 14, end ? 'u' : q ? 'o' : '', { walk: !q && !end, look: 1 }); line(303, 56, 303, 18, 2.5); path([[303, 18], [303, 34], [284, 26]], 0, INK, INK); if (end) bubble('Now, the thesis', 190, 22, 24);
+}],
+juggle: ['A dot juggles code symbols', t => {
+  ground(); dot(160, 148, 22, 'u'); const a = sin(t * 5); line(140, 142, 112, 128 + a * 7, 3); line(180, 142, 208, 128 - a * 7, 3); ['{ }', 'SQL', 'C++', 'py', '#!'].forEach((s, i) => { const q = (t * .42 + i / 5) % 1, x = q < .8 ? mix(112, 208, q / .8) : mix(208, 112, (q - .8) / .2), y = q < .8 ? 122 - sin(q / .8 * Math.PI) * 92 : 128 - sin((q - .8) / .2 * Math.PI) * 10; c.save(); c.translate(x, y); c.rotate(sin(t * 3 + i) * .4); box(-18, -12, 36, 24, i % 2 ? INK : PAPER, 6); say(s, 0, 1, 12, i % 2 ? PAPER : INK); c.restore(); });
+}],
+por: ['Four short acts. As representative, Dot stretches into a bridge between students and professors. As event organizer, Dot runs orientation, freshers, convocation and farewell on one stage without a break. As interview coordinator, Dot directs a stampede into interview rooms. As teaching assistant, Dot is buried under grading', t => {
+  const u = loop(t, 28), act = Math.floor(u * 4), v = u * 4 - act, title = ['M.S. representative', 'event organizer', 'interview coordinator', 'teaching assistant'][act];
+  const arm = (x, y, a, n) => line(x, y, x + cos(a) * n, y + sin(a) * n, 3.5);
+  if (act === 0) {
+    const k = seg(v, .1, .24), half = mix(12, 78, k), sag = k * (15 + sin(t * 9) * 4), at = x => 112 + sag * (1 - Math.pow((x - 160) / 78, 2));
+    box(-10, 116, 96, 90, SOFT, 0); box(234, 116, 96, 90, MID, 0);
+    for (let i = 0; i < 3; i++) { dot(16 + i * 25, 104 - Math.abs(sin(t * 6 + i)) * 7, 10, k ? 'u' : 'o', { id: i, look: 1, fill: 'paper' });
+      const x = 254 + i * 25; dot(x, 104, 10, '', { id: i + 4, look: -1 }); path([[x - 13, 92], [x, 86], [x + 13, 92], [x, 98]], 1.5, PAPER, INK); line(x + 11, 92, x + 12, 101, 1.5); }
+    c.beginPath(); c.moveTo(160 - half, at(160 - half)); c.quadraticCurveTo(160, 112 + sag * 2, 160 + half, at(160 + half)); c.lineWidth = 23; c.strokeStyle = INK; c.stroke();
+    dot(160, at(160) + 1, 15, k > .9 ? 'o' : '');
+    if (k > .95) for (let i = 0; i < 4; i++) { const q = (t * .42 + i / 4) % 1, back = i % 2, x = back ? mix(244, 76, q) : mix(76, 244, q), y = at(Math.max(82, Math.min(238, x))) - 21 - Math.abs(sin(q * 22)) * 9; box(x - 9, y - 6, 18, 12, back ? INK : PAPER, 1, 1.8); path([[x - 8, y - 5], [x, y + 2], [x + 8, y - 5]], 1.3, back ? PAPER : INK); }
+    if (v > .42 && v < .9) bubble('I am a bridge now', 160, 54);
+  } else if (act === 1) {
+    /* one stage, four events: the banner flips and the crowd changes costume */
+    const e = Math.min(3, Math.floor(seg(v, .08, .88) * 4)), w = loop(seg(v, .08, .88) * 4, 1), done = v > .88, flip = done ? 1 : Math.min(1, seg(w, 0, .12) + .05), sway = sin(t * 5) * .03;
+    for (const d of [-1, 1]) { const x = 160 + d * 150, a = 160 + d * 40 + sin(t * 3 + d) * 70; c.globalAlpha = .1; path([[x - 5, 30], [x + 5, 30], [a + 34, 128], [a - 34, 128]], 0, INK, INK); c.globalAlpha = 1; }
+    line(34, 34, 34, 128, 4); line(286, 34, 286, 128, 4); line(34, 36, 286, 36, 2);
+    c.save(); c.translate(160, 50); c.rotate(done ? .16 : sway); c.scale(1, flip); box(-76, -13, 152, 27, INK, 2, 0); say(done ? 'THE END?' : ['ORIENTATION', 'FRESHERS', 'CONVOCATION', 'PG VALFIE'][e], 0, 1, 16, PAPER); c.restore();
+    box(24, 126, 272, 22, MID, 1);
+    const X = done ? 160 : 160 + sin(t * 4.2) * 62, run = Math.cos(t * 4.2);
+    if (done) dot(X, 112, 15, 'x');
+    else { dot(X, 110 - Math.abs(sin(t * 12)) * 5, 15, e === 3 ? 'o' : '', { walk: 1, look: run > 0 ? 1 : -1 }); arm(X + 12, 106, -1 + sin(t * 14) * .4, 18); box(X + 18 + sin(t * 14) * 4, 78, 14, 18, PAPER, 1, 1.8); for (let i = 0; i < 3; i++) line(X + 21 + sin(t * 14) * 4, 83 + i * 4, X + 29 + sin(t * 14) * 4, 83 + i * 4, 1); }
+    for (let i = 0; i < 9; i++) {
+      const x = 24 + i * 34, y = 178 - Math.abs(sin(t * (e === 1 ? 11 : 6) + i)) * (e === 1 ? 14 : 5);
+      dot(x, y, 11, e === 0 ? 'o' : e === 3 && i % 2 ? '' : 'u', { id: i, fill: i % 2 ? 'paper' : 'ink' });
+      if (done) continue;
+      if (e === 0) say('?', x, y - 21 - sin(t * 7 + i) * 3, 15);
+      if (e === 1) path([[x - 7, y - 9], [x, y - 25], [x + 7, y - 9]], 1.8, INK, i % 2 ? SOFT : PAPER);
+      if (e === 2) { const h = Math.abs(sin(w * 3.14)) * (16 + hash(i) * 34); path([[x - 13, y - 13 - h], [x, y - 19 - h], [x + 13, y - 13 - h], [x, y - 7 - h]], 1.8, PAPER, INK); }
+      if (e === 3 && i % 2) for (const d of [-1, 1]) { const q = (t * 1.4 + i * .3) % 1; disc(x + d * (5 + q * 9), y + 1 + q * 11 - sin(q * 3.14) * 7, 2.2, PAPER, 1.4); }
+    }
+    if (e === 1 || done) for (let i = 0; i < 26; i++) { const q = (t * .5 + hash(i)) % 1; c.save(); c.translate(hash(i + 9) * 320, 30 + q * 165); c.rotate(t * 5 + i); box(-3, -2, 6, 4, i % 2 ? INK : PAPER, 0, 1.2); c.restore(); }
+    if (v < .08) bubble('Mic check!', 160, 70); else if (v > .9) bubble('10 done. Next?', 232, 88, -24);
+  } else if (act === 2) {
+    ground();
+    for (let i = 0; i < 3; i++) { const x = 208 + i * 38, open = Math.floor(t * 3 + i) % 3 === 0; box(x, 92, 30, 80, open ? INK : PAPER, 1); if (!open) disc(x + 24, 134, 2.4); say('' + (i + 1), x + 15, 82, 13); }
+    for (let i = 0; i < 9; i++) { const q = (t * .55 + i / 9) % 1, door = 223 + (i % 3) * 38, x = mix(-20, door, q), h = Math.abs(sin(t * 9 + i * 2)) * 13, z = q > .92 ? (1 - q) / .08 : 1; if (z < .1) continue; dot(x, 160 - h, 10 * z, i % 3 ? 'o' : '', { walk: 1, look: 1, id: i, fill: i % 2 ? 'paper' : 'ink' }); if (z === 1) path([[x - 3, 168 - h], [x + 3, 168 - h], [x + 2, 178 - h], [x, 181 - h], [x - 2, 178 - h]], 1, INK, i % 2 ? INK : PAPER); }
+    for (let i = 0; i < 6; i++) { const q = (t * 1.2 + i / 6) % 1; c.globalAlpha = 1 - q; disc(10 + i * 30 - q * 12, 172 - q * 15, 4 + q * 7, PAPER, 1.5); c.globalAlpha = 1; }
+    box(82, 104, 46, 30, MID, 2); line(88, 134, 88, 172, 3); line(122, 134, 122, 172, 3); dot(105, 86, 17, 'o', { look: 1 }); arm(119, 82, -.5 + sin(t * 17) * .5, 30); arm(91, 82, -2.5 + sin(t * 15) * .7, 27);
+    if (v > .12 && v < .5) bubble('Single file, please!', 112, 42); else if (v > .58 && v < .94) bubble('2,300 students?!', 112, 42);
+  } else {
+    ground(); const n = Math.floor(seg(v, .02, .6) * 15), fall = seg(v, .68, .84), hit = Math.max(0, sin(t * 12));
+    if (!fall) { box(34, 132, 128, 10, PAPER, 1); line(44, 142, 44, 172, 3); line(152, 142, 152, 172, 3); paper(104, 120, 34, 12); dot(72, 112, 18, v > .5 ? 'o' : '', { look: 1 }); line(88, 108, 120, 92 + hit * 16, 4); box(110, 92 + hit * 16, 21, 12, INK, 2, 0); }
+    for (let i = 0; i < n; i++) { const lean = Math.sin(t * 3) * i * .55 * (v > .35 ? 1.6 : .6), X = 196 + lean, Y = 160 - i * 9.4, a = hash(i) * 110 + 18, b = 166 - (i % 5) * 10; c.save(); c.translate(mix(X, a, fall), mix(Y, b, fall) - sin(fall * 3.14) * (36 + hash(i) * 40)); c.rotate(fall * (hash(i + 2) * 9 - 4.5)); box(0, 0, 58, 9, i % 3 ? PAPER : SOFT, 1, 1.8); c.restore(); }
+    if (fall > .9) { dot(92, 112, 17, 'x'); line(104, 112, 118, 82 + sin(t * 9) * 4, 3.5); path([[118, 82 + sin(t * 9) * 4], [140, 74 + sin(t * 9) * 7], [140, 90 + sin(t * 9) * 7]], 2, INK, PAPER); }
+    if (v > .1 && v < .34) bubble('Correct. Correct.', 82, 74); else if (v > .44 && v < .66) bubble('There is more?!', 84, 66); else if (v > .88) bubble('Send coffee', 216, 76, -24);
+  }
+  c.font = "700 12px 'Comic Neue','Comic Sans MS',sans-serif"; box(6, 6, c.measureText(title).width + 18, 22, INK, 2, 0); say(title, 15, 17.5, 12, PAPER, 'left');
+}],
+podium: ['A dot bounces on top of a podium while confetti falls', t => {
+  ground(); box(60, 128, 66, 44, SOFT, 0); box(194, 142, 66, 30, MID, 0); box(126, 98, 68, 74, INK, 0); say('1', 160, 122, 26, PAPER); say('2', 93, 150, 18); say('3', 227, 157, 16); dot(160, 80 - Math.abs(sin(t * 5)) * 16, 18, 'u'); dot(93, 115, 12, '', { fill: 'paper', look: 1 }); dot(227, 129, 12, '', { fill: 'paper', look: -1, id: 3 });
+  for (let i = 0; i < 34; i++) { const y = (t * (34 + hash(i) * 30) + hash(i + 7) * 200) % 180; c.save(); c.translate(hash(i + 3) * 320 + sin(t * 2 + i) * 7, y - 6); c.rotate(t * 3 + i); box(-3, -2, 6, 4, i % 3 ? MID : INK, 0, 0); c.restore(); }
+}],
+wave: ['A dot waves goodbye next to an empty inbox', t => {
+  ground(); box(190, 112, 74, 48, PAPER, 4, 2.5); path([[190, 114], [227, 140], [264, 114]], 2.5); line(227, 160, 227, 172, 3); dot(104, 138, 30, 'u', { look: 1 }); const a = -1.1 + sin(t * 8) * .35; line(128, 122, 128 + cos(a) * 32, 122 + sin(a) * 32, 4); const q = loop(t, 5); if (q < .5) { const k = q * 2, x = mix(150, 218, k), y = mix(90, 118, k) - sin(k * 3.14) * 50; box(x, y, 20, 13, INK, 1, 0); } bubble(loop(t, 10) < .5 ? 'You made it to the end!' : 'Say hi, I do not bite', 112, 82);
+}]
+};
+
+/* plays one frame: the scene, plus camera wobble, and shake, rays and lettering whenever something goes off */
+function stage(fn, name, t, hit) {
+  const [L, ...ev] = BOOM[name], now = []; let jolt = 0;
+  for (const [u, w, x, y] of ev) { const k = (loop(t, L) - u) * L / 1.25; if (k >= 0 && k < 1) now.push([w, x, y, k]); }
+  if (hit) { const k = (t - hit.t) / 1.5; if (k >= 0 && k < 1) now.push([hit.w, hit.x, hit.y, k]); }
+  now.forEach(e => { jolt = Math.max(jolt, 1 - e[3] * 2.5); });
+  c.save(); now.forEach(e => { if (e[3] < .45) rays(e[1], e[2], e[3] / .45); });
+  c.translate(160 + sin(t * 47) * 5 * jolt, 100 + cos(t * 39) * 4 * jolt); c.rotate(sin(t * 2.3) * .018 + sin(t * 41) * .03 * jolt); c.scale(1 + jolt * .06, 1 + jolt * .06); c.translate(-160, -100);
+  fn(t); c.restore();
+  now.forEach(e => burst(...e));
+}
+
+/* stage manager: sizes each canvas, and runs only the ones on screen */
+(function(){
+  const live = new Set(); let raf = 0, last = 0;
+  const all = [...document.querySelectorAll('canvas[data-scene]')].map((el, i) => {
+    const st = { el, fn: SCENES[el.dataset.scene][1], t: 8 + i * 1.3, hit: null, mouse: null };
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', SCENES[el.dataset.scene][0]);
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); st.mouse = { x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 200 }; });
+    el.addEventListener('pointerleave', () => { st.mouse = null; });
+    el.addEventListener('pointerdown', e => { const r = el.getBoundingClientRect(); st.hit = { t: st.t, w: WORDS[Math.floor(Math.random() * WORDS.length)], x: (e.clientX - r.left) / r.width * 320, y: (e.clientY - r.top) / r.height * 200 }; });
+    return st;
+  });
+  function paint(st) {
+    const w = st.el.clientWidth; if (!w) return;
+    const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * d), H = Math.round(W * .625);
+    if (st.el.width !== W) { st.el.width = W; st.el.height = H; const s = getComputedStyle(st.el), v = n => s.getPropertyValue(n).trim(); st.col = [v('--ink'), v('--paper'), v('--mid'), v('--soft'), v('--text3')]; }
+    c = st.el.getContext('2d'); [INK, PAPER, , , LABEL] = st.col; GREY = st.col[2]; MID = tone(INK, 5.4); SOFT = tone(INK, 2.7); T = st.t; LOOK = st.mouse;
+    c.setTransform(W / 320, 0, 0, W / 320, 0, 0); c.clearRect(0, 0, 320, 200); c.lineCap = c.lineJoin = 'round'; c.globalAlpha = 1;
+    stage(el => st.fn(el), st.el.dataset.scene, st.t, st.hit);
+  }
+  function tick(now) { raf = requestAnimationFrame(tick); const dt = Math.min(.05, (now - last) / 1000); if (dt < .014) return; last = now; live.forEach(st => { st.t += dt * (st.mouse ? 2.6 : 1.3); paint(st); }); }   // hover a panel and it goes berserk
+  window.playScenes = () => { cancelAnimationFrame(raf); raf = 0; if (moving() && live.size && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } else live.forEach(paint); };
+  const io = new IntersectionObserver(es => { es.forEach(e => { const st = all.find(s => s.el === e.target); e.isIntersecting ? live.add(st) : live.delete(st); }); playScenes(); }, { rootMargin: '80px' });
+  all.forEach(s => io.observe(s.el));
+  document.addEventListener('visibilitychange', playScenes); still.addEventListener('change', playScenes); addEventListener('resize', () => live.forEach(paint));
+  if (document.fonts) document.fonts.ready.then(() => live.forEach(paint));
+})();
+
 /* ═══════ HERO GRAPH — over-squashing: messages between two clusters jam at one bridge ═══════ */
 (function(){
   const canvas = document.getElementById('hero-canvas'), ctx = canvas.getContext('2d');
   const btn = document.getElementById('rewire'), read = document.getElementById('queue-read');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const PER = 15, MAX_WAIT = 36, BRIDGE_GAP = 36;      // frames between crossings on one bridge
+  const PER = 15, MAX_WAIT = 30, BRIDGE_GAP = 36;      // frames between crossings on one bridge
   let seed = 11;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -1023,6 +1537,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
   const L = byY(0), Rr = byY(1);
   [.05, .3, .7, .95].forEach(f => link(L[Math.floor(f * (L.length - 1))], Rr[Math.floor(f * (Rr.length - 1))], 2));
 
+  let bang = null, squeeze = 0;
   let rewired = false, msgs = [], tick = 0, W = 0, H = 0, mouse = null;
   const bridges = edges.filter(e => e.bridge);
   function route(from, to, m) {
@@ -1067,7 +1582,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
     edges.forEach(e => { if (e.extra) e.grow += ((rewired ? 1 : 0) - e.grow) * .07; });
   }
 
-  const pos = n => [n.x * W + n.ox + Math.sin(tick * .012 + n.ph) * 3, n.y * H + n.oy + Math.cos(tick * .01 + n.ph) * 3];
+  const pos = n => [n.x * W + n.ox + Math.sin(tick * .045 + n.ph) * 6, n.y * H + n.oy + Math.cos(tick * .038 + n.ph) * 6];
   function draw() {
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent');
     ctx.clearRect(0, 0, W, H);
@@ -1084,12 +1599,12 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       if (e.grow < .02) continue;
       const [x1, y1] = P[e.a], [x2, y2] = P[e.b];
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * e.grow, y1 + (y2 - y1) * e.grow);
-      ctx.strokeStyle = e.bridge ? accent : '#B4C0D8'; ctx.globalAlpha = e.bridge ? .75 : .26; ctx.lineWidth = e.bridge ? 2 : 1.2; ctx.stroke();
+      ctx.strokeStyle = e.bridge ? accent : '#A3A3A3'; ctx.lineWidth = e.bridge ? 3 : 1.4; ctx.stroke();
     }
     ctx.globalAlpha = 1;
     nodes.forEach((n, i) => {
       ctx.beginPath(); ctx.arc(P[i][0], P[i][1], i === 0 || i === half ? 8 : 5, 0, 6.283);
-      ctx.fillStyle = '#111A2E'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#B4C0D8'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#0B0B0B'; ctx.stroke();
     });
     ctx.fillStyle = accent;
     const slot = {};
@@ -1097,12 +1612,17 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       const hop = m.path[m.k], [x1, y1] = P[hop.from], [x2, y2] = P[hop.to];
       let x = x1 + (x2 - x1) * m.t, y = y1 + (y2 - y1) * m.t;
       if (m.waiting) {                                  // queue packs into rings around the node
-        const i = slot[hop.from] = (slot[hop.from] || 0) + 1, r = 13 + 4.2 * Math.sqrt(i), a = i * 2.4 + tick * .006;
+        const i = slot[hop.from] = (slot[hop.from] || 0) + 1, r = 15 + 7.4 * Math.sqrt(i), a = i * 2.4 + tick * .006;
         x = x1 + Math.cos(a) * r; y = y1 + Math.sin(a) * r;
       }
-      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 6.283); ctx.fill();
+      const R = m.waiting ? 6.5 : 5.5;
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.fill();
+      ctx.fillStyle = '#fff'; for (const q of [-1, 1]) { ctx.beginPath(); ctx.arc(x + q * R * .38, y - R * .1, R * .26, 0, 6.283); ctx.fill(); }
     }
-    if (tick % 12 === 0 || still.matches) {
+    c = ctx; INK = '#0B0B0B'; PAPER = '#fff'; MID = tone(INK, 5.4); T = tick / 60;
+    if (!rewired && tick % 300 === 0) bang = { w: ['SQUEEZE!', 'OOF!', 'MOVE IT!'][squeeze++ % 3], t: tick, x: .5, y: .24 };
+    if (bang && moving()) { const k = (tick - bang.t) / 85; if (k >= 0 && k < 1) { const z = W / 400; ctx.save(); ctx.scale(z, z); burst(bang.w, bang.x * 320 + 40, bang.y * H / z, k, 30); ctx.restore(); } }
+    if (tick % 12 === 0 || !moving()) {
       const w = waiting();
       read.innerHTML = '<b>' + w + '</b> ' + (w === 1 ? 'message' : 'messages') + ' waiting to cross';
     }
@@ -1111,7 +1631,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
   function size() {
     const d = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
     W = r.width; H = r.height; canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    if (still.matches) draw();
+    if (!moving()) draw();
   }
   let raf = 0, seen = true, last = 0;
   function loop(now) {
@@ -1121,10 +1641,11 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
   }
   function play() {
     cancelAnimationFrame(raf); raf = 0;
-    if (still.matches) draw(); else if (seen && !document.hidden) raf = requestAnimationFrame(loop);
+    if (!moving()) draw(); else if (seen && !document.hidden) raf = requestAnimationFrame(loop);
   }
+  window.playGraph = play;
   btn.addEventListener('click', () => {
-    rewired = !rewired;
+    rewired = !rewired; bang = { w: rewired ? 'WHOOOSH!' : 'CRUNCH!', t: tick, x: .5, y: .5 };
     btn.textContent = rewired ? 'Undo the rewiring' : 'Rewire the graph';
     btn.setAttribute('aria-pressed', rewired);
     /* messages inside a cluster, or stuck at the bridge, pick a new route */
@@ -1139,7 +1660,7 @@ footer{border-top:1px solid var(--line);max-width:1096px;margin:0 auto;padding:5
       const p = route(hop.from, m.to, m); if (!p || !p.length) return false;
       m.path = p; m.k = 0; m.waiting = false; return true;
     });
-    if (still.matches) { for (let i = 0; i < 900; i++) step(); draw(); }
+    if (!moving()) { for (let i = 0; i < 900; i++) step(); draw(); }
   });
   canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
   canvas.addEventListener('pointerleave', () => { mouse = null; });
@@ -1251,6 +1772,7 @@ function applyRole(role) {
     const c = box.querySelector('[data-id="' + id + '"]');
     c.querySelector('.stop-lead').textContent = lead;
     c.style.setProperty('--i', Math.min(i, 5));
+    c.classList.toggle('flip', i % 2 === 1);
     box.insertBefore(c, end);
   });
   document.getElementById('story-open').textContent = story.open;
@@ -1273,13 +1795,22 @@ function setRole(role) {
 
 applyRole('ml');
 
+const motion = document.getElementById('motion');
+motion.hidden = still.matches;
+motion.addEventListener('click', () => {
+  paused = !paused;
+  motion.textContent = paused ? 'Play motion' : 'Pause motion';
+  playScenes(); playGraph();
+});
+
 /* ═══════ SCROLL PROGRESS, CURRENT SECTION, CARD LIGHT ═══════ */
-const bar = document.getElementById('progress'), switcher = document.getElementById('resume-switcher');
+const walker = document.getElementById('walker'), bar = document.getElementById('progress'), switcher = document.getElementById('resume-switcher');
 const track = document.querySelector('.track'), fill = document.getElementById('track-fill'), msg = document.getElementById('track-msg');
 const links = [...document.querySelectorAll('.nav-links a')], tabs = document.querySelector('.proj-tabs');
 function onScroll() {
   const root = document.documentElement;
   bar.style.transform = 'scaleX(' + Math.min(1, scrollY / Math.max(1, root.scrollHeight - innerHeight)) + ')';
+  walker.style.transform = 'translateX(' + scrollY / Math.max(1, root.scrollHeight - innerHeight) * (innerWidth - 36) + 'px) rotate(' + scrollY / 6 % 360 + 'deg)';
   let current = null;
   for (const a of links) if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) current = a;
   if (innerHeight + scrollY >= root.scrollHeight - 4) current = links[links.length - 1];
@@ -1295,11 +1826,6 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
 
-document.getElementById('project-grid').addEventListener('pointermove', e => {
-  const c = e.target.closest('.p-card'); if (!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-});
 </script>
 </body>
 </html>
